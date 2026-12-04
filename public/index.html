@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApprenticeshipWatch - SF Bay Area &amp; Northern California JATC Directory</title>
+  <meta
+    name="description"
+    content="San Francisco Bay Area, Greater Sacramento, Central Valley, and Northern California union JATC apprenticeship directory with proposed opening dates and 1-click email alerts."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ultra-Clean Minimal Header -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">ApprenticeshipWatch</span>
+        <span class="brand-tag">SF Bay Area &amp; NorCal</span>
+      </a>
+      <div class="top-bar-right">
+        <span class="audit-stamp">Daily 12:00 PM PT audit &middot; <strong id="lastAudited">Loading...</strong></span>
+        <button class="btn-alert-solid" id="openGlobalAlertBtn" type="button">
+          Get All-Region Alerts
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- 2-Level Craigslist-Style Clean Region -> Sub-Area Navigator -->
+    <section class="navigator-card" aria-label="Choose region and sub-area">
+      <div class="nav-header-row">
+        <div>
+          <span class="service-kicker">SF BAY AREA &amp; NORTHERN CALIFORNIA UNION APPRENTICESHIPS</span>
+          <h1>Select a Region, Then Pick Your Area</h1>
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search Martinez, IBEW, Lineman, Elevator, HVAC..."
+            aria-label="Search JATCs, trades, or cities"
+          />
+        </div>
+      </div>
+
+      <!-- STEP 1: Top-Level Regions -->
+      <div class="step-label">1. Region</div>
+      <div class="region-grid" id="regionGrid" role="tablist" aria-label="Major California regions"></div>
+
+      <!-- STEP 2: Sub-Areas for Selected Region -->
+      <div class="subarea-drawer" id="subareaDrawer">
+        <div class="step-label" id="subareaLabel">2. Sub-Area in San Francisco Bay Area</div>
+        <div class="subarea-pills" id="subareaPills" role="tablist" aria-label="Sub-areas"></div>
+      </div>
+    </section>
+
+    <!-- Recent 12:00 PM Changes Strip (Shown only when changes exist) -->
+    <section class="changes-strip hidden" id="changesPanel" aria-label="Recent audit changes">
+      <div class="changes-strip-head">
+        <strong>12:00 PM Audit Updates</strong>
+        <span class="changes-badge" id="changesCountPill">0 updates</span>
+      </div>
+      <ul class="changes-list" id="changesList"></ul>
+    </section>
+
+    <!-- Selected Area JATC Board -->
+    <section class="board-section" aria-label="JATC listings for selected area">
+      <div class="board-header">
+        <div>
+          <div class="breadcrumb" id="areaBreadcrumb">San Francisco Bay Area</div>
+          <div class="board-title-row">
+            <h2 id="selectedAreaTitle">San Francisco Bay Area JATCs</h2>
+            <span class="board-count-pill" id="resultsCount">0 JATCs</span>
+          </div>
+          <p class="board-sub" id="selectedAreaSub">
+            Proposed dates and caps are listed in the center. Click Get Alert on any row to get notified at 12:00 PM PT when it opens.
+          </p>
+        </div>
+
+        <div class="board-header-actions">
+          <button class="btn-area-alert" id="selectedAreaAlertBtn" type="button">
+            Get Alert for This Area
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Inline Status & Trade Filters -->
+      <div class="inline-filters">
+        <div class="status-tabs" id="statusTabs" aria-label="Filter by status">
+          <button class="tab-btn active" data-status="ALL" type="button">All <span id="tabAll">0</span></button>
+          <button class="tab-btn" data-status="OPEN" type="button"><span class="dot dot-open"></span> Open Now <span id="tabOpen">0</span></button>
+          <button class="tab-btn" data-status="OPENING_SOON" type="button"><span class="dot dot-soon"></span> Upcoming Dates <span id="tabSoon">0</span></button>
+          <button class="tab-btn" data-status="YEAR_ROUND" type="button"><span class="dot dot-year"></span> Year-Round <span id="tabYear">0</span></button>
+          <button class="tab-btn" data-status="CLOSED" type="button"><span class="dot dot-closed"></span> Closed <span id="tabClosed">0</span></button>
+          <button class="tab-btn" data-status="CHECK_MANUALLY" type="button"><span class="dot dot-check"></span> Check Site <span id="tabCheck">0</span></button>
+        </div>
+
+        <div class="filter-selects">
+          <select id="tradeFilter" aria-label="Filter by trade">
+            <option value="ALL">All Trades</option>
+          </select>
+          <button class="btn-clear" id="resetFiltersBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <!-- Column Labels for Instant Scannability -->
+      <div class="list-col-headers" aria-hidden="true">
+        <span>JATC / Trade &amp; Prerequisites</span>
+        <span>Proposed Dates, Window &amp; Cap</span>
+        <span class="align-right">Official Site &amp; Alert</span>
+      </div>
+
+      <!-- Scannable JATC Directory Rows -->
+      <div class="jatc-list" id="jatcList">
+        <div class="loading-row">Loading apprenticeship directory...</div>
+      </div>
+    </section>
+
+    <!-- Compact Prep & Resource Footer Bar -->
+    <section class="prep-strip" aria-label="Applicant prep tips">
+      <div class="prep-item">
+        <strong>Keep Ready Before Windows Open:</strong>
+        HS diploma/GED + sealed official transcripts (Algebra C or better), valid CA driver's license (original DMV printout for OE3 / CDL for Lineman), and original ID/Birth Certificate for in-person intakes.
+      </div>
+      <div class="prep-links">
+        <a href="https://www.tradeswomen.org/" target="_blank" rel="noopener noreferrer">Tradeswomen, Inc.</a>
+        <span>&middot;</span>
+        <a href="https://ctwi.org/wp-content/uploads/CTWI-Apprentice-Guidebook.2025.LOW-RES-1.pdf" target="_blank" rel="noopener noreferrer">CTWI Guidebook (PDF)</a>
+        <span>&middot;</span>
+        <a href="https://www.dir.ca.gov/databases/das/aigstart.asp" target="_blank" rel="noopener noreferrer">CA DIR Registry</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>ApprenticeshipWatch</strong> (apprenticeshipwatch.com) &middot; SF Bay Area &amp; Northern California &middot; Audited daily at 12:00 PM Pacific.
+    </div>
+  </footer>
+
+  <!-- Clean Email-Only Alert Modal -->
+  <div class="modal-backdrop hidden" id="alertModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="alertModalKicker">EMAIL ALERT</span>
+          <h2 id="alertModalTitle">Get Free Open-Window Email Alerts</h2>
+          <p class="modal-sub" id="alertModalSubtitle">
+            We will email you at 12:00 PM Pacific the day a watched window opens or posts new dates.
+          </p>
+        </div>
+        <button class="modal-close" id="closeAlertModalBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="alertSignupForm" class="modal-form">
+        <input type="hidden" id="alertProgramId" value="" />
+        <input type="hidden" id="alertRegionValue" value="" />
+
+        <div class="form-field">
+          <label for="alertEmail">Your Email Address</label>
+          <input id="alertEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="form-field" id="alertScopeBox">
+          <label for="alertScopeSelect">Alert Scope</label>
+          <select id="alertScopeSelect">
+            <option value="ALL">All SF Bay Area &amp; Northern California JATCs</option>
+          </select>
+        </div>
+
+        <div class="modal-feedback hidden" id="alertFormFeedback"></div>
+
+        <button class="btn-submit-alert" id="alertSubmitBtn" type="submit">
+          Activate Free Email Alert
+        </button>
+
+        <p class="privacy-note">
+          Email only. Zero texts, zero newsletters. Every email includes a large one-click <strong>UNSUBSCRIBE &amp; DELETE MY EMAIL</strong> button.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

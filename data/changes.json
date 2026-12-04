@@ -1,0 +1,45 @@
+{
+  "lastUpdatedAt": "2026-12-04T01:28:57.101Z",
+  "latestRunChanges": 3,
+  "changes": [
+    {
+      "id": "ibew-595-alameda:OPENING_SOON:2026-12-04",
+      "programId": "ibew-595-alameda",
+      "name": "Alameda County JATC - IBEW Local 595",
+      "local": "IBEW Local 595",
+      "trade": "Electrical",
+      "url": "https://www.595jatc.org/home",
+      "type": "STATUS_CHANGE",
+      "fromStatus": "CHECK_MANUALLY",
+      "toStatus": "OPENING_SOON",
+      "evidence": "...se tab to navigate through the menu items. GENERAL ANNOUNCEMENTS 2027 APPLICATION WINDOWS: Inside Wireman- 1st Tuesday of Each Month Starting March 2027 (Limit 100 Applications per Window) Residential Program- Marc...",
+      "detectedAt": "2026-12-04T01:28:57.101Z"
+    },
+    {
+      "id": "calnev-tree-trimmer:CLOSED:2026-12-04",
+      "programId": "calnev-tree-trimmer",
+      "name": "Cal-Nev JATC - Line Clearance Tree Trimmer",
+      "local": "IBEW Locals 1245, 47 & 465",
+      "trade": "Lineman & Utility",
+      "url": "https://calnevjatctree.org/",
+      "type": "STATUS_CHANGE",
+      "fromStatus": "YEAR_ROUND",
+      "toStatus": "CLOSED",
+      "evidence": "...tions below for more information. ******6/1/2026 THIS PROGRAM IS CLOSED UNTIL FURTHER NOTICE****** CDL Reimbursement Form Who is eligible for the CDL training reimbursement? If you are currently enrolled in the Califo...",
+      "detectedAt": "2026-12-04T01:28:57.101Z"
+    },
+    {
+      "id": "oe3-technical-engineers:OPENING_SOON:2026-12-04",
+      "programId": "oe3-technical-engineers",
+      "name": "OE3 Technical Engineers - Construction Surveyor & Inspector",
+      "local": "IUOE Local 3",
+      "trade": "Heavy Equipment & Operating Engineers",
+      "url": "https://teapprenticeship.org/locations/oe3-district-80-offices/",
+      "type": "STATUS_CHANGE",
+      "fromStatus": "CHECK_MANUALLY",
+      "toStatus": "OPENING_SOON",
+      "evidence": "...eyor Apprentice Program Apply Now! Inspector Application Process Check for Scheduled Orientation Date Free Learning Express Library Test Practice through calapprenticeship.org Sample Surveyor Test © Copyright - Technical Engin...",
+      "detectedAt": "2026-12-04T01:28:57.101Z"
+    }
+  ]
+}

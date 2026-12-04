@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Dependencies & Build Output
+node_modules/
+.wrangler/
+logs/
+.dev.vars
+.dev.vars.*
+
+# Secrets & local env
+.env
+.env.*
+.private/
+*.pem
+*.key

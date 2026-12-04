@@ -1,0 +1,3259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApprenticeshipWatch - SF Bay Area &amp; Northern California JATC Directory</title>
+  <meta
+    name="description"
+    content="San Francisco Bay Area, Greater Sacramento, Central Valley, and Northern California union JATC apprenticeship directory with proposed opening dates and 1-click email alerts."
+  />
+  <style>
+:root {
+  --bg: #f5f7f6;
+  --white: #ffffff;
+  --forest: #0d2f27;
+  --emerald: #0b996e;
+  --emerald-hover: #087c59;
+  --mint-soft: #eaf7f2;
+  --mint-border: rgba(11, 153, 110, 0.28);
+
+  --ink: #121c19;
+  --ink-2: #42524d;
+  --muted: #667771;
+  --border: rgba(13, 47, 39, 0.10);
+  --border-strong: rgba(13, 47, 39, 0.18);
+
+  --open-fg: #086e4c;
+  --open-bg: #def7ec;
+  --open-dot: #0b996e;
+
+  --soon-fg: #9a5200;
+  --soon-bg: #fef3c7;
+  --soon-dot: #f59e0b;
+
+  --year-fg: #1d4ed8;
+  --year-bg: #e0ecff;
+  --year-dot: #2563eb;
+
+  --closed-fg: #52605c;
+  --closed-bg: #eef2f0;
+  --closed-dot: #94a39e;
+
+  --check-fg: #b91c1c;
+  --check-bg: #fee2e2;
+  --check-dot: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.align-right {
+  text-align: right;
+}
+
+/* Minimal Sticky Top Bar */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-bar-inner {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--forest);
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 4px rgba(11, 153, 110, 0.18);
+}
+
+.brand-name {
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.brand-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--forest);
+  background: var(--mint-soft);
+  border: 1px solid var(--mint-border);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.audit-stamp {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.btn-alert-solid {
+  background: var(--forest);
+  color: var(--white);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-alert-solid:hover {
+  background: var(--emerald);
+}
+
+.main-wrap {
+  padding-top: 22px;
+  padding-bottom: 48px;
+}
+
+/* 2-Level Navigator Card */
+.navigator-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(13, 47, 39, 0.04);
+}
+
+.nav-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.service-kicker {
+  display: inline-block;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+
+.nav-header-row h1 {
+  margin: 0;
+  font-size: 1.48rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--forest);
+}
+
+.search-box {
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 13px 10px 38px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--emerald);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(11, 153, 110, 0.12);
+}
+
+.step-label {
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+/* STEP 1: Top-Level 4 Major California Regions */
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.region-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 15px 16px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: #fafcfb;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+
+.region-card:hover {
+  border-color: var(--emerald);
+  background: var(--mint-soft);
+  transform: translateY(-1px);
+}
+
+.region-card.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(13, 47, 39, 0.18);
+}
+
+.region-card-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.region-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.region-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(13, 47, 39, 0.09);
+  color: var(--forest);
+}
+
+.region-card.active .region-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+
+.region-desc {
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.32;
+}
+
+.region-card.active .region-desc {
+  color: rgba(255, 255, 255, 0.80);
+}
+
+.region-open-tag {
+  margin-top: 2px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--open-fg);
+}
+
+.region-card.active .region-open-tag {
+  color: #6ee7b7;
+}
+
+/* STEP 2: Sub-Area Drawer */
+.subarea-drawer {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.subarea-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.subarea-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+
+.subarea-pill:hover {
+  border-color: var(--emerald);
+  background: var(--mint-soft);
+}
+
+.subarea-pill.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: var(--white);
+}
+
+.subarea-pill .sub-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--forest);
+}
+
+.subarea-pill.active .sub-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--white);
+}
+
+/* Changes Strip */
+.changes-strip {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--soon-dot);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+
+.changes-strip-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.changes-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--soon-bg);
+  color: var(--soon-fg);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.changes-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+}
+
+/* Selected Area Board */
+.board-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(13, 47, 39, 0.04);
+  overflow: hidden;
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  background: #fafcfb;
+}
+
+.breadcrumb {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--emerald);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.board-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.board-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+
+.board-count-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--mint-soft);
+  color: var(--forest);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.board-sub {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.btn-area-alert {
+  background: var(--emerald);
+  color: var(--white);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+
+.btn-area-alert:hover {
+  background: var(--emerald-hover);
+  transform: translateY(-1px);
+}
+
+/* Inline Filters Bar */
+.inline-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+
+.status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  border-color: var(--emerald);
+}
+
+.tab-btn.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--white);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dot-open { background: var(--open-dot); }
+.dot-soon { background: var(--soon-dot); }
+.dot-year { background: var(--year-dot); }
+.dot-closed { background: var(--closed-dot); }
+.dot-check { background: var(--check-dot); }
+
+.filter-selects {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-selects select {
+  padding: 7px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.btn-clear {
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink-2);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-clear:hover {
+  background: #e6eeea;
+}
+
+/* Column Header Strip */
+.list-col-headers {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.35fr) minmax(240px, 1.15fr) 220px;
+  gap: 18px;
+  padding: 10px 24px;
+  background: #f3f7f5;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* Scannable JATC Directory Rows */
+.jatc-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.loading-row {
+  padding: 28px 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.jatc-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.35fr) minmax(240px, 1.15fr) 220px;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s ease;
+}
+
+.jatc-row:last-child {
+  border-bottom: none;
+}
+
+.jatc-row:hover {
+  background: #fafdfb;
+}
+
+.row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.row-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.row-title {
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.row-title:hover {
+  color: var(--emerald);
+  text-decoration: underline;
+}
+
+.row-meta {
+  font-size: 0.81rem;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.badge-OPEN { background: var(--open-bg); color: var(--open-fg); }
+.badge-OPENING_SOON { background: var(--soon-bg); color: var(--soon-fg); }
+.badge-YEAR_ROUND { background: var(--year-bg); color: var(--year-fg); }
+.badge-CLOSED { background: var(--closed-bg); color: var(--closed-fg); }
+.badge-CHECK_MANUALLY { background: var(--check-bg); color: var(--check-fg); }
+
+.row-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+}
+
+.date-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.date-chip {
+  display: inline-block;
+  background: var(--mint-soft);
+  color: var(--forest);
+  border: 1px solid var(--mint-border);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.window-text {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+.apply-method {
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+.btn-portal {
+  display: inline-block;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+  color: var(--ink-2);
+  font-size: 0.79rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-portal:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.btn-row-alert {
+  background: var(--emerald);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 0.81rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-row-alert:hover {
+  background: var(--emerald-hover);
+}
+
+/* Inline Expandable Prerequisites */
+.prereq-inline {
+  margin-top: 3px;
+}
+
+.prereq-inline summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--emerald);
+  user-select: none;
+}
+
+.prereq-inline ul {
+  list-style: none;
+  padding: 7px 0 2px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.prereq-inline li label {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.prereq-inline input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--emerald);
+}
+
+.prereq-done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Prep Strip */
+.prep-strip {
+  margin-top: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
+.prep-item {
+  max-width: 720px;
+}
+
+.prep-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prep-links a {
+  color: var(--emerald);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.prep-links a:hover {
+  text-decoration: underline;
+}
+
+.site-footer {
+  padding: 20px 0 36px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 47, 39, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--white);
+  border-radius: 18px;
+  max-width: 450px;
+  width: 100%;
+  padding: 24px 26px;
+  box-shadow: 0 24px 60px rgba(13, 47, 39, 0.28);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--forest);
+}
+
+.modal-sub {
+  margin: 5px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.modal-close {
+  background: var(--bg);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.form-field input,
+.form-field select {
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  font-size: 0.93rem;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(11, 153, 110, 0.14);
+}
+
+.btn-submit-alert {
+  background: var(--emerald);
+  color: var(--white);
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-submit-alert:hover {
+  background: var(--emerald-hover);
+}
+
+.btn-submit-alert:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.modal-feedback {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.modal-feedback.success {
+  background: var(--open-bg);
+  color: var(--open-fg);
+}
+
+.modal-feedback.error {
+  background: var(--check-bg);
+  color: var(--check-fg);
+}
+
+.privacy-note {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .region-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .list-col-headers {
+    display: none;
+  }
+  .jatc-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .row-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .audit-stamp {
+    display: none;
+  }
+  .region-grid {
+    grid-template-columns: 1fr;
+  }
+  .search-box {
+    width: 100%;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Ultra-Clean Minimal Header -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">ApprenticeshipWatch</span>
+        <span class="brand-tag">SF Bay Area &amp; NorCal</span>
+      </a>
+      <div class="top-bar-right">
+        <span class="audit-stamp">Daily 12:00 PM PT audit &middot; <strong id="lastAudited">Loading...</strong></span>
+        <button class="btn-alert-solid" id="openGlobalAlertBtn" type="button">
+          Get All-Region Alerts
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- 2-Level Craigslist-Style Clean Region -> Sub-Area Navigator -->
+    <section class="navigator-card" aria-label="Choose region and sub-area">
+      <div class="nav-header-row">
+        <div>
+          <span class="service-kicker">SF BAY AREA &amp; NORTHERN CALIFORNIA UNION APPRENTICESHIPS</span>
+          <h1>Select a Region, Then Pick Your Area</h1>
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search Martinez, IBEW, Lineman, Elevator, HVAC..."
+            aria-label="Search JATCs, trades, or cities"
+          />
+        </div>
+      </div>
+
+      <!-- STEP 1: Top-Level Regions -->
+      <div class="step-label">1. Region</div>
+      <div class="region-grid" id="regionGrid" role="tablist" aria-label="Major California regions"></div>
+
+      <!-- STEP 2: Sub-Areas for Selected Region -->
+      <div class="subarea-drawer" id="subareaDrawer">
+        <div class="step-label" id="subareaLabel">2. Sub-Area in San Francisco Bay Area</div>
+        <div class="subarea-pills" id="subareaPills" role="tablist" aria-label="Sub-areas"></div>
+      </div>
+    </section>
+
+    <!-- Recent 12:00 PM Changes Strip (Shown only when changes exist) -->
+    <section class="changes-strip hidden" id="changesPanel" aria-label="Recent audit changes">
+      <div class="changes-strip-head">
+        <strong>12:00 PM Audit Updates</strong>
+        <span class="changes-badge" id="changesCountPill">0 updates</span>
+      </div>
+      <ul class="changes-list" id="changesList"></ul>
+    </section>
+
+    <!-- Selected Area JATC Board -->
+    <section class="board-section" aria-label="JATC listings for selected area">
+      <div class="board-header">
+        <div>
+          <div class="breadcrumb" id="areaBreadcrumb">San Francisco Bay Area</div>
+          <div class="board-title-row">
+            <h2 id="selectedAreaTitle">San Francisco Bay Area JATCs</h2>
+            <span class="board-count-pill" id="resultsCount">0 JATCs</span>
+          </div>
+          <p class="board-sub" id="selectedAreaSub">
+            Proposed dates and caps are listed in the center. Click Get Alert on any row to get notified at 12:00 PM PT when it opens.
+          </p>
+        </div>
+
+        <div class="board-header-actions">
+          <button class="btn-area-alert" id="selectedAreaAlertBtn" type="button">
+            Get Alert for This Area
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Inline Status & Trade Filters -->
+      <div class="inline-filters">
+        <div class="status-tabs" id="statusTabs" aria-label="Filter by status">
+          <button class="tab-btn active" data-status="ALL" type="button">All <span id="tabAll">0</span></button>
+          <button class="tab-btn" data-status="OPEN" type="button"><span class="dot dot-open"></span> Open Now <span id="tabOpen">0</span></button>
+          <button class="tab-btn" data-status="OPENING_SOON" type="button"><span class="dot dot-soon"></span> Upcoming Dates <span id="tabSoon">0</span></button>
+          <button class="tab-btn" data-status="YEAR_ROUND" type="button"><span class="dot dot-year"></span> Year-Round <span id="tabYear">0</span></button>
+          <button class="tab-btn" data-status="CLOSED" type="button"><span class="dot dot-closed"></span> Closed <span id="tabClosed">0</span></button>
+          <button class="tab-btn" data-status="CHECK_MANUALLY" type="button"><span class="dot dot-check"></span> Check Site <span id="tabCheck">0</span></button>
+        </div>
+
+        <div class="filter-selects">
+          <select id="tradeFilter" aria-label="Filter by trade">
+            <option value="ALL">All Trades</option>
+          </select>
+          <button class="btn-clear" id="resetFiltersBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <!-- Column Labels for Instant Scannability -->
+      <div class="list-col-headers" aria-hidden="true">
+        <span>JATC / Trade &amp; Prerequisites</span>
+        <span>Proposed Dates, Window &amp; Cap</span>
+        <span class="align-right">Official Site &amp; Alert</span>
+      </div>
+
+      <!-- Scannable JATC Directory Rows -->
+      <div class="jatc-list" id="jatcList">
+        <div class="loading-row">Loading apprenticeship directory...</div>
+      </div>
+    </section>
+
+    <!-- Compact Prep & Resource Footer Bar -->
+    <section class="prep-strip" aria-label="Applicant prep tips">
+      <div class="prep-item">
+        <strong>Keep Ready Before Windows Open:</strong>
+        HS diploma/GED + sealed official transcripts (Algebra C or better), valid CA driver's license (original DMV printout for OE3 / CDL for Lineman), and original ID/Birth Certificate for in-person intakes.
+      </div>
+      <div class="prep-links">
+        <a href="https://www.tradeswomen.org/" target="_blank" rel="noopener noreferrer">Tradeswomen, Inc.</a>
+        <span>&middot;</span>
+        <a href="https://ctwi.org/wp-content/uploads/CTWI-Apprentice-Guidebook.2025.LOW-RES-1.pdf" target="_blank" rel="noopener noreferrer">CTWI Guidebook (PDF)</a>
+        <span>&middot;</span>
+        <a href="https://www.dir.ca.gov/databases/das/aigstart.asp" target="_blank" rel="noopener noreferrer">CA DIR Registry</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>ApprenticeshipWatch</strong> (apprenticeshipwatch.com) &middot; SF Bay Area &amp; Northern California &middot; Audited daily at 12:00 PM Pacific.
+    </div>
+  </footer>
+
+  <!-- Clean Email-Only Alert Modal -->
+  <div class="modal-backdrop hidden" id="alertModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="alertModalKicker">EMAIL ALERT</span>
+          <h2 id="alertModalTitle">Get Free Open-Window Email Alerts</h2>
+          <p class="modal-sub" id="alertModalSubtitle">
+            We will email you at 12:00 PM Pacific the day a watched window opens or posts new dates.
+          </p>
+        </div>
+        <button class="modal-close" id="closeAlertModalBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="alertSignupForm" class="modal-form">
+        <input type="hidden" id="alertProgramId" value="" />
+        <input type="hidden" id="alertRegionValue" value="" />
+
+        <div class="form-field">
+          <label for="alertEmail">Your Email Address</label>
+          <input id="alertEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="form-field" id="alertScopeBox">
+          <label for="alertScopeSelect">Alert Scope</label>
+          <select id="alertScopeSelect">
+            <option value="ALL">All SF Bay Area &amp; Northern California JATCs</option>
+          </select>
+        </div>
+
+        <div class="modal-feedback hidden" id="alertFormFeedback"></div>
+
+        <button class="btn-submit-alert" id="alertSubmitBtn" type="submit">
+          Activate Free Email Alert
+        </button>
+
+        <p class="privacy-note">
+          Email only. Zero texts, zero newsletters. Every email includes a large one-click <strong>UNSUBSCRIBE &amp; DELETE MY EMAIL</strong> button.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  
+<script>
+window.__PREVIEW_DATA__ = {
+  "site": "apprenticeshipwatch.com",
+  "lastAuditedAt": "2026-12-04T01:28:57.101Z",
+  "scheduleLabel": "Daily at 12:00 PM Pacific",
+  "auditMode": "live",
+  "totalPrograms": 29,
+  "summary": {
+    "OPEN": 3,
+    "OPENING_SOON": 6,
+    "YEAR_ROUND": 5,
+    "CLOSED": 8,
+    "CHECK_MANUALLY": 7
+  },
+  "programs": [
+    {
+      "id": "ibew-6-sf",
+      "name": "SFJATC - IBEW Local 6 (Inside Wireman)",
+      "local": "IBEW Local 6",
+      "trade": "Electrical",
+      "subtrade": "Inside Wireman",
+      "regions": [
+        "San Francisco"
+      ],
+      "url": "https://www.sfelectricaltraining.org/",
+      "infoUrl": "https://www.sfelectricaltraining.org/?zone=/unionactive/view_article.cfm&HomeID=647296&page=JW20Courses",
+      "applicationMethod": "Online",
+      "typicalWindow": "Sporadic (short windows, announced on site)",
+      "baselineStatus": "CLOSED",
+      "baselineNote": "Currently not accepting applications; no scheduled next dates posted yet.",
+      "prerequisites": [
+        "Age 17+ to apply (18+ to be indentured)",
+        "Reside in one of the 9 Bay Area counties (SF, San Mateo, Alameda, Contra Costa, Solano, Santa Clara, Marin, Napa, Sonoma)",
+        "Valid driver's license or DMV ID showing current Bay Area address",
+        "High school diploma, GED, or official transcript PDF",
+        "Veterans with DD214 within 5 years may qualify for direct oral interview"
+      ],
+      "closedPatterns": [
+        "not accepting applications",
+        "applications are closed",
+        "no scheduled"
+      ],
+      "openPatterns": [
+        "now accepting applications",
+        "applications are open",
+        "apply online now"
+      ],
+      "status": "CLOSED",
+      "confidence": "verified",
+      "evidence": "...me Meeting Minutes Login SFJATC Application Notice The SFJATC is not currently accepting applications . At this time, we do not have scheduled dates for when the next application period will open. Once future application dates...",
+      "matchedPhrase": "not currently accepting applications",
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "7716613047a99cc7",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.104Z",
+      "error": null
+    },
+    {
+      "id": "ibew-595-alameda",
+      "name": "Alameda County JATC - IBEW Local 595",
+      "local": "IBEW Local 595",
+      "trade": "Electrical",
+      "subtrade": "Inside Wireman",
+      "regions": [
+        "East Bay"
+      ],
+      "url": "https://www.595jatc.org/home",
+      "infoUrl": "https://www.ibew595.org/index.cfm?zone=/unionactive/view_page.cfm&page=Apprenticeships",
+      "applicationMethod": "Online",
+      "typicalWindow": "Periodic windows (San Leandro / Chabot College)",
+      "baselineStatus": "CHECK_MANUALLY",
+      "baselineNote": "2027 application dates listed as coming soon on Local 595 site; verify live portal.",
+      "prerequisites": [
+        "Age 18+ at indenture",
+        "High school diploma or GED",
+        "1 year of high school Algebra (grade C or better) or equivalent",
+        "Valid California driver's license",
+        "Must be able to distinguish wire colors (not colorblind)",
+        "Aptitude test + oral interview + drug screening"
+      ],
+      "closedPatterns": [
+        "applications are closed",
+        "currently closed",
+        "announced soon"
+      ],
+      "openPatterns": [
+        "now accepting applications",
+        "applications are open"
+      ],
+      "soonPatterns": [
+        "2027 application windows",
+        "starting march 2027",
+        "1st tuesday of each month"
+      ],
+      "status": "OPENING_SOON",
+      "confidence": "verified",
+      "evidence": "...se tab to navigate through the menu items. GENERAL ANNOUNCEMENTS 2027 APPLICATION WINDOWS: Inside Wireman- 1st Tuesday of Each Month Starting March 2027 (Limit 100 Applications per Window) Residential Program- Marc...",
+      "matchedPhrase": "2027 APPLICATION WINDOWS",
+      "detectedDates": [
+        "March 2027",
+        "March 15, 2027"
+      ],
+      "futureDates": [
+        "March 2027",
+        "March 15, 2027"
+      ],
+      "allDates": [
+        "March 2027",
+        "March 15, 2027"
+      ],
+      "httpStatus": 200,
+      "etag": "W/\"9f822839fdc3eb9090db30c47c1f74fe\"",
+      "lastModified": null,
+      "contentHash": "14ab29b27a7b30c1",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.132Z",
+      "error": null
+    },
+    {
+      "id": "ibew-302-contra-costa",
+      "name": "Contra Costa County JATC - IBEW Local 302",
+      "local": "IBEW Local 302",
+      "trade": "Electrical",
+      "subtrade": "Inside Wireman",
+      "regions": [
+        "East Bay"
+      ],
+      "url": "https://www.ibewlu302.com/apprenticeships/",
+      "infoUrl": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=9105",
+      "applicationMethod": "Online / Announcement PDF",
+      "typicalWindow": "Sporadic windows (Martinez training center)",
+      "baselineStatus": "CLOSED",
+      "baselineNote": "Inside Wireman Apprentice Applications are currently closed.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "2 years of high school math including 1 year of Algebra (minimum grade C in both)",
+        "Valid driver's license",
+        "Must be able to distinguish colors",
+        "Written aptitude test, oral interview, and drug test"
+      ],
+      "closedPatterns": [
+        "currently closed",
+        "applications are closed"
+      ],
+      "openPatterns": [
+        "now accepting",
+        "applications are open"
+      ],
+      "status": "CLOSED",
+      "confidence": "verified",
+      "evidence": "...for more information. Inside Wireman Apprentice Applications are currently closed DOWNLOAD - Inside Wireman Apprentice Application Announcement Contact our Electrical Apprenticeship Contra Costa County Elec...",
+      "matchedPhrase": "currently closed",
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "f241caeefface3fb",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.133Z",
+      "error": null
+    },
+    {
+      "id": "ibew-332-santa-clara",
+      "name": "Electrical Training Alliance of Silicon Valley - IBEW Local 332",
+      "local": "IBEW Local 332",
+      "trade": "Electrical",
+      "subtrade": "Inside Wireman",
+      "regions": [
+        "South Bay"
+      ],
+      "url": "https://www.ibew332.org/apprenticeships",
+      "infoUrl": "https://scbtc.org/training-centers/santa-clara-county-ejatc/",
+      "applicationMethod": "Online (etasv.org)",
+      "typicalWindow": "Periodic windows (San Jose / Santa Clara County)",
+      "baselineStatus": "CHECK_MANUALLY",
+      "baselineNote": "Check Local 332 and ETASV (etasv.org) for active intake windows; high starting wages.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "1 year of high school Algebra with grade C or better",
+        "Valid driver's license and reliable transportation",
+        "Aptitude test + oral interview + drug screen"
+      ],
+      "status": "CHECK_MANUALLY",
+      "confidence": "fallback",
+      "evidence": "Check Local 332 and ETASV (etasv.org) for active intake windows; high starting wages.",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": "W/\"065e0d38da21201843177e5c6e879509\"",
+      "lastModified": null,
+      "contentHash": "a06c35812d675e83",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.134Z",
+      "error": null
+    },
+    {
+      "id": "ibew-617-san-mateo",
+      "name": "San Mateo Electrical Training Alliance - IBEW Local 617",
+      "local": "IBEW Local 617",
+      "trade": "Electrical",
+      "subtrade": "Inside Wireman",
+      "regions": [
+        "Peninsula"
+      ],
+      "url": "https://smjatc617.org/",
+      "infoUrl": "https://smjatc617.org/apprenticeship/",
+      "applicationMethod": "Online Only (Capped at first 500)",
+      "typicalWindow": "Annual / 1-week window capped at 500 applicants",
+      "baselineStatus": "CLOSED",
+      "baselineNote": "2026 applications closed; online-only and capped at first 500 completed uploads.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma, GED/CHSPE, or 2-year AA degree",
+        "1 year high school or 1 semester college Algebra/Calculus with grade C or better",
+        "All documents must be uploaded before window closes or 500-applicant cap is hit",
+        "Written aptitude test + oral interview"
+      ],
+      "closedPatterns": [
+        "applications for 2026 are closed",
+        "applications are closed",
+        "currently closed"
+      ],
+      "openPatterns": [
+        "applications are open",
+        "now accepting applications",
+        "apply online now"
+      ],
+      "status": "CLOSED",
+      "confidence": "verified",
+      "evidence": "...he “Application” tab above to review the dates and requirements. APPLICATIONS FOR 2026 ARE CLOSED Applications will be accepted ONLINE-ONLY . In-person applications will not be accepted! Please click the Applications tab a...",
+      "matchedPhrase": "APPLICATIONS FOR 2026 ARE CLOSED",
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "e06aee70c382996a",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.135Z",
+      "error": null
+    },
+    {
+      "id": "ibew-551-north-bay",
+      "name": "North Bay Electrical JATC - IBEW Local 551",
+      "local": "IBEW Local 551",
+      "trade": "Electrical",
+      "subtrade": "Inside Wireman",
+      "regions": [
+        "North Bay"
+      ],
+      "url": "https://www.ibewlocal551.org/",
+      "infoUrl": "https://www.ibewlocal551.org/",
+      "applicationMethod": "Online / Local Office (Santa Rosa)",
+      "typicalWindow": "Periodic (Marin, Sonoma, Mendocino, Lake, Humboldt, Del Norte)",
+      "baselineStatus": "CHECK_MANUALLY",
+      "baselineNote": "Check 'For Those Interested In Apprenticeship' on IBEW 551 site.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "1 year high school Algebra (grade C or better)",
+        "Valid California driver's license",
+        "Aptitude test + oral interview"
+      ],
+      "status": "CHECK_MANUALLY",
+      "confidence": "fallback",
+      "evidence": "Check 'For Those Interested In Apprenticeship' on IBEW 551 site.",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "43a8e6b3622f6048",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.350Z",
+      "error": null
+    },
+    {
+      "id": "norcal-sc-jatc",
+      "name": "NorCal Sound & Communication JATC",
+      "local": "IBEW / NECA NorCal",
+      "trade": "Electrical",
+      "subtrade": "Sound & Communications (Low Voltage / VDV)",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Peninsula",
+        "North Bay",
+        "NorCal"
+      ],
+      "url": "https://www.norcal-jatc.com/",
+      "infoUrl": "https://www.norcal-jatc.com/",
+      "applicationMethod": "Online",
+      "typicalWindow": "Periodic / Rolling (San Leandro main office, 3-year program)",
+      "baselineStatus": "CHECK_MANUALLY",
+      "baselineNote": "Low-voltage / VDV electrical program (6,000 OJT hours). Check Apply Online tab.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "1 year high school Algebra (grade C or better)",
+        "Cannot be colorblind (color-coded wiring)",
+        "Valid driver's license and drug test"
+      ],
+      "status": "CHECK_MANUALLY",
+      "confidence": "fallback",
+      "evidence": "Low-voltage / VDV electrical program (6,000 OJT hours). Check Apply Online tab.",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "ebf682b7ae1d710b",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.355Z",
+      "error": null
+    },
+    {
+      "id": "ibew-340-sacramento",
+      "name": "Sacramento Electrical Training Center - IBEW Local 340",
+      "local": "IBEW Local 340",
+      "trade": "Electrical",
+      "subtrade": "Inside Wireman",
+      "regions": [
+        "Central Valley"
+      ],
+      "url": "https://www.340jatc.org/",
+      "infoUrl": "https://www.340jatc.org/",
+      "applicationMethod": "Online",
+      "typicalWindow": "Periodic / Year-round intake checks (Sacramento area)",
+      "baselineStatus": "OPEN",
+      "baselineNote": "Portal displays 'Apply Now' for Sacramento Electrical Training Center.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "1 year high school Algebra (grade C or better) or equivalent",
+        "Valid California driver's license",
+        "Aptitude test + oral interview"
+      ],
+      "status": "OPEN",
+      "confidence": "fallback",
+      "evidence": "Portal displays 'Apply Now' for Sacramento Electrical Training Center.",
+      "matchedPhrase": null,
+      "detectedDates": [
+        "November 11, 2026",
+        "October 14, 2026",
+        "September 13, 2026"
+      ],
+      "futureDates": [],
+      "allDates": [
+        "November 11, 2026",
+        "October 14, 2026",
+        "September 13, 2026"
+      ],
+      "httpStatus": 200,
+      "etag": "\"84e811fb324c8520455cfc4ec6ae2945\"",
+      "lastModified": "Fri, 04 Dec 2026 01:18:50 GMT",
+      "contentHash": "05d90a5720d2f9a6",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.388Z",
+      "error": null
+    },
+    {
+      "id": "ibew-684-modesto",
+      "name": "Central Valley JATC - IBEW Local 684",
+      "local": "IBEW Local 684",
+      "trade": "Electrical",
+      "subtrade": "Inside Wireman",
+      "regions": [
+        "Central Valley"
+      ],
+      "url": "https://cvjatc684.org/",
+      "infoUrl": "https://cvjatc684.org/",
+      "applicationMethod": "Online / Local Office (Modesto)",
+      "typicalWindow": "Periodic windows (Stanislaus / Merced / Tuolumne / Mariposa)",
+      "baselineStatus": "CHECK_MANUALLY",
+      "baselineNote": "Modesto-based Central Valley JATC; audit live site for current intake window.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "1 year high school Algebra (grade C or better)",
+        "Valid driver's license",
+        "Aptitude test + oral interview"
+      ],
+      "status": "CHECK_MANUALLY",
+      "confidence": "fallback",
+      "evidence": "Modesto-based Central Valley JATC; audit live site for current intake window.",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "089bde52e6a56e9a",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.508Z",
+      "error": null
+    },
+    {
+      "id": "calnev-lineman",
+      "name": "Cal-Nev JATC - Outside Power Lineman",
+      "local": "IBEW Locals 1245 & 47",
+      "trade": "Lineman & Utility",
+      "subtrade": "Outside Power Lineman",
+      "regions": [
+        "NorCal",
+        "Central Valley",
+        "East Bay",
+        "San Francisco",
+        "South Bay"
+      ],
+      "url": "https://calnevjatc.org/",
+      "infoUrl": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=9919",
+      "applicationMethod": "Online (calnevjatc.org)",
+      "typicalWindow": "Very sporadic 1-2 week windows (e.g. June 22 - July 3, 2026)",
+      "baselineStatus": "CLOSED",
+      "baselineNote": "Short 2-week windows announced on calnevjatc.org and IBEW 1245. Monitor daily.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "2 semesters high school Algebra or 1 semester college Algebra",
+        "Valid Commercial Driver's License (CDL) required (or upon indenture)",
+        "Willing to travel anywhere in California and Nevada",
+        "Physical climbing/field requirements + oral exam"
+      ],
+      "status": "CLOSED",
+      "confidence": "fallback",
+      "evidence": "Short 2-week windows announced on calnevjatc.org and IBEW 1245. Monitor daily.",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "fc205de408d34f01",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.719Z",
+      "error": null
+    },
+    {
+      "id": "calnev-tree-trimmer",
+      "name": "Cal-Nev JATC - Line Clearance Tree Trimmer",
+      "local": "IBEW Locals 1245, 47 & 465",
+      "trade": "Lineman & Utility",
+      "subtrade": "Line Clearance Tree Trimmer",
+      "regions": [
+        "NorCal",
+        "Central Valley",
+        "East Bay",
+        "North Bay"
+      ],
+      "url": "https://calnevjatctree.org/",
+      "infoUrl": "https://calnevjatctree.org/advancement-path/",
+      "applicationMethod": "Employer / Area Instructor",
+      "typicalWindow": "Ongoing enrollment via union line-clearance contractors",
+      "baselineStatus": "CLOSED",
+      "baselineNote": "Live portal notice (6/1/2026): program is closed until further notice. Monitor daily for reopening.",
+      "prerequisites": [
+        "Must be employed under a signatory IBEW 47, 465, or 1245 line-clearance contractor",
+        "Valid California driver's license (CDL permit + DOT physical for advancement)",
+        "Physical fitness for outdoor/aerial tree clearance work"
+      ],
+      "status": "CLOSED",
+      "confidence": "verified",
+      "evidence": "...tions below for more information. ******6/1/2026 THIS PROGRAM IS CLOSED UNTIL FURTHER NOTICE****** CDL Reimbursement Form Who is eligible for the CDL training reimbursement? If you are currently enrolled in the Califo...",
+      "matchedPhrase": "CLOSED UNTIL FURTHER NOTICE",
+      "detectedDates": [
+        "6/1/2026"
+      ],
+      "futureDates": [],
+      "allDates": [
+        "6/1/2026"
+      ],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "50e448f6040a1606",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.813Z",
+      "error": null
+    },
+    {
+      "id": "smart-104-hvac",
+      "name": "SMART / Sheet Metal Workers Local 104",
+      "local": "SMART Local 104",
+      "trade": "HVAC & Sheet Metal",
+      "subtrade": "Commercial HVAC, Service, Sheet Metal & Architectural",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Peninsula",
+        "North Bay",
+        "Central Valley",
+        "NorCal"
+      ],
+      "url": "https://smw104training.org/apply_now/",
+      "infoUrl": "https://www.smw104.org/apprenticeship",
+      "applicationMethod": "Online + Math Test Scheduling",
+      "typicalWindow": "Rolling / Frequent regional intakes (Livermore, San Jose, Fairfield, Mather, Modesto, Fresno)",
+      "baselineStatus": "OPEN",
+      "baselineNote": "Covers 49 CA counties with Bay Area and Central Valley training centers; electronic document submission required before math test.",
+      "prerequisites": [
+        "Age 18+ (17 with parent/guardian signature)",
+        "Valid photo ID (California driver's license required before dispatch)",
+        "High school diploma, GED, or sealed official transcript",
+        "Pass basic math test (scheduled after uploading documents)",
+        "Drug screening upon placement"
+      ],
+      "openPatterns": [
+        "apply now",
+        "submit.*application",
+        "online application"
+      ],
+      "status": "OPEN",
+      "confidence": "verified",
+      "evidence": "APPLY NOW – Sheet Metal Workers Local 104 (510) 483-9035 TOTAL TRACK APPLY NOW HOME Program Information Program Information Earn Your...",
+      "matchedPhrase": "APPLY NOW",
+      "detectedDates": [
+        "January 27, 2026",
+        "March 10, 2026",
+        "May 20, 2026",
+        "July 15, 2026"
+      ],
+      "futureDates": [],
+      "allDates": [
+        "January 27, 2026",
+        "March 10, 2026",
+        "May 20, 2026",
+        "July 15, 2026",
+        "September 16, 2026",
+        "November 18, 2026"
+      ],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "07e4ac12bfb295c0",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.815Z",
+      "error": null
+    },
+    {
+      "id": "ua-342-east-bay",
+      "name": "UA Local 342 - Plumbers, Steamfitters & HVAC/R",
+      "local": "UA Local 342",
+      "trade": "Pipe & Plumbing",
+      "subtrade": "Steamfitters, Pipefitters, Plumbers & Welders",
+      "regions": [
+        "East Bay"
+      ],
+      "url": "https://ua342.org/apprenticeship-application.aspx",
+      "infoUrl": "https://ua342.org/apprenticeship-application.aspx",
+      "applicationMethod": "Online",
+      "typicalWindow": "Once per year (typically May) - Concord (Alameda & Contra Costa)",
+      "baselineStatus": "CLOSED",
+      "baselineNote": "Annual online application window typically opens in May; leads to 2-year ranked waitlist.",
+      "prerequisites": [
+        "Minimum age 18",
+        "Valid driver's license",
+        "High school diploma, GED, or official transcripts",
+        "Written exam (math, spatial relations, mechanical aptitude - 75% minimum)",
+        "Oral interview; 5-year program (9,000 OJT + 1,080 classroom hours)"
+      ],
+      "closedPatterns": [
+        "once a year, currently in the month of may",
+        "applications are closed",
+        "currently closed"
+      ],
+      "status": "CLOSED",
+      "confidence": "verified",
+      "evidence": "...tep 1 - Submit an application. Applications are accepted online, once a year, currently in the month of May. You will need to provide/upload a driver&rsquo;s license and high school diploma, GED, or official transcripts during the a...",
+      "matchedPhrase": "once a year, currently in the month of May",
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "2f3e37dbe905ef70",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.910Z",
+      "error": null
+    },
+    {
+      "id": "ua-159-martinez",
+      "name": "UA Local 159 - Plumbers & Steamfitters",
+      "local": "UA Local 159",
+      "trade": "Pipe & Plumbing",
+      "subtrade": "Plumbers & Steamfitters",
+      "regions": [
+        "East Bay"
+      ],
+      "url": "https://ualocal159.org/apprenticeship.aspx",
+      "infoUrl": "https://ualocal159.org/apprenticeship.aspx",
+      "applicationMethod": "In-Person (1308 Roman Way, Martinez)",
+      "typicalWindow": "Short 2-week spring window (e.g. March 30 - April 10)",
+      "baselineStatus": "CLOSED",
+      "baselineNote": "In-person intake in Martinez, typically late March to early April each year.",
+      "prerequisites": [
+        "Minimum age 18",
+        "Valid picture ID / driver's license",
+        "High school diploma or GED brought in person",
+        "5-year apprenticeship starting at 40% journeyman rate"
+      ],
+      "status": "CLOSED",
+      "confidence": "fallback",
+      "evidence": "In-person intake in Martinez, typically late March to early April each year.",
+      "matchedPhrase": null,
+      "detectedDates": [
+        "March 30, 2026",
+        "April 10, 2026"
+      ],
+      "futureDates": [],
+      "allDates": [
+        "March 30, 2026",
+        "April 10, 2026"
+      ],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "1a9f4a0e72b4daa7",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.932Z",
+      "error": null
+    },
+    {
+      "id": "ua-38-sf",
+      "name": "UA Local 38 - Plumbers, Steamfitters & HVAC/R",
+      "local": "UA Local 38",
+      "trade": "Pipe & Plumbing",
+      "subtrade": "Plumbing, Pipefitting & HVAC/R",
+      "regions": [
+        "San Francisco",
+        "North Bay"
+      ],
+      "url": "http://www.ualocal38.org/?zone=/unionactive/view_article.cfm&HomeID=486694&page=UA20Local203820Tra",
+      "infoUrl": "http://www.ualocal38.org/?zone=/unionactive/view_article.cfm&HomeID=486694&page=UA20Local203820Tra",
+      "applicationMethod": "Downloadable Form + In-Person / Exam",
+      "typicalWindow": "Every 2 years - Next window: June 2027 (forms in May 2027)",
+      "baselineStatus": "OPENING_SOON",
+      "baselineNote": "Exams held every 2 years; next application date scheduled for June 2027 (forms downloadable May 2027).",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED plus official transcripts",
+        "Birth certificate or valid California driver's license",
+        "Written entrance exam"
+      ],
+      "status": "OPENING_SOON",
+      "confidence": "verified",
+      "evidence": "...pprenticeship Program Qualifications and Application Process The next application date is June 2027. Local 38's Apprenticeship Program conducts written examinations every two years. Please call the Training Depa...",
+      "matchedPhrase": "next application date",
+      "detectedDates": [
+        "June 2027"
+      ],
+      "futureDates": [
+        "June 2027"
+      ],
+      "allDates": [
+        "Nov 12, 2026",
+        "June 2027"
+      ],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "66393308fa6cf7b5",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:57.951Z",
+      "error": null
+    },
+    {
+      "id": "ua-467-san-mateo",
+      "name": "UA Local 467 - Plumbers, Steamfitters & HVAC/R",
+      "local": "UA Local 467",
+      "trade": "Pipe & Plumbing",
+      "subtrade": "Plumbing, Steamfitting & HVAC/R",
+      "regions": [
+        "Peninsula"
+      ],
+      "url": "https://www.ualocal467.org/apprenticeship.aspx",
+      "infoUrl": "https://www.ualocal467.org/apprenticeship.aspx",
+      "applicationMethod": "In-Person Only (1519 Rollins Rd, Burlingame - First 50)",
+      "typicalWindow": "Quarterly 3-hour window (9am-12pm): Jan 13, Apr 14, Jul 14, 2027",
+      "baselineStatus": "OPENING_SOON",
+      "baselineNote": "Next intake dates posted: Jan 13, Apr 14, and Jul 14, 2027 (9am-12pm). Strict cap of first 50 approved applicants.",
+      "prerequisites": [
+        "Official originals only (NO copies accepted)",
+        "State-issued license + Social Security Card or US Birth Certificate (or US Passport / Green Card)",
+        "High school diploma or GED",
+        "Official transcript showing 2 semesters of math with grade C- or higher (digital transcripts must arrive day PRIOR to intake via school/Parchment to info@467jatc.org)",
+        "Can only apply once every 12 months"
+      ],
+      "status": "OPENING_SOON",
+      "confidence": "verified",
+      "evidence": "...(Math) Apprentice Portal Instructor Portal Become an Apprentice ACCEPTING 2026 APPRENTICESHIP APPLICATIONS ON: Wednesday, October 14, 2026 from 9am-12pm OR Wednesday, January 13, 2027 from 9am-12pm OR Wednesday, April 14, 2027 from 9a...",
+      "matchedPhrase": "ACCEPTING 2026 APPRENTICESHIP APPLICATIONS ON",
+      "detectedDates": [
+        "January 13, 2027",
+        "April 14, 2027",
+        "July 14, 2027"
+      ],
+      "futureDates": [
+        "January 13, 2027",
+        "April 14, 2027",
+        "July 14, 2027"
+      ],
+      "allDates": [
+        "October 14, 2026",
+        "January 13, 2027",
+        "April 14, 2027",
+        "July 14, 2027"
+      ],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "6e29bf8e58b5fd67",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:58.196Z",
+      "error": null
+    },
+    {
+      "id": "ua-393-san-jose",
+      "name": "Pipe Trades Training Center - UA Local 393",
+      "local": "UA Local 393",
+      "trade": "Pipe & Plumbing",
+      "subtrade": "Plumbing, Steamfitting, HVAC/R & Residential Plumbing",
+      "regions": [
+        "South Bay"
+      ],
+      "url": "https://www.pttc.edu/apply",
+      "infoUrl": "https://www.pttc.edu/apply",
+      "applicationMethod": "Monthly Info Session -> Annual Exam (Early Year)",
+      "typicalWindow": "Info sessions monthly; entrance exam once a year (early calendar year)",
+      "baselineStatus": "OPENING_SOON",
+      "baselineNote": "Register for monthly Info Session to get application steps. Entrance exam typically early each year; Residential Plumbing uses contractor sponsorship.",
+      "prerequisites": [
+        "Attend monthly Information Session to receive application instructions",
+        "State-issued photo ID",
+        "High school diploma or GED",
+        "Entrance exam (max 3 lifetime attempts) for Plumbing/Steamfitting/HVACR",
+        "Residential Plumbing path requires 3 months work with a signatory Local 393 contractor"
+      ],
+      "soonPatterns": [
+        "information session is required before you can apply",
+        "monthly information session"
+      ],
+      "status": "OPENING_SOON",
+      "confidence": "verified",
+      "evidence": "...you're fully informed before applying. That is why attending our Information Session is required before you can apply. At our Information Session you will: Learn about the different trade programs we offer ​​Understand what it means to be a p...",
+      "matchedPhrase": "Information Session is required before you can apply",
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": "W/\"817d4fc3b7d296cdc31cee3784be192b\"",
+      "lastModified": null,
+      "contentHash": "840933f57868c5be",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:58.376Z",
+      "error": null
+    },
+    {
+      "id": "sprinkler-483-bay",
+      "name": "Sprinkler Fitters Local 483 (Fire Protection)",
+      "local": "UA Local 483",
+      "trade": "Fire Protection",
+      "subtrade": "Automatic Fire Sprinkler Fitters",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Peninsula",
+        "North Bay"
+      ],
+      "url": "https://www.sprinklerfitters483.org/",
+      "infoUrl": "https://www.sprinklerfitters483.org/",
+      "applicationMethod": "Online Portal",
+      "typicalWindow": "Sporadic unannounced windows ('check back here ONLY')",
+      "baselineStatus": "CLOSED",
+      "baselineNote": "Portal currently closed with no advance dates published - ideal target for daily 12 PM checks.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "Valid California driver's license and reliable transportation",
+        "Physically able to perform overhead/pipe installation work",
+        "Math/aptitude evaluation and drug screening"
+      ],
+      "closedPatterns": [
+        "currently closed",
+        "not accepting",
+        "check back"
+      ],
+      "openPatterns": [
+        "now accepting applications",
+        "applications are open",
+        "apply now"
+      ],
+      "status": "CLOSED",
+      "confidence": "verified",
+      "evidence": "...ler Fitters Local 483 Application Portal. NOTE: Applications are currently closed at this time. Once applications are open, the online portal will be updated. Office Staff does not know ahead of time when a...",
+      "matchedPhrase": "currently closed",
+      "detectedDates": [
+        "FEBRUARY 1, 2026",
+        "APRIL 1, 2026"
+      ],
+      "futureDates": [],
+      "allDates": [
+        "FEBRUARY 1, 2026",
+        "APRIL 1, 2026"
+      ],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "54bbc5ab5d6fae57",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:58.415Z",
+      "error": null
+    },
+    {
+      "id": "sprinkler-669-central-valley",
+      "name": "Road Sprinkler Fitters Local 669 (Central Valley / NorCal)",
+      "local": "UA Local 669",
+      "trade": "Fire Protection",
+      "subtrade": "Fire Sprinkler Fitters",
+      "regions": [
+        "Central Valley",
+        "NorCal"
+      ],
+      "url": "https://www.sprinklerfitters669.org/jatc.aspx?zone=JATC&pID=2953",
+      "infoUrl": "https://www.sprinklerfitters669.org/jatc.aspx?zone=JATC&pID=2953",
+      "applicationMethod": "Signatory Contractor Sponsorship / Online",
+      "typicalWindow": "Year-round via signatory contractors",
+      "baselineStatus": "YEAR_ROUND",
+      "baselineNote": "Covers areas outside Local 483's Bay Area jurisdiction including Central Valley.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "Valid driver's license",
+        "Employment/sponsorship with a Local 669 signatory fire protection contractor"
+      ],
+      "status": "YEAR_ROUND",
+      "confidence": "fallback",
+      "evidence": "Covers areas outside Local 483's Bay Area jurisdiction including Central Valley.",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "7a4f8e499eb6b0ce",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:58.430Z",
+      "error": null
+    },
+    {
+      "id": "neiep-local-8-elevator",
+      "name": "NEIEP - IUEC Local 8 (Elevator Constructors)",
+      "local": "IUEC Local 8",
+      "trade": "Elevator Constructors",
+      "subtrade": "Elevator & Escalator Mechanics",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Peninsula",
+        "North Bay",
+        "Central Valley",
+        "NorCal"
+      ],
+      "url": "https://www.neiep.org/elevator-apprenticeship-recruitment-opportunities/",
+      "infoUrl": "https://neieprecruitment.org/start/recruitments/9e4242d9-6511-491a-9780-5505d697144c",
+      "applicationMethod": "Online Only (Strict Cap, e.g. first 750 applicants)",
+      "typicalWindow": "Every 2 years (~10 days or until cap fills) - Next: April 2027 (Tentative)",
+      "baselineStatus": "OPENING_SOON",
+      "baselineNote": "Local 8 (San Francisco / Vallejo) upcoming recruitment listed as April 2027 tentative. Prior window capped at 750 applicants.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED PDF ready to upload immediately",
+        "Valid driver's license (strongly required for dispatch)",
+        "Pass EIAT (Elevator Industry Aptitude Test) + tool assessment + oral interview",
+        "High-urgency: online cap often fills within hours or days"
+      ],
+      "status": "OPENING_SOON",
+      "confidence": "fallback",
+      "evidence": "Local 8 (San Francisco / Vallejo) upcoming recruitment listed as April 2027 tentative. Prior window capped at 750 applicants.",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": "Fri, 04 Dec 2026 01:28:58 GMT",
+      "contentHash": "abd62d7280f73da0",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:58.561Z",
+      "error": null
+    },
+    {
+      "id": "insulators-16-bay",
+      "name": "Heat & Frost Insulators & Allied Workers Local 16",
+      "local": "HFIAW Local 16",
+      "trade": "Insulation & Asbestos",
+      "subtrade": "Mechanical Insulation, Firestop & Asbestos/Abatement",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Peninsula",
+        "North Bay",
+        "Central Valley",
+        "NorCal"
+      ],
+      "url": "https://www.insulators16.org/",
+      "infoUrl": "https://www.insulators16.org/",
+      "applicationMethod": "Online / Benicia Training Center",
+      "typicalWindow": "Periodic / Quarterly intakes (Northern CA & Bay Area)",
+      "baselineStatus": "CHECK_MANUALLY",
+      "baselineNote": "Covers mechanical insulation, firestopping, and asbestos abatement across NorCal; audit live portal.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "Valid California driver's license",
+        "Physically able to wear respirators and work in industrial/refinery settings",
+        "Drug screening"
+      ],
+      "status": "CHECK_MANUALLY",
+      "confidence": "fallback",
+      "evidence": "Covers mechanical insulation, firestopping, and asbestos abatement across NorCal; audit live portal.",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "81bc4ba63dc2a143",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:58.731Z",
+      "error": null
+    },
+    {
+      "id": "oe3-heavy-equipment",
+      "name": "Operating Engineers Local 3 (OE3) - Heavy Equipment & Crane",
+      "local": "IUOE Local 3",
+      "trade": "Heavy Equipment & Operating Engineers",
+      "subtrade": "Heavy Equipment Operator, Crane, Mechanic & Grading",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Peninsula",
+        "North Bay",
+        "Central Valley",
+        "NorCal"
+      ],
+      "url": "https://www.oe3.org/become-a-member/",
+      "infoUrl": "https://www.oe3.org/wp-content/uploads/2016/06/CA-JATC_Apprenticeship_Application_REV_6.17.2016.pdf",
+      "applicationMethod": "Mail / Rancho Murieta Training Center",
+      "typicalWindow": "Periodic intakes (Rancho Murieta / Sloughhouse training center)",
+      "baselineStatus": "CHECK_MANUALLY",
+      "baselineNote": "High-value trade addition: cranes, heavy equipment, mechanics, and surveyors across NorCal.",
+      "prerequisites": [
+        "Minimum age 18",
+        "Valid California driver's license + current original DMV printout (mandatory at application)",
+        "California Commercial Driver's Permit required at interview for Crane, Mechanic, Boring, and Lube Tech branches",
+        "Computer-based skills assessment test",
+        "Willingness to commute long distances across NorCal"
+      ],
+      "status": "CHECK_MANUALLY",
+      "confidence": "fallback",
+      "evidence": "High-value trade addition: cranes, heavy equipment, mechanics, and surveyors across NorCal.",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": "Fri, 04 Dec 2026 01:28:59 GMT",
+      "contentHash": "05807c510db52605",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:58.856Z",
+      "error": null
+    },
+    {
+      "id": "oe3-technical-engineers",
+      "name": "OE3 Technical Engineers - Construction Surveyor & Inspector",
+      "local": "IUOE Local 3",
+      "trade": "Heavy Equipment & Operating Engineers",
+      "subtrade": "Construction Surveyor & Special Inspector",
+      "regions": [
+        "NorCal",
+        "Central Valley",
+        "East Bay",
+        "San Francisco",
+        "South Bay"
+      ],
+      "url": "https://teapprenticeship.org/locations/oe3-district-80-offices/",
+      "infoUrl": "https://teapprenticeship.org/locations/oe3-district-80-offices/",
+      "applicationMethod": "Online / Orientation",
+      "typicalWindow": "Periodic orientation dates (Rancho Murieta)",
+      "baselineStatus": "CHECK_MANUALLY",
+      "baselineNote": "Often-overlooked high-pay union apprenticeship for land surveying and construction inspection.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "Strong algebra/trigonometry foundation (sample surveyor test on site)",
+        "Valid California driver's license",
+        "Attend scheduled orientation and pass entrance exam"
+      ],
+      "soonPatterns": [
+        "check for scheduled orientation date",
+        "orientation date"
+      ],
+      "status": "OPENING_SOON",
+      "confidence": "verified",
+      "evidence": "...eyor Apprentice Program Apply Now! Inspector Application Process Check for Scheduled Orientation Date Free Learning Express Library Test Practice through calapprenticeship.org Sample Surveyor Test © Copyright - Technical Engin...",
+      "matchedPhrase": "Check for Scheduled Orientation Date",
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "05168a330319aac2",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:58.893Z",
+      "error": null
+    },
+    {
+      "id": "boilermakers-549",
+      "name": "Boilermakers Local 549 (Industrial Welding & Power Plants)",
+      "local": "IBB Local 549",
+      "trade": "Boilermakers",
+      "subtrade": "Industrial Boilermaker, High-Pressure Welding & Rigging",
+      "regions": [
+        "East Bay",
+        "NorCal",
+        "Central Valley"
+      ],
+      "url": "https://boilermakerslocal549.org/",
+      "infoUrl": "https://boilermakerslocal549.org/",
+      "applicationMethod": "In-Person (2191 Piedmont Way, Pittsburg)",
+      "typicalWindow": "2nd Friday of every month (Benicia training facility)",
+      "baselineStatus": "YEAR_ROUND",
+      "baselineNote": "Accepts apprenticeship applications on the 2nd Friday of every month in Pittsburg, CA.",
+      "prerequisites": [
+        "Minimum age 18",
+        "Valid driver's license or photo ID at sign-up",
+        "Birth certificate and high school diploma or GED required during process",
+        "6,000 OJT hours + 4 weeks/year classroom in Benicia",
+        "Refinery/power plant safety & drug testing clearance"
+      ],
+      "status": "YEAR_ROUND",
+      "confidence": "blocked",
+      "evidence": "Accepts apprenticeship applications on the 2nd Friday of every month in Pittsburg, CA. (Auto-check note: HTTP 403 bot/security challenge)",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 403,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": null,
+      "auditMode": "fallback",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:58.979Z",
+      "error": "HTTP 403 bot/security challenge"
+    },
+    {
+      "id": "stationary-engineers-39",
+      "name": "Stationary Engineers Local 39 (Facilities & Building HVAC)",
+      "local": "IUOE Local 39",
+      "trade": "Stationary Engineers",
+      "subtrade": "Building Operations, Hospitals, Commercial HVAC & Water Treatment",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Central Valley",
+        "NorCal"
+      ],
+      "url": "https://www.local39.org/en",
+      "infoUrl": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=550",
+      "applicationMethod": "Periodic Exam / Training Centers (SF, Hayward, Santa Clara, Sac, Fresno)",
+      "typicalWindow": "Periodic exam windows posted under Training & Apprenticeship",
+      "baselineStatus": "CHECK_MANUALLY",
+      "baselineNote": "High-value addition: maintains hospitals, skyscrapers, universities, and water plants.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "Written entrance exam",
+        "Physical ability to operate/maintain mechanical plant equipment",
+        "4-year program (48 months)"
+      ],
+      "status": "CHECK_MANUALLY",
+      "confidence": "blocked",
+      "evidence": "High-value addition: maintains hospitals, skyscrapers, universities, and water plants. (Auto-check note: HTTP 429 bot/security challenge)",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 429,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": null,
+      "auditMode": "fallback",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:59.079Z",
+      "error": "HTTP 429 bot/security challenge"
+    },
+    {
+      "id": "carpenters-ctcnc",
+      "name": "NorCal Carpenters Training Committee (CTCNC - 11 Crafts)",
+      "local": "NorCal Carpenters",
+      "trade": "Carpenters & Millwrights",
+      "subtrade": "Carpenter, Millwright, Pile Driver, Scaffold, Drywall & Acoustic",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Peninsula",
+        "North Bay",
+        "Central Valley",
+        "NorCal"
+      ],
+      "url": "https://onlineapp.ctcnc.org/",
+      "auditUrl": "https://www.ctcnc.org/",
+      "infoUrl": "https://www.ctcnc.org/",
+      "applicationMethod": "Online Year-Round (Pleasanton, Fairfield, Morgan Hill, Fresno)",
+      "typicalWindow": "Open enrollment year-round (purged every 2 years)",
+      "baselineStatus": "YEAR_ROUND",
+      "baselineNote": "Online applications accepted year-round across 46 NorCal counties (Millwrights via Pleasanton; Pile Drivers via Fairfield).",
+      "prerequisites": [
+        "Age 18+ (17 with parent/guardian signature)",
+        "High school diploma/GED OR 6 months/1,500 hrs construction experience OR approved pre-apprenticeship",
+        "Millwright applicants additionally require 1 year of high school Algebra",
+        "Valid driver's license and reliable transportation recommended"
+      ],
+      "status": "YEAR_ROUND",
+      "confidence": "fallback",
+      "evidence": "Online applications accepted year-round across 46 NorCal counties (Millwrights via Pleasanton; Pile Drivers via Fairfield).",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": "Fri, 04 Dec 2026 01:28:59 GMT",
+      "contentHash": "c95abfaeb22baa11",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:59.138Z",
+      "error": null
+    },
+    {
+      "id": "ironworkers-155-norcal",
+      "name": "Ironworkers Local 155 / University of Iron (Structural & Reinforcing)",
+      "local": "IW Locals 155, 377 & 378",
+      "trade": "Ironworkers",
+      "subtrade": "Structural Steel, Rigging, Welding & Reinforcing",
+      "regions": [
+        "Central Valley",
+        "East Bay",
+        "San Francisco"
+      ],
+      "url": "https://www.ironworkers155.org/en/news-details/news/apprenticeship-program/21663/64500",
+      "infoUrl": "https://www.ironworkers155.org/en/news-details/news/apprenticeship-program/21663/64500",
+      "applicationMethod": "In-Person (Fresno Mon-Fri 9-11am / Benicia University of Iron)",
+      "typicalWindow": "Ongoing weekday mornings (Fresno 9-11am) & Benicia training center",
+      "baselineStatus": "YEAR_ROUND",
+      "baselineNote": "Local 155 Fresno accepts applications Mon-Fri 9am-11am; Bay Area Locals 377/378 train at University of Iron (3150 Bayshore Rd, Benicia).",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED",
+        "Good physical condition, agility, and balance (working at heights)",
+        "Drug and alcohol free",
+        "4-year program (200 classroom hours/year)"
+      ],
+      "status": "YEAR_ROUND",
+      "confidence": "blocked",
+      "evidence": "Local 155 Fresno accepts applications Mon-Fri 9am-11am; Bay Area Locals 377/378 train at University of Iron (3150 Bayshore Rd, Benicia). (Auto-check note: HTTP 429 bot/security challenge)",
+      "matchedPhrase": null,
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 429,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": null,
+      "auditMode": "fallback",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:59.207Z",
+      "error": "HTTP 429 bot/security challenge"
+    },
+    {
+      "id": "dc16-glaziers-painters",
+      "name": "District Council 16 (Glaziers, Painters, Drywall & Flooring)",
+      "local": "IUPAT District Council 16",
+      "trade": "Glaziers & Finishing Trades",
+      "subtrade": "Architectural Glazier, Commercial Painter, Taper & Floor Coverer",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Peninsula",
+        "North Bay",
+        "Central Valley",
+        "NorCal"
+      ],
+      "url": "https://dc16apprentice.org/join/",
+      "infoUrl": "https://dc16apprentice.org/join/",
+      "applicationMethod": "Online",
+      "typicalWindow": "Rolling / Ongoing online intake",
+      "baselineStatus": "OPEN",
+      "baselineNote": "Covers high-paying architectural glass (Glaziers), commercial painting, drywall finishing, and flooring across NorCal.",
+      "prerequisites": [
+        "Minimum age 18",
+        "High school diploma or GED (or equivalent trade requirement)",
+        "Valid driver's license and reliable transportation",
+        "Physically capable of lifting glass/materials and working on lifts/scaffolds"
+      ],
+      "openPatterns": [
+        "register for testing",
+        "apply online"
+      ],
+      "status": "OPEN",
+      "confidence": "verified",
+      "evidence": "...st Programs, you must first contact the administration office to register for testing at 510-785-8467 . Testing space is limited. To reserve your place for testing, YOU MUST MAKE AN APPOINTMENT IN ADVANCE. You...",
+      "matchedPhrase": "register for testing",
+      "detectedDates": [],
+      "futureDates": [],
+      "allDates": [],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "4dcc63d21bf64321",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:59.237Z",
+      "error": null
+    },
+    {
+      "id": "liuna-norcal-laborers",
+      "name": "NorCal Laborers Training Center (LiUNA)",
+      "local": "LiUNA NorCal",
+      "trade": "Laborers",
+      "subtrade": "Construction Craft Laborer, Utility & Concrete",
+      "regions": [
+        "San Francisco",
+        "East Bay",
+        "South Bay",
+        "Peninsula",
+        "North Bay",
+        "Central Valley",
+        "NorCal"
+      ],
+      "url": "https://www.norcaltc.org/",
+      "infoUrl": "https://www.norcaltc.org/",
+      "applicationMethod": "Local Union Hall / Contractor Sponsorship",
+      "typicalWindow": "Ongoing via local LiUNA halls & pre-apprenticeship partners",
+      "baselineStatus": "YEAR_ROUND",
+      "baselineNote": "46 NorCal counties; strong entry point into union construction with fast pathway to full benefits.",
+      "prerequisites": [
+        "Minimum age 18",
+        "Valid driver's license and reliable transportation",
+        "Physically able to perform heavy construction labor",
+        "Drug screening and safety orientation"
+      ],
+      "status": "YEAR_ROUND",
+      "confidence": "fallback",
+      "evidence": "46 NorCal counties; strong entry point into union construction with fast pathway to full benefits.",
+      "matchedPhrase": null,
+      "detectedDates": [
+        "MAR 2027",
+        "DEC 2026"
+      ],
+      "futureDates": [
+        "MAR 2027",
+        "DEC 2026"
+      ],
+      "allDates": [
+        "MAR 2027",
+        "DEC 2026",
+        "SEP 2026",
+        "JUN 2026",
+        "MAR 2026",
+        "DEC 2025"
+      ],
+      "httpStatus": 200,
+      "etag": null,
+      "lastModified": null,
+      "contentHash": "b0fe31edf3f059be",
+      "auditMode": "live",
+      "notModified": false,
+      "lastChecked": "2026-12-04T01:28:59.320Z",
+      "error": null
+    }
+  ]
+}
+;
+window.__PREVIEW_CHANGES__ = {
+  "lastUpdatedAt": "2026-12-04T01:28:57.101Z",
+  "latestRunChanges": 3,
+  "changes": [
+    {
+      "id": "ibew-595-alameda:OPENING_SOON:2026-12-04",
+      "programId": "ibew-595-alameda",
+      "name": "Alameda County JATC - IBEW Local 595",
+      "local": "IBEW Local 595",
+      "trade": "Electrical",
+      "url": "https://www.595jatc.org/home",
+      "type": "STATUS_CHANGE",
+      "fromStatus": "CHECK_MANUALLY",
+      "toStatus": "OPENING_SOON",
+      "evidence": "...se tab to navigate through the menu items. GENERAL ANNOUNCEMENTS 2027 APPLICATION WINDOWS: Inside Wireman- 1st Tuesday of Each Month Starting March 2027 (Limit 100 Applications per Window) Residential Program- Marc...",
+      "detectedAt": "2026-12-04T01:28:57.101Z"
+    },
+    {
+      "id": "calnev-tree-trimmer:CLOSED:2026-12-04",
+      "programId": "calnev-tree-trimmer",
+      "name": "Cal-Nev JATC - Line Clearance Tree Trimmer",
+      "local": "IBEW Locals 1245, 47 & 465",
+      "trade": "Lineman & Utility",
+      "url": "https://calnevjatctree.org/",
+      "type": "STATUS_CHANGE",
+      "fromStatus": "YEAR_ROUND",
+      "toStatus": "CLOSED",
+      "evidence": "...tions below for more information. ******6/1/2026 THIS PROGRAM IS CLOSED UNTIL FURTHER NOTICE****** CDL Reimbursement Form Who is eligible for the CDL training reimbursement? If you are currently enrolled in the Califo...",
+      "detectedAt": "2026-12-04T01:28:57.101Z"
+    },
+    {
+      "id": "oe3-technical-engineers:OPENING_SOON:2026-12-04",
+      "programId": "oe3-technical-engineers",
+      "name": "OE3 Technical Engineers - Construction Surveyor & Inspector",
+      "local": "IUOE Local 3",
+      "trade": "Heavy Equipment & Operating Engineers",
+      "url": "https://teapprenticeship.org/locations/oe3-district-80-offices/",
+      "type": "STATUS_CHANGE",
+      "fromStatus": "CHECK_MANUALLY",
+      "toStatus": "OPENING_SOON",
+      "evidence": "...eyor Apprentice Program Apply Now! Inspector Application Process Check for Scheduled Orientation Date Free Learning Express Library Test Practice through calapprenticeship.org Sample Surveyor Test © Copyright - Technical Engin...",
+      "detectedAt": "2026-12-04T01:28:57.101Z"
+    }
+  ]
+}
+;
+(function() {
+  const origFetch = window.fetch ? window.fetch.bind(window) : null;
+  window.fetch = async function(url, opts) {
+    const u = String(url || "");
+    if (u.includes("apprenticeships.json")) {
+      return new Response(JSON.stringify(window.__PREVIEW_DATA__), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+    if (u.includes("changes.json")) {
+      return new Response(JSON.stringify(window.__PREVIEW_CHANGES__), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+    if (u.includes("/api/alerts/subscribe")) {
+      const body = JSON.parse(opts?.body || "{}");
+      const target = body.programs?.length ? "JATC alert" : (body.regions?.length ? body.regions.join(", ") + " area alert" : "All-Region alert");
+      return new Response(JSON.stringify({
+        ok: true,
+        message: "Preview mode: " + target + " validated for " + (body.email || "your email") + "! Deploy with wrangler to send live 12:00 PM email alerts."
+      }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+    return origFetch ? origFetch(url, opts) : Promise.reject(new Error("Offline preview"));
+  };
+})();
+</script>
+<script>
+/**
+ * ApprenticeshipWatch 2-Level Geographic Directory Controller
+ * Level 1: San Francisco Bay Area | Greater Sacramento | Central Valley | Northern California
+ * Level 2: Clean sub-area drill-down (e.g., East Bay, San Francisco, South Bay, Peninsula, North Bay)
+ * Every JATC row has proposed dates in the middle and a 1-click "Get Alert" button on the right.
+ */
+
+const STATUS_META = {
+  OPEN: { label: "OPEN NOW", priority: 1 },
+  OPENING_SOON: { label: "UPCOMING DATE", priority: 2 },
+  YEAR_ROUND: { label: "YEAR-ROUND", priority: 3 },
+  CHECK_MANUALLY: { label: "CHECK SITE", priority: 4 },
+  CLOSED: { label: "CLOSED", priority: 5 },
+};
+
+const BAY_AREA_REGIONS = ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay"];
+
+// Explicit geographic hierarchy so every region opens clean, intuitive sub-areas
+const REGION_TREE = [
+  {
+    id: "sf-bay-area",
+    name: "San Francisco Bay Area",
+    shortName: "SF Bay Area",
+    desc: "SF, East Bay, South Bay, Peninsula & North Bay",
+    alertRegion: "San Francisco",
+    match: (p) => (p.regions || []).some((r) => BAY_AREA_REGIONS.includes(r)),
+    subareas: [
+      {
+        id: "bay-all",
+        name: "All SF Bay Area",
+        cities: "All 9 Bay Area Counties",
+        alertRegion: "East Bay",
+        match: (p) => (p.regions || []).some((r) => BAY_AREA_REGIONS.includes(r)),
+      },
+      {
+        id: "east-bay",
+        name: "East Bay",
+        cities: "Alameda & Contra Costa (Martinez, Concord, San Leandro, Livermore, Pittsburg)",
+        alertRegion: "East Bay",
+        match: (p) => (p.regions || []).includes("East Bay"),
+      },
+      {
+        id: "san-francisco",
+        name: "San Francisco",
+        cities: "San Francisco City & County",
+        alertRegion: "San Francisco",
+        match: (p) => (p.regions || []).includes("San Francisco"),
+      },
+      {
+        id: "south-bay",
+        name: "South Bay",
+        cities: "Santa Clara County & Silicon Valley (San Jose)",
+        alertRegion: "South Bay",
+        match: (p) => (p.regions || []).includes("South Bay"),
+      },
+      {
+        id: "peninsula",
+        name: "Peninsula",
+        cities: "San Mateo County (Burlingame, San Mateo)",
+        alertRegion: "Peninsula",
+        match: (p) => (p.regions || []).includes("Peninsula"),
+      },
+      {
+        id: "north-bay",
+        name: "North Bay",
+        cities: "Marin, Sonoma, Solano & Napa (Santa Rosa, Vallejo, Fairfield)",
+        alertRegion: "North Bay",
+        match: (p) => (p.regions || []).includes("North Bay"),
+      },
+    ],
+  },
+  {
+    id: "sacramento",
+    name: "Greater Sacramento",
+    shortName: "Sacramento",
+    desc: "Sacramento, Rancho Murieta, Mather & Capital Region",
+    alertRegion: "Central Valley",
+    match: (p) => {
+      const text = `${p.id} ${p.name} ${p.typicalWindow} ${p.applicationMethod}`.toLowerCase();
+      return (
+        p.id === "ibew-340-sacramento" ||
+        text.includes("sacramento") ||
+        text.includes("rancho murieta") ||
+        text.includes("mather") ||
+        (p.regions || []).includes("NorCal")
+      );
+    },
+    subareas: [
+      {
+        id: "sac-all",
+        name: "All Greater Sacramento",
+        cities: "Sacramento, Rancho Murieta, Mather, Roseville & Capital Region",
+        alertRegion: "Central Valley",
+        match: (p) => {
+          const text = `${p.id} ${p.name} ${p.typicalWindow} ${p.applicationMethod}`.toLowerCase();
+          return (
+            p.id === "ibew-340-sacramento" ||
+            text.includes("sacramento") ||
+            text.includes("rancho murieta") ||
+            text.includes("mather") ||
+            (p.regions || []).includes("NorCal")
+          );
+        },
+      },
+      {
+        id: "sac-local",
+        name: "Sacramento & Rancho Murieta Centers",
+        cities: "IBEW 340, OE3 Training Center, SMART 104 Mather, Local 39 Sac",
+        alertRegion: "Central Valley",
+        match: (p) => {
+          const text = `${p.id} ${p.name} ${p.typicalWindow} ${p.applicationMethod}`.toLowerCase();
+          return (
+            p.id === "ibew-340-sacramento" ||
+            text.includes("sacramento") ||
+            text.includes("rancho murieta") ||
+            text.includes("mather")
+          );
+        },
+      },
+      {
+        id: "sac-regional",
+        name: "Multi-County Trades Serving Sacramento",
+        cities: "Cal-Nev Lineman, Carpenters, DC 16, Sprinkler 669, Laborers",
+        alertRegion: "NorCal",
+        match: (p) => (p.regions || []).includes("NorCal"),
+      },
+    ],
+  },
+  {
+    id: "central-valley",
+    name: "Central Valley",
+    shortName: "Central Valley",
+    desc: "Modesto, Stockton, Fresno & San Joaquin Valley",
+    alertRegion: "Central Valley",
+    match: (p) => (p.regions || []).includes("Central Valley"),
+    subareas: [
+      {
+        id: "cv-all",
+        name: "All Central Valley",
+        cities: "Modesto, Stockton, Fresno & San Joaquin Valley",
+        alertRegion: "Central Valley",
+        match: (p) => (p.regions || []).includes("Central Valley"),
+      },
+      {
+        id: "cv-north",
+        name: "Modesto & Stockton",
+        cities: "Stanislaus, San Joaquin & North Valley (IBEW 684, SMART 104, Regional)",
+        alertRegion: "Central Valley",
+        match: (p) =>
+          (p.regions || []).includes("Central Valley") &&
+          p.id !== "ibew-340-sacramento",
+      },
+      {
+        id: "cv-south",
+        name: "Fresno & South Valley",
+        cities: "Fresno, Madera & South Valley (Ironworkers 155, SMART 104, Local 39, Regional)",
+        alertRegion: "Central Valley",
+        match: (p) => {
+          const text = `${p.id} ${p.name} ${p.typicalWindow} ${p.applicationMethod}`.toLowerCase();
+          return (
+            p.id === "ironworkers-155-norcal" ||
+            text.includes("fresno") ||
+            ((p.regions || []).includes("Central Valley") && (p.regions || []).includes("NorCal"))
+          );
+        },
+      },
+    ],
+  },
+  {
+    id: "northern-california",
+    name: "Northern California",
+    shortName: "Northern California",
+    desc: "46-County & Statewide Programs (Lineman, OE3, SMART 104, Carpenters)",
+    alertRegion: "NorCal",
+    match: (p) => (p.regions || []).includes("NorCal"),
+    subareas: [
+      {
+        id: "norcal-all",
+        name: "All Multi-County NorCal Programs",
+        cities: "Programs accepting applicants across 46+ Northern California counties",
+        alertRegion: "NorCal",
+        match: (p) => (p.regions || []).includes("NorCal"),
+      },
+      {
+        id: "norcal-lineman",
+        name: "Utility & Lineman",
+        cities: "Cal-Nev Outside Power Lineman & Line Clearance Tree Trimmer",
+        alertRegion: "NorCal",
+        match: (p) => (p.regions || []).includes("NorCal") && p.trade === "Lineman & Utility",
+      },
+      {
+        id: "norcal-heavy",
+        name: "Heavy Equipment, Industrial & Structural",
+        cities: "OE3, Boilermakers 549, Stationary Engineers 39, Carpenters, Laborers",
+        alertRegion: "NorCal",
+        match: (p) =>
+          (p.regions || []).includes("NorCal") &&
+          ["Heavy Equipment & Operating Engineers", "Boilermakers", "Stationary Engineers", "Carpenters & Millwrights", "Laborers"].includes(p.trade),
+      },
+    ],
+  },
+];
+
+const STORAGE_KEY = "apprenticeshipwatch_prereqs_v1";
+
+let allPrograms = [];
+let selectedRegionId = "sf-bay-area";
+let selectedSubareaId = "bay-all";
+let selectedStatus = "ALL";
+let savedChecks = loadSavedChecks();
+
+function loadSavedChecks() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveChecks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
+  } catch {
+    // Ignore private browsing storage errors
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/<\/g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatLocalTime(isoString) {
+  if (!isoString) return "Not audited yet";
+  const d = new Date(isoString);
+  if (Number.isNaN(d.getTime())) return isoString;
+  return d.toLocaleString("en-US", {
+    timeZone: "America/Los_Angeles",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
+function getCurrentRegion() {
+  return REGION_TREE.find((r) => r.id === selectedRegionId) || REGION_TREE[0];
+}
+
+function getCurrentSubarea() {
+  const reg = getCurrentRegion();
+  return reg.subareas.find((s) => s.id === selectedSubareaId) || reg.subareas[0];
+}
+
+function renderRegionGrid() {
+  const grid = document.getElementById("regionGrid");
+  grid.innerHTML = REGION_TREE.map((reg) => {
+    const matches = allPrograms.filter(reg.match);
+    const activeCount = matches.filter((p) => p.status === "OPEN" || p.status === "OPENING_SOON").length;
+    const isActive = reg.id === selectedRegionId;
+    return `<button class="region-card ${isActive ? "active" : ""}" data-region-id="${escapeHtml(reg.id)}" type="button" role="tab" aria-selected="${isActive}">
+      <div class="region-card-top">
+        <span class="region-name">${escapeHtml(reg.name)}<\/span>
+        <span class="region-count">${matches.length}<\/span>
+      <\/div>
+      <div class="region-desc">${escapeHtml(reg.desc)}<\/div>
+      ${activeCount > 0 ? `<div class="region-open-tag">${activeCount} open or dated<\/div>` : ""}
+    <\/button>`;
+  }).join("");
+}
+
+function renderSubareaPills() {
+  const reg = getCurrentRegion();
+  document.getElementById("subareaLabel").textContent = `2. Sub-Area in ${reg.name}`;
+
+  const container = document.getElementById("subareaPills");
+  container.innerHTML = reg.subareas
+    .map((sub) => {
+      const count = allPrograms.filter(sub.match).length;
+      const isActive = sub.id === selectedSubareaId;
+      return `<button class="subarea-pill ${isActive ? "active" : ""}" data-subarea-id="${escapeHtml(sub.id)}" type="button" role="tab" aria-selected="${isActive}">
+        <span>${escapeHtml(sub.name)}<\/span>
+        <span class="sub-count">${count}<\/span>
+      <\/button>`;
+    })
+    .join("");
+}
+
+function renderChanges(changeData) {
+  const panel = document.getElementById("changesPanel");
+  const list = document.getElementById("changesList");
+  const pill = document.getElementById("changesCountPill");
+
+  const recent = (changeData?.changes || []).slice(0, 6);
+  if (recent.length === 0) {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.remove("hidden");
+  pill.textContent = `${recent.length} update${recent.length === 1 ? "" : "s"}`;
+  list.innerHTML = recent
+    .map((c) => {
+      const detail =
+        c.type === "STATUS_CHANGE"
+          ? `<strong>${escapeHtml(c.fromStatus)} -&gt; ${escapeHtml(c.toStatus)}<\/strong>`
+          : `Portal text updated (${escapeHtml(c.toStatus)})`;
+      return `<li>
+        <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.name)}<\/a>:
+        ${detail}
+      <\/li>`;
+    })
+    .join("");
+}
+
+function renderStatusCounts(areaPrograms) {
+  const counts = { ALL: areaPrograms.length, OPEN: 0, OPENING_SOON: 0, YEAR_ROUND: 0, CLOSED: 0, CHECK_MANUALLY: 0 };
+  for (const p of areaPrograms) {
+    if (counts[p.status] !== undefined) counts[p.status]++;
+  }
+  document.getElementById("tabAll").textContent = counts.ALL;
+  document.getElementById("tabOpen").textContent = counts.OPEN;
+  document.getElementById("tabSoon").textContent = counts.OPENING_SOON;
+  document.getElementById("tabYear").textContent = counts.YEAR_ROUND;
+  document.getElementById("tabClosed").textContent = counts.CLOSED;
+  document.getElementById("tabCheck").textContent = counts.CHECK_MANUALLY;
+}
+
+function renderBoard() {
+  const reg = getCurrentRegion();
+  const sub = getCurrentSubarea();
+  const areaPrograms = allPrograms.filter(sub.match);
+  renderStatusCounts(areaPrograms);
+
+  document.getElementById("areaBreadcrumb").textContent =
+    sub.name.startsWith("All ") ? reg.name : `${reg.name}  >  ${sub.name}`;
+  document.getElementById("selectedAreaTitle").textContent = `${sub.name} JATCs`;
+  document.getElementById("selectedAreaSub").textContent = sub.cities;
+
+  const areaAlertBtn = document.getElementById("selectedAreaAlertBtn");
+  areaAlertBtn.textContent = `Get Alert for ${sub.name}`;
+
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const trade = document.getElementById("tradeFilter").value;
+
+  const filtered = areaPrograms
+    .filter((p) => {
+      if (selectedStatus !== "ALL" && p.status !== selectedStatus) return false;
+      if (trade !== "ALL" && p.trade !== trade) return false;
+      if (q) {
+        const hay = [
+          p.name,
+          p.local,
+          p.trade,
+          p.subtrade,
+          p.typicalWindow,
+          p.applicationMethod,
+          p.evidence,
+          ...(p.regions || []),
+          ...(p.prerequisites || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      const pa = STATUS_META[a.status]?.priority ?? 9;
+      const pb = STATUS_META[b.status]?.priority ?? 9;
+      if (pa !== pb) return pa - pb;
+      return a.trade.localeCompare(b.trade) || a.name.localeCompare(b.name);
+    });
+
+  document.getElementById("resultsCount").textContent = `${filtered.length} JATC${filtered.length === 1 ? "" : "s"}`;
+
+  const container = document.getElementById("jatcList");
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="loading-row">No JATCs match those filters in ${escapeHtml(sub.name)}. Click Reset to view all programs in this area.<\/div>`;
+    return;
+  }
+
+  container.innerHTML = filtered
+    .map((p) => {
+      const meta = STATUS_META[p.status] || { label: p.status };
+      const dateChips = (p.detectedDates || [])
+        .map((d) => `<span class="date-chip">${escapeHtml(d)}<\/span>`)
+        .join("");
+
+      const prereqs = p.prerequisites || [];
+      const doneCount = prereqs.filter((_, idx) => savedChecks[`${p.id}:${idx}`]).length;
+      const prereqHtml = prereqs
+        .map((req, idx) => {
+          const key = `${p.id}:${idx}`;
+          const checked = Boolean(savedChecks[key]);
+          return `<li>
+            <label>
+              <input type="checkbox" data-prereq-key="${escapeHtml(key)}" ${checked ? "checked" : ""} />
+              <span class="${checked ? "prereq-done" : ""}">${escapeHtml(req)}<\/span>
+            <\/label>
+          <\/li>`;
+        })
+        .join("");
+
+      return `<div class="jatc-row">
+        <div class="row-main">
+          <div class="row-title-line">
+            <span class="badge badge-${escapeHtml(p.status)}">${escapeHtml(meta.label)}<\/span>
+            <a class="row-title" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.name)}<\/a>
+          <\/div>
+          <div class="row-meta">${escapeHtml(p.trade)} &middot; ${escapeHtml(p.subtrade)}<\/div>
+          <details class="prereq-inline">
+            <summary>Prerequisites (${doneCount}/${prereqs.length} ready)<\/summary>
+            <ul>${prereqHtml}<\/ul>
+          <\/details>
+        <\/div>
+
+        <div class="row-dates">
+          ${dateChips ? `<div class="date-chips-wrap">${dateChips}<\/div>` : ""}
+          <div class="window-text">${escapeHtml(p.typicalWindow)}<\/div>
+          <div class="apply-method">${escapeHtml(p.applicationMethod)}<\/div>
+        <\/div>
+
+        <div class="row-actions">
+          <a class="btn-portal" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Official Site -&gt;<\/a>
+          <button class="btn-row-alert" type="button" data-alert-program-id="${escapeHtml(p.id)}" data-alert-program-name="${escapeHtml(p.name)}">
+            Get Alert
+          <\/button>
+        <\/div>
+      <\/div>`;
+    })
+    .join("");
+}
+
+function populateTradeFilter(programs) {
+  const select = document.getElementById("tradeFilter");
+  const trades = [...new Set(programs.map((p) => p.trade))].sort();
+  select.innerHTML = `<option value="ALL">All Trades<\/option>`;
+  for (const t of trades) {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = t;
+    select.appendChild(opt);
+  }
+}
+
+function populateAlertScopeOptions() {
+  const select = document.getElementById("alertScopeSelect");
+  select.innerHTML = `<option value="ALL">All SF Bay Area &amp; Northern California JATCs<\/option>`;
+  ["East Bay", "San Francisco", "South Bay", "Peninsula", "North Bay", "Central Valley", "NorCal"].forEach((r) => {
+    const opt = document.createElement("option");
+    opt.value = `REGION:${r}`;
+    opt.textContent = `Area: ${r}`;
+    select.appendChild(opt);
+  });
+}
+
+function openAlertModal({ programId = "", programName = "", region = "", regionLabel = "" } = {}) {
+  const backdrop = document.getElementById("alertModalBackdrop");
+  const kicker = document.getElementById("alertModalKicker");
+  const title = document.getElementById("alertModalTitle");
+  const subtitle = document.getElementById("alertModalSubtitle");
+  const hiddenProgram = document.getElementById("alertProgramId");
+  const hiddenRegion = document.getElementById("alertRegionValue");
+  const scopeBox = document.getElementById("alertScopeBox");
+  const scopeSelect = document.getElementById("alertScopeSelect");
+  const feedback = document.getElementById("alertFormFeedback");
+
+  hiddenProgram.value = programId;
+  hiddenRegion.value = region;
+  feedback.className = "modal-feedback hidden";
+  feedback.textContent = "";
+
+  if (programId) {
+    kicker.textContent = "JATC EMAIL ALERT";
+    title.textContent = programName;
+    subtitle.textContent = "We will email you at 12:00 PM Pacific the day this JATC opens or posts new dates.";
+    scopeBox.classList.add("hidden");
+  } else if (region) {
+    kicker.textContent = "AREA EMAIL ALERT";
+    title.textContent = regionLabel || `All ${region} Openings`;
+    subtitle.textContent = `Get emailed at 12:00 PM Pacific whenever any JATC in ${regionLabel || region} opens or posts new dates.`;
+    scopeBox.classList.add("hidden");
+  } else {
+    kicker.textContent = "FREE EMAIL ALERTS";
+    title.textContent = "Get Open-Window Email Alerts";
+    subtitle.textContent = "Choose a region or watch all 29 SF Bay Area & Northern California JATCs daily.";
+    scopeSelect.value = "ALL";
+    scopeBox.classList.remove("hidden");
+  }
+
+  backdrop.classList.remove("hidden");
+  document.getElementById("alertEmail").focus();
+}
+
+function closeAlertModal() {
+  document.getElementById("alertModalBackdrop").classList.add("hidden");
+}
+
+async function handleAlertFormSubmit(event) {
+  event.preventDefault();
+  const email = document.getElementById("alertEmail").value.trim();
+  const programId = document.getElementById("alertProgramId").value.trim();
+  const regionVal = document.getElementById("alertRegionValue").value.trim();
+  const scopeVal = document.getElementById("alertScopeSelect").value;
+  const submitBtn = document.getElementById("alertSubmitBtn");
+  const feedback = document.getElementById("alertFormFeedback");
+
+  let regions = [];
+  let watchAll = false;
+  if (programId) {
+    watchAll = false;
+  } else if (regionVal && regionVal !== "ALL") {
+    regions = [regionVal];
+  } else if (scopeVal.startsWith("REGION:")) {
+    regions = [scopeVal.replace("REGION:", "")];
+  } else {
+    watchAll = true;
+  }
+
+  const payload = {
+    email,
+    watchAll,
+    regions,
+    trades: [],
+    programs: programId ? [programId] : [],
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Activating...";
+  feedback.className = "modal-feedback hidden";
+
+  try {
+    const res = await fetch("/api/alerts/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      throw new Error("Run via Cloudflare Worker (`npx wrangler dev` or `npx wrangler deploy`) to activate live email alerts.");
+    }
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Could not save alert.");
+    feedback.className = "modal-feedback success";
+    feedback.textContent = data.message || "Email alert activated.";
+  } catch (err) {
+    feedback.className = "modal-feedback error";
+    feedback.textContent = err.message;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Activate Free Email Alert";
+  }
+}
+
+function bindEvents() {
+  document.getElementById("regionGrid").addEventListener("click", (event) => {
+    const card = event.target.closest("button[data-region-id]");
+    if (!card) return;
+    selectedRegionId = card.getAttribute("data-region-id") || "sf-bay-area";
+    const reg = getCurrentRegion();
+    selectedSubareaId = reg.subareas[0].id;
+    selectedStatus = "ALL";
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-status") === "ALL"));
+    renderRegionGrid();
+    renderSubareaPills();
+    renderBoard();
+  });
+
+  document.getElementById("subareaPills").addEventListener("click", (event) => {
+    const pill = event.target.closest("button[data-subarea-id]");
+    if (!pill) return;
+    selectedSubareaId = pill.getAttribute("data-subarea-id") || getCurrentRegion().subareas[0].id;
+    selectedStatus = "ALL";
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-status") === "ALL"));
+    renderSubareaPills();
+    renderBoard();
+  });
+
+  document.getElementById("statusTabs").addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-status]");
+    if (!btn) return;
+    selectedStatus = btn.getAttribute("data-status") || "ALL";
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderBoard();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderBoard);
+  document.getElementById("tradeFilter").addEventListener("change", renderBoard);
+
+  document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("tradeFilter").value = "ALL";
+    selectedStatus = "ALL";
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-status") === "ALL"));
+    renderBoard();
+  });
+
+  document.getElementById("jatcList").addEventListener("change", (event) => {
+    const cb = event.target;
+    if (cb.matches("input[type='checkbox'][data-prereq-key]")) {
+      const key = cb.getAttribute("data-prereq-key");
+      savedChecks[key] = cb.checked;
+      saveChecks();
+      const span = cb.nextElementSibling;
+      if (span) span.classList.toggle("prereq-done", cb.checked);
+      const details = cb.closest("details");
+      if (details) {
+        const total = details.querySelectorAll("input[type='checkbox']").length;
+        const done = details.querySelectorAll("input[type='checkbox']:checked").length;
+        const summary = details.querySelector("summary");
+        if (summary) summary.textContent = `Prerequisites (${done}/${total} ready)`;
+      }
+    }
+  });
+
+  document.getElementById("jatcList").addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-alert-program-id]");
+    if (btn) {
+      openAlertModal({
+        programId: btn.getAttribute("data-alert-program-id") || "",
+        programName: btn.getAttribute("data-alert-program-name") || "",
+      });
+    }
+  });
+
+  document.getElementById("selectedAreaAlertBtn").addEventListener("click", () => {
+    const sub = getCurrentSubarea();
+    openAlertModal({ region: sub.alertRegion, regionLabel: sub.name });
+  });
+  document.getElementById("openGlobalAlertBtn").addEventListener("click", () => openAlertModal());
+  document.getElementById("closeAlertModalBtn").addEventListener("click", closeAlertModal);
+  document.getElementById("alertModalBackdrop").addEventListener("click", (event) => {
+    if (event.target.id === "alertModalBackdrop") closeAlertModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAlertModal();
+  });
+  document.getElementById("alertSignupForm").addEventListener("submit", handleAlertFormSubmit);
+}
+
+async function init() {
+  bindEvents();
+  populateAlertScopeOptions();
+  try {
+    const [dataRes, changesRes] = await Promise.all([
+      fetch("data/apprenticeships.json", { cache: "no-store" }),
+      fetch("data/changes.json", { cache: "no-store" }).catch(() => null),
+    ]);
+    if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status}`);
+
+    const data = await dataRes.json();
+    const changeData = changesRes && changesRes.ok ? await changesRes.json() : null;
+
+    allPrograms = data.programs || [];
+    document.getElementById("lastAudited").textContent = formatLocalTime(data.lastAuditedAt);
+    populateTradeFilter(allPrograms);
+    renderChanges(changeData);
+    renderRegionGrid();
+    renderSubareaPills();
+    renderBoard();
+  } catch (err) {
+    document.getElementById("jatcList").innerHTML = `<div class="loading-row">Unable to load data: ${escapeHtml(err.message)}<\/div>`;
+  }
+}
+
+init();
+
+</script>
+
+</body>
+</html>

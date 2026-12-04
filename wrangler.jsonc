@@ -1,0 +1,39 @@
+{
+  "name": "apprenticeshipwatch",
+  "account_id": "0d8c3bffb579c06dca6bd81ed42db29f",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/data/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "apprenticeshipwatch-db",
+      "database_id": "c2c4cd48-3bc4-48cf-add6-fdbe80d11e92"
+    }
+  ],
+  "vars": {
+    "ALERTS_FROM_EMAIL": "alerts@apprenticeshipwatch.com",
+    "SITE_URL": "https://apprenticeshipwatch.com"
+  },
+  "triggers": {
+    // Single-slot DST-safe sharded daily audit in America/Los_Angeles (uses only 1 of 5 Free Tier cron slots):
+    // 11:55 AM Pacific -> Shard 0 (first 15 portals)
+    // 12:00 PM Pacific -> Shard 1 (remaining 14 portals)
+    "crons": ["0,55 18,19,20 * * *"]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ]
+  // Uncomment after adding apprenticeshipwatch.com as an active Cloudflare zone:
+  // "routes": [
+  //   { "pattern": "apprenticeshipwatch.com", "custom_domain": true },
+  //   { "pattern": "www.apprenticeshipwatch.com", "custom_domain": true }
+  // ]
+}

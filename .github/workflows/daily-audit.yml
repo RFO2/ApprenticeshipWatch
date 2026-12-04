@@ -1,0 +1,41 @@
+name: Manual Apprenticeship Audit & Self-Test
+
+# NOTE: Daily automated 12:00 PM Pacific auditing now runs natively inside
+# Cloudflare Workers (sharded DST-safe cron `0,55 18,19,20 * * *`) writing
+# directly to Cloudflare D1 (`apprenticeshipwatch-db`).
+# This GitHub workflow is intentionally manual-only (`workflow_dispatch`) to
+# avoid split-brain schedules or conflicting Git commits.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ingest:
+        description: "Push live audit results to Worker /api/admin/ingest (requires APPRENTICESHIPWATCH_ADMIN_SECRET)"
+        required: false
+        default: "false"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run offline auditor self-tests
+        run: node scripts/audit.mjs --self-test
+
+      - name: Run live portal audit
+        env:
+          ADMIN_SECRET: ${{ secrets.APPRENTICESHIPWATCH_ADMIN_SECRET }}
+          INGEST_URL: ${{ vars.APPRENTICESHIPWATCH_INGEST_URL }}
+        run: |
+          if [ "${{ inputs.ingest }}" = "true" ] && [ -n "$ADMIN_SECRET" ] && [ -n "$INGEST_URL" ]; then
+            node scripts/audit.mjs --ingest-url="$INGEST_URL"
+          else
+            node scripts/audit.mjs
+          fi
