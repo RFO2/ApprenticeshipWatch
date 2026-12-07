@@ -1,7 +1,10 @@
-# ApprenticeshipWatch - Canonical Handoff & Work Log
+# ApprenticeshipWatch tracker handoff and work log
 
-_Consolidated canonical handoff & work log (updated 2026-12-03)._
+## Current handoff (December 5, 2026)
 
+Start with the [ApprenticeshipWatch.org implementation handoff](../ApprenticeshipWatch.org/HANDOFF.md). It records the live checks, donor repair, safe publication and email flow, and staging tests. Use the [Pilot 1 blueprint](PILOT-BLUEPRINT.md) for product scope. Preserve the local Pilot 1 changes in this Git checkout.
+
+The public domain is `apprenticeshipwatch.org`. The separate tracker preview currently has 29 programs. The local 36-source pilot work and its migration are pending production rollout. The original tracker records below are historical and may describe superseded domains, commands, and readiness assumptions. Follow the current implementation handoff for deployment.
 
 ---
 

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "why-this-trade",
+    "category": "Commitment to the Trade",
+    "question": "Why do you want to enter this specific trade instead of another trade or a four-year degree?",
+    "whatCommitteesLookFor": "Proof that you actually researched what the trade does day-to-day—not just 'I heard it pays well.'",
+    "realLifeAngle": "Connect a concrete task you enjoy (troubleshooting, wiring, fixing engines/bikes, building things outdoors, seeing finished work at the end of a shift) to real tasks in the trade.",
+    "weakExample": "I heard electricians make good money and I don't like sitting at a desk.",
+    "strongFramework": "Explain one specific aspect of the trade's daily work you looked into, tie it to a hands-on experience from a job, school shop, or home project, and state your 5-year goal to become a licensed journeyperson."
+  },
+  {
+    "id": "hands-on-project",
+    "category": "Troubleshooting & Hands-On Grit",
+    "question": "Tell us about a time you built, repaired, or fixed something with your hands from start to finish.",
+    "whatCommitteesLookFor": "Comfort around basic tools, patience when a step goes wrong, and ability to follow instructions or measurements.",
+    "realLifeAngle": "Doesn't need to be commercial construction—changing brake pads, assembling warehouse racking, repairing a lawnmower, woodworking, or running home network cable all count when explained clearly.",
+    "weakExample": "I've never worked construction so I don't really have an example.",
+    "strongFramework": "State the problem, name the exact tools/measurements you used, mention one snag you hit and how you solved it safely, and describe the finished result."
+  },
+  {
+    "id": "safety-pushback",
+    "category": "Safety & Accountability",
+    "question": "Describe a time you saw an unsafe condition or were asked to cut a corner. What did you do?",
+    "whatCommitteesLookFor": "Zero-ego safety judgment—stopping work when something is unsafe, speaking up respectfully, and never hiding a mistake.",
+    "realLifeAngle": "Use a restaurant kitchen spill/fryer hazard, warehouse forklift/ladder issue, gym/sports safety issue, or automotive jack-stand moment.",
+    "weakExample": "I always follow safety rules and nothing unsafe has ever happened around me.",
+    "strongFramework": "Describe the exact hazard, how you paused or alerted a supervisor/coworker calmly without creating drama, and how the task was completed safely."
+  },
+  {
+    "id": "mistake-ownership",
+    "category": "Safety & Accountability",
+    "question": "Tell us about a mistake you made at work or school and how you handled it.",
+    "whatCommitteesLookFor": "Immediate honesty and coachability. On a job site, hiding a bad measurement or damaged wire costs thousands or hurts someone.",
+    "realLifeAngle": "Pick a real, honest mistake from retail, food service, warehousing, or a class project where you owned it immediately instead of making excuses.",
+    "weakExample": "I'm a perfectionist so I work too hard sometimes.",
+    "strongFramework": "Name the mistake plainly, explain how fast you told your supervisor, what you did to fix it, and the habit you changed so it didn't happen again."
+  },
+  {
+    "id": "tough-conditions",
+    "category": "Troubleshooting & Hands-On Grit",
+    "question": "This trade involves early 5:00 AM starts, long Bay Area commutes, heat, rain, dust, and physical work. How do we know you won't quit?",
+    "whatCommitteesLookFor": "Evidence of real physical stamina, reliable transportation, and sticking with hard routines.",
+    "realLifeAngle": "Cite early-morning shifts (UPS/FedEx, landscaping, warehouse, bakery, coaching/athletics) or balancing work + school without missing days.",
+    "weakExample": "I'm a hard worker and I'm ready for anything.",
+    "strongFramework": "Give a specific past schedule (e.g., 'I worked 4:30 AM warehouse loading shifts for 14 months with zero unexcused absences and have my own reliable vehicle ready for any Bay Area county')."
+  },
+  {
+    "id": "difficult-coworker",
+    "category": "Teamwork & Reliability",
+    "question": "Tell us about a time you had to work closely with someone whose personality or work style clashed with yours.",
+    "whatCommitteesLookFor": "Job-site maturity: apprentices work under many different journeypersons and foremen with different styles.",
+    "realLifeAngle": "Think of a tough shift lead, teammate, or coworker where staying calm and focused on the task kept the team moving.",
+    "weakExample": "I usually just ignore people I don't like or ask to be moved.",
+    "strongFramework": "Explain the friction briefly without trashing the other person, show how you clarified expectations and stayed professional, and highlight how the work got done on time."
+  },
+  {
+    "id": "taking-direction",
+    "category": "Teamwork & Reliability",
+    "question": "As a first-year apprentice, you will often sweep, haul material, and organize parts before doing advanced work. How do you feel about that?",
+    "whatCommitteesLookFor": "Humility and hunger to learn. Every journeyperson started by learning material names and keeping crews supplied.",
+    "realLifeAngle": "Tie it to how learning stock/parts in a previous job helped you learn the business faster.",
+    "weakExample": "I'd prefer to get on the technical work as soon as possible.",
+    "strongFramework": "Explain that hauling material and organizing parts is how you learn fitting names, wire sizes, and job-site flow—and that keeping the crew ahead of schedule earns trust for harder tasks."
+  },
+  {
+    "id": "multi-step-problem",
+    "category": "Troubleshooting & Hands-On Grit",
+    "question": "Walk us through a time you had to figure out a problem when you didn't immediately know the answer.",
+    "whatCommitteesLookFor": "Logical troubleshooting: checking basics first, reading manuals/specs, and knowing when to ask a smart question instead of guessing blindly.",
+    "realLifeAngle": "Use troubleshooting a car battery/alternator, home router/printer, appliance, or inventory discrepancy at work.",
+    "weakExample": "I usually just Google it or ask my manager to do it.",
+    "strongFramework": "Describe how you isolated variables step by step, checked documentation/specs, verified safely, and asked targeted questions when needed."
+  },
+  {
+    "id": "time-management-school",
+    "category": "Commitment to the Trade",
+    "question": "An apprenticeship means working 40+ hours a week AND attending night or week-long trade school with exams. How will you manage both?",
+    "whatCommitteesLookFor": "Realistic planning—knowing that failing classroom exams or missing school nights gets apprentices dropped from programs.",
+    "realLifeAngle": "Mention past experience balancing work + classes, sports, or family responsibilities, plus how you studied for the aptitude test.",
+    "weakExample": "I'll just figure it out once I get in.",
+    "strongFramework": "Share your concrete weekly system (fixed study block, zero missed classes, family support aligned, and how you already proved that discipline preparing for this application)."
+  },
+  {
+    "id": "following-detailed-instructions",
+    "category": "Safety & Accountability",
+    "question": "Give an example of a task where following exact instructions or measurements mattered.",
+    "whatCommitteesLookFor": "Precision and respect for codes, blueprints, and torque/clearance specs.",
+    "realLifeAngle": "Use measuring/cutting materials, calibrating equipment, following medical/food/warehouse checklists, or assembling machinery.",
+    "weakExample": "I always pay attention to detail.",
+    "strongFramework": "Name the exact spec or checklist you followed, how you double-checked your measurement before acting, and why precision mattered."
+  },
+  {
+    "id": "waiting-period-plan",
+    "category": "Commitment to the Trade",
+    "question": "If you are not selected in this first round, what will you do over the next six months?",
+    "whatCommitteesLookFor": "Persistence and initiative—many top Bay Area apprentices got in on their second interview after building relevant experience.",
+    "realLifeAngle": "Outline concrete steps: applying to participating contractors for shop/parts-room/helper roles, taking a relevant community college class or OSHA-10, and returning for re-interview.",
+    "weakExample": "I'll probably just wait until you call me or look for something else.",
+    "strongFramework": "State clearly that you are committed to this trade, plan to seek entry-level helper/shop/parts-room work with local contractors or complete relevant coursework, and will come back stronger."
+  },
+  {
+    "id": "questions-for-committee",
+    "category": "Commitment to the Trade",
+    "question": "Do you have any questions for the interview committee?",
+    "whatCommitteesLookFor": "Genuine curiosity about what separates great first-year apprentices from average ones.",
+    "realLifeAngle": "Ask 1–2 crisp, grounded questions—don't ask basic questions already answered on the website (like starting pay).",
+    "weakExample": "No, I think you covered everything. / How much vacation time do we get?",
+    "strongFramework": "Ask: 'What habits separate the first-year apprentices who stand out on the job site and in class from the ones who struggle?' or 'If I want to keep building skills while on the waitlist, what entry-level shop experience do local contractors value most?'"
+  }
+]

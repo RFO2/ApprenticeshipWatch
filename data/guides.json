@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "where-to-start-bay-area-trades",
+    "order": 1,
+    "kicker": "Starter Guide · For Parents, Students & Counselors",
+    "title": "My Kid (or I) Wants to Get Into the Trades — Where Should They Start in the Bay Area?",
+    "summary": "A plain-English Bay Area roadmap covering union JATCs, state-approved nonunion apprenticeships, and pre-apprenticeships—so families know what to do first instead of guessing.",
+    "audience": ["Parents", "Aspiring Apprentices", "High School Counselors", "Workforce Centers"],
+    "readTimeMinutes": 6,
+    "lastReviewedAt": "2026-12-05",
+    "programEligibilityFacts": [
+      "Most California state-approved apprenticeships require applicants to be at least 18 years old at indenture (some allow applying at 17 with graduation proof).",
+      "Nearly all Bay Area electrical, pipe, HVAC, and utility programs require a high school diploma or GED, a valid California driver's license, and reliable transportation to job sites across counties.",
+      "Application windows vary wildly: some Bay Area locals open year-round, while others open for only a few hours or cap intake at the first 50–750 completed applications.",
+      "Every program sets its own exact prerequisites—always confirm on the official program page before paying for classes or ordering documents."
+    ],
+    "generalPreparationTips": [
+      "Pick 2–3 trades to compare rather than applying blindly everywhere: Electrical (wiring, controls, data centers), Pipe/Plumbing (water, gas, mechanical systems), HVAC/Sheet Metal (air handling, refrigeration), Utility/Lineman (power/gas grid), or Construction/Drywall/Carpentry.",
+      "Understand the three Bay Area entry lanes: (1) Union JATC apprenticeships (multi-year earn-while-you-learn programs with pension/health benefits and competitive entry), (2) State-approved nonunion apprenticeships like WECA, ABC NorCal, or PHCC (often faster entry via participating contractors), and (3) Pre-apprenticeships like Cypress Mandela, CityBuild, or PG&E PowerPathway (preparatory training before applying).",
+      "Gather your 'Ready Folder' BEFORE a window opens: sealed official high school/college transcripts, diploma/GED, valid CA driver's license, birth certificate or passport, and (for heavy equipment/lineman) a DMV driving record.",
+      "Set free email alerts for your target Bay Area counties and trades so you never find out about a 1-week window two days after it closes."
+    ],
+    "nextStepAction": {
+      "label": "Browse Bay Area Programs & Set Free Alerts",
+      "path": "/api/programs?pilot=1"
+    },
+    "sources": [
+      { "label": "California DIR Apprenticeship Search", "url": "https://www.dir.ca.gov/databases/das/aigstart.asp" },
+      { "label": "Alameda County Electrical JATC (IBEW 595)", "url": "https://www.595jatc.org/applicant-corner" },
+      { "label": "PG&E PowerPathway", "url": "https://jobs.pge.com/power-pathway" }
+    ]
+  },
+  {
+    "slug": "eligibility-alternate-math-pre-apprenticeships",
+    "order": 2,
+    "kicker": "Alternate Routes & Preparation",
+    "title": "Missing High School Algebra? Alternate Math Courses & Bay Area Pre-Apprenticeships Explained",
+    "summary": "How to verify accepted math alternatives like ETA Online Tech Math (IBEW 595) and compare Bay Area pre-apprenticeships honestly—schedule, eligibility, and realistic outcomes.",
+    "audience": ["Aspiring Apprentices", "Parents", "High School Counselors"],
+    "readTimeMinutes": 7,
+    "lastReviewedAt": "2026-12-05",
+    "programEligibilityFacts": [
+      "Many Bay Area IBEW electrical JATCs require 1 full year of high school Algebra (grade C or better) or 1 semester of college Algebra with official transcripts.",
+      "Program-confirmed alternate math example: Alameda County Electrical JATC (IBEW Local 595) explicitly accepts completion of the Electrical Training Alliance's Online Tech Math course when an applicant lacks proof of qualifying high school algebra (always confirm current acceptance on 595jatc.org/applicant-corner before enrolling).",
+      "Not every local accepts the same online math course—always check the specific JATC's Applicant Corner or call the training center before spending money or time on a course.",
+      "Pre-apprenticeships are preparatory training, NOT guaranteed jobs. For example, PG&E states clearly that completing PowerPathway does not guarantee employment."
+    ],
+    "generalPreparationTips": [
+      "Before enrolling in any pre-apprenticeship or community college class, compare four things side by side: (1) Eligibility & residency rules (e.g., SF residency for CityBuild), (2) Time commitment (full-time 16–18 weeks vs. evening college classes), (3) Cost or stipend, and (4) Whether target Bay Area locals grant interview points or direct-entry credit for completion (such as MC3 curriculum).",
+      "Request 2–3 sealed copies of your official high school transcripts early—never break the envelope seal if a JATC requires sealed originals, and scan an unofficial copy for online upload portals.",
+      "If you are still in high school or community college, hands-on electrical, HVAC, welding, blueprint reading, or shop-math classes give you concrete projects to talk about in oral-board interviews."
+    ],
+    "nextStepAction": {
+      "label": "Compare Bay Area Pre-Apprenticeships",
+      "path": "/api/programs?pathway=pre_apprenticeship"
+    },
+    "sources": [
+      { "label": "IBEW 595 Applicant Corner (ETA Online Tech Math)", "url": "https://www.595jatc.org/applicant-corner" },
+      { "label": "PG&E PowerPathway Official Program Page", "url": "https://jobs.pge.com/power-pathway" },
+      { "label": "Cypress Mandela Training Center", "url": "https://www.cypressmandela.org/" },
+      { "label": "San Francisco CityBuild Academy", "url": "https://oewd.org/citybuild" }
+    ]
+  },
+  {
+    "slug": "aptitude-exam-oral-board-staying-in-motion",
+    "order": 3,
+    "kicker": "Testing, Interviews & Waiting Periods",
+    "title": "Passing the Aptitude Test, Commanding the Oral Board & Staying in Motion While You Wait",
+    "summary": "What passing an exam actually means for your ranking, how to prepare for math & oral-board interviews using real-life examples, and how to land shop or helper work while waiting.",
+    "audience": ["Aspiring Apprentices", "Apprentices", "Parents"],
+    "readTimeMinutes": 8,
+    "lastReviewedAt": "2026-12-05",
+    "programEligibilityFacts": [
+      "Passing the written aptitude test does NOT automatically mean you are hired—in most union JATCs it qualifies you for an oral-board interview, after which you receive a ranked score on an eligibility list.",
+      "Wait times after an interview vary by local workload, project demand, and ranking position; some locals let applicants re-interview after logging verified trade-related work hours or college classes.",
+      "Hiring and apprenticeship entry always depend on the individual employer and program rules."
+    ],
+    "generalPreparationTips": [
+      "Aptitude exam habits: Most electrical and mechanical aptitude tests focus on timed Algebra I, fractions/decimals, number sequences, reading comprehension, and mechanical/spatial reasoning. Practice 30–45 minutes a day with a timer for 4–6 weeks—speed and calm accuracy beat cramming.",
+      "Trade résumé rules: Keep it to 1 clean page. Put reliability, physical work, tools/equipment used, driver's license/OSHA-10/CPR certs, and relevant coursework at the top. Skip corporate buzzwords.",
+      "Oral-board interviews: Committees want reliable, coachable people who show up early, take safety seriously, and won't quit in month two. Answer with specific 60-second stories from your real life (what happened, what you did with your hands/head, and the result).",
+      "Keep moving while waiting: Don't sit idle for 6 months waiting for a letter. Call or visit participating electrical, plumbing, HVAC, or mechanical contractors in your county and ask about entry-level shop, warehouse, parts-room, delivery, CW, or helper jobs. Real job-site or shop hours prove work ethic and often qualify you for a stronger re-interview."
+    ],
+    "nextStepAction": {
+      "label": "Practice Oral-Board Interview Questions",
+      "path": "/api/interview-questions"
+    },
+    "sources": [
+      { "label": "IBEW 595 Applicant Corner", "url": "https://www.595jatc.org/applicant-corner" },
+      { "label": "Tradeswomen, Inc. Pre-Apprenticeship Resources", "url": "https://www.tradeswomen.org/" }
+    ]
+  }
+]

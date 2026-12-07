@@ -2,7 +2,7 @@
   "name": "apprenticeshipwatch",
   "account_id": "0d8c3bffb579c06dca6bd81ed42db29f",
   "main": "worker/index.js",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-10-01",
   "workers_dev": true,
   "assets": {
     "directory": "./public",
@@ -17,8 +17,8 @@
     }
   ],
   "vars": {
-    "ALERTS_FROM_EMAIL": "alerts@apprenticeshipwatch.com",
-    "SITE_URL": "https://apprenticeshipwatch.com"
+    "ALERTS_FROM_EMAIL": "alerts@apprenticeshipwatch.org",
+    "SITE_URL": "https://apprenticeshipwatch.org"
   },
   "triggers": {
     // Single-slot DST-safe sharded daily audit in America/Los_Angeles (uses only 1 of 5 Free Tier cron slots):

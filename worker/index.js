@@ -23,6 +23,8 @@
  */
 
 import SOURCES from "../data/sources.json";
+import GUIDES from "../data/guides.json";
+import INTERVIEW_BANK from "../data/interview-bank.json";
 import {
   auditPortal,
   diffProgramResult,
@@ -33,7 +35,46 @@ import {
 const EDGE_CACHE_TTL_SEC = 300;
 const SUBSCRIBE_RATE_LIMIT_MAX = 5;
 const SUBSCRIBE_RATE_WINDOW_MS = 10 * 60 * 1000;
+const PUBLIC_WRITE_RATE_LIMIT_MAX = 10;
 const TOTAL_SHARDS = 2;
+
+const ALLOWED_MILESTONES = new Set([
+  "avoided_missed_deadline",
+  "completed_math_route",
+  "ordered_transcripts",
+  "passed_aptitude_test",
+  "applied_on_time",
+  "enrolled_pre_apprenticeship",
+  "landed_helper_job",
+  "entered_apprenticeship",
+]);
+
+const ALLOWED_ROLES = new Set([
+  "applicant",
+  "parent",
+  "counselor",
+  "apprentice",
+  "coordinator",
+  "workforce_org",
+  "other",
+]);
+
+const ALLOWED_VERIFY_STATUSES = new Set([
+  "OPEN",
+  "OPENING_SOON",
+  "YEAR_ROUND",
+  "CLOSED",
+  "UNANNOUNCED",
+  "CHECK_MANUALLY",
+]);
+
+const ALLOWED_DATE_STATES = new Set([
+  "ANNOUNCED",
+  "UNANNOUNCED",
+  "OPEN",
+  "YEAR_ROUND",
+  "CLOSED",
+]);
 
 function escapeHtml(str) {
   return String(str || "")
@@ -326,63 +367,132 @@ function parseJsonArray(raw) {
 
 async function getProgramsSnapshot(env) {
   const stateMap = new Map();
+  const verificationMap = new Map();
   if (env.DB) {
     const res = await env.DB.prepare("SELECT * FROM programs").all();
     for (const row of res.results || []) {
       stateMap.set(row.id, row);
     }
+    try {
+      const vRes = await env.DB.prepare("SELECT * FROM program_verifications").all();
+      for (const vRow of vRes.results || []) {
+        verificationMap.set(vRow.program_id, vRow);
+      }
+    } catch {
+      // Graceful fallback if migration 0002 has not been applied yet
+    }
   }
 
   let latestAudit = null;
+  let latestHumanVerify = null;
   let liveCount = 0;
+  let humanVerifiedCount = 0;
+  const byPathway = {};
 
   const programs = SOURCES.map((src) => {
+    const pathwayType = src.pathwayType || "union_jatc";
+    byPathway[pathwayType] = (byPathway[pathwayType] || 0) + 1;
+
     const row = stateMap.get(src.id);
+    const vRow = verificationMap.get(src.id);
+
+    let merged;
     if (!row) {
-      return {
+      merged = {
         ...src,
+        pathwayType,
         status: src.baselineStatus || "CHECK_MANUALLY",
+        dateState: src.dateState || "UNANNOUNCED",
+        announcedWindow: "",
         confidence: "baseline",
         evidence: src.baselineNote || "",
         detectedDates: [],
+        futureDates: [],
         matchedPhrase: null,
         httpStatus: null,
         contentHash: null,
         auditMode: "baseline",
         lastChecked: null,
         error: null,
+        verifiedAt: null,
+        verifiedBy: null,
+        verificationNotes: "",
+        verificationSource: "baseline",
+        autoOverrideLocked: false,
+      };
+    } else {
+      if (row.last_checked_at && (!latestAudit || row.last_checked_at > latestAudit)) {
+        latestAudit = row.last_checked_at;
+      }
+      if (row.audit_mode === "live") liveCount++;
+
+      const futureDates = parseJsonArray(row.future_dates_json);
+      const allDates = parseJsonArray(row.all_dates_json);
+      const derivedDateState =
+        row.status === "OPEN"
+          ? "OPEN"
+          : row.status === "YEAR_ROUND"
+          ? "YEAR_ROUND"
+          : futureDates.length > 0
+          ? "ANNOUNCED"
+          : src.dateState || "UNANNOUNCED";
+
+      merged = {
+        ...src,
+        pathwayType,
+        status: row.status,
+        dateState: derivedDateState,
+        announcedWindow: futureDates.length > 0 ? futureDates.join(", ") : "",
+        confidence: row.confidence,
+        evidence: row.evidence,
+        detectedDates: futureDates.length ? futureDates : allDates.slice(0, 3),
+        futureDates,
+        matchedPhrase: row.matched_phrase,
+        httpStatus: row.http_status,
+        contentHash: row.content_hash,
+        auditMode: row.audit_mode,
+        lastChecked: row.last_checked_at,
+        error: row.error_message,
+        verifiedAt: null,
+        verifiedBy: null,
+        verificationNotes: "",
+        verificationSource: row.confidence === "verified" ? "automated" : "baseline",
+        autoOverrideLocked: false,
       };
     }
 
-    if (row.last_checked_at && (!latestAudit || row.last_checked_at > latestAudit)) {
-      latestAudit = row.last_checked_at;
+    if (vRow) {
+      humanVerifiedCount++;
+      if (vRow.verified_at && (!latestHumanVerify || vRow.verified_at > latestHumanVerify)) {
+        latestHumanVerify = vRow.verified_at;
+      }
+      const locked = Boolean(vRow.auto_override_locked);
+      merged.verifiedAt = vRow.verified_at;
+      merged.verifiedBy = vRow.verified_by;
+      merged.verificationNotes = vRow.verification_notes || "";
+      merged.autoOverrideLocked = locked;
+      if (locked || !row || (row.last_checked_at || "") <= (vRow.verified_at || "")) {
+        merged.status = vRow.status;
+        merged.dateState = vRow.date_state || merged.dateState;
+        merged.announcedWindow = vRow.announced_window || merged.announcedWindow;
+        merged.confidence = "human_verified";
+        merged.verificationSource = "human";
+        if (vRow.verification_notes) merged.evidence = vRow.verification_notes;
+      }
     }
-    if (row.audit_mode === "live") liveCount++;
 
-    const futureDates = parseJsonArray(row.future_dates_json);
-    const allDates = parseJsonArray(row.all_dates_json);
-    return {
-      ...src,
-      status: row.status,
-      confidence: row.confidence,
-      evidence: row.evidence,
-      detectedDates: futureDates.length ? futureDates : allDates.slice(0, 3),
-      futureDates,
-      matchedPhrase: row.matched_phrase,
-      httpStatus: row.http_status,
-      contentHash: row.content_hash,
-      auditMode: row.audit_mode,
-      lastChecked: row.last_checked_at,
-      error: row.error_message,
-    };
+    return merged;
   });
 
   return {
-    site: "apprenticeshipwatch.com",
+    site: "apprenticeshipwatch.org",
     lastAuditedAt: latestAudit,
-    scheduleLabel: "Daily at 12:00 PM Pacific",
+    lastHumanVerifiedAt: latestHumanVerify,
+    scheduleLabel: "Daily at 12:00 PM Pacific (human-verified overrides take priority)",
     auditMode: liveCount > 0 ? "live" : "baseline",
     totalPrograms: programs.length,
+    humanVerifiedCount,
+    byPathway,
     summary: summarizePrograms(programs),
     programs,
   };
@@ -432,25 +542,61 @@ async function purgeEdgeSnapshotCache(env) {
 
 async function serveCachedSnapshot(request, env, kind) {
   const cache = caches.default;
-  const siteUrl = (env.SITE_URL || "https://apprenticeshipwatch.com").replace(/\/$/, "");
+  const siteUrl = (env.SITE_URL || "https://apprenticeshipwatch.org").replace(/\/$/, "");
   const url = new URL(request.url);
+  const hasFilters =
+    kind === "programs" &&
+    (url.searchParams.has("pathway") ||
+      url.searchParams.has("trade") ||
+      url.searchParams.has("region") ||
+      url.searchParams.has("status") ||
+      url.searchParams.has("pilot"));
+
   const cacheKey = new Request(`${siteUrl}${url.pathname}`, { method: "GET" });
 
-  try {
-    const cached = await cache.match(cacheKey);
-    if (cached) return cached;
-  } catch {}
+  if (!hasFilters) {
+    try {
+      const cached = await cache.match(cacheKey);
+      if (cached) return cached;
+    } catch {}
+  }
 
-  const payload =
+  let payload =
     kind === "programs" ? await getProgramsSnapshot(env) : await getChangesSnapshot(env);
+
+  if (hasFilters && kind === "programs") {
+    const pathway = (url.searchParams.get("pathway") || "").trim().toLowerCase();
+    const trade = (url.searchParams.get("trade") || "").trim().toLowerCase();
+    const region = (url.searchParams.get("region") || "").trim().toLowerCase();
+    const status = (url.searchParams.get("status") || "").trim().toUpperCase();
+    const pilotOnly = url.searchParams.get("pilot") === "1" || url.searchParams.get("pilot") === "true";
+
+    const filtered = payload.programs.filter((p) => {
+      if (pilotOnly && !p.isBayAreaPilot) return false;
+      if (pathway && (p.pathwayType || "").toLowerCase() !== pathway) return false;
+      if (trade && (p.trade || "").toLowerCase() !== trade) return false;
+      if (status && (p.status || "").toUpperCase() !== status) return false;
+      if (region && !(p.regions || []).some((r) => r.toLowerCase() === region)) return false;
+      return true;
+    });
+
+    payload = {
+      ...payload,
+      totalPrograms: filtered.length,
+      summary: summarizePrograms(filtered),
+      programs: filtered,
+    };
+  }
 
   const response = jsonResponse(payload, 200, {
     "Cache-Control": `public, max-age=${EDGE_CACHE_TTL_SEC}, s-maxage=${EDGE_CACHE_TTL_SEC}`,
   });
 
-  try {
-    await cache.put(cacheKey, response.clone());
-  } catch {}
+  if (!hasFilters) {
+    try {
+      await cache.put(cacheKey, response.clone());
+    } catch {}
+  }
   return response;
 }
 
@@ -1121,13 +1267,434 @@ async function handleAdminIngest(request, env) {
   });
 }
 
+function handleGuidesList() {
+  return jsonResponse(
+    {
+      site: "apprenticeshipwatch.org",
+      totalGuides: GUIDES.length,
+      guides: GUIDES.map((g) => ({
+        slug: g.slug,
+        order: g.order,
+        kicker: g.kicker,
+        title: g.title,
+        summary: g.summary,
+        audience: g.audience,
+        readTimeMinutes: g.readTimeMinutes,
+        lastReviewedAt: g.lastReviewedAt,
+      })),
+    },
+    200,
+    { "Cache-Control": "public, max-age=300, s-maxage=300" }
+  );
+}
+
+function handleGuideDetail(slug) {
+  const cleanSlug = decodeURIComponent(String(slug || "")).trim().toLowerCase();
+  const guide = GUIDES.find((g) => g.slug === cleanSlug);
+  if (!guide) {
+    return jsonResponse({ error: "Guide not found." }, 404);
+  }
+  return jsonResponse(
+    {
+      site: "apprenticeshipwatch.org",
+      guide,
+    },
+    200,
+    { "Cache-Control": "public, max-age=300, s-maxage=300" }
+  );
+}
+
+function handleInterviewQuestions(url) {
+  const category = (url.searchParams.get("category") || "").trim().toLowerCase();
+  const categories = [...new Set(INTERVIEW_BANK.map((q) => q.category))];
+  const questions = category
+    ? INTERVIEW_BANK.filter((q) => q.category.toLowerCase() === category)
+    : INTERVIEW_BANK;
+
+  return jsonResponse(
+    {
+      site: "apprenticeshipwatch.org",
+      totalQuestions: questions.length,
+      categories,
+      questions,
+    },
+    200,
+    { "Cache-Control": "public, max-age=300, s-maxage=300" }
+  );
+}
+
+async function handleSubmitOutcome(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Invalid JSON body." }, 400);
+  }
+
+  const milestone = String(body?.milestone || "").trim().toLowerCase();
+  if (!ALLOWED_MILESTONES.has(milestone)) {
+    return jsonResponse(
+      {
+        error: "Invalid milestone.",
+        allowedMilestones: [...ALLOWED_MILESTONES],
+      },
+      400
+    );
+  }
+
+  const ipHash = await hashClientIp(request);
+  const rate = await checkRateLimit(
+    env,
+    ipHash,
+    "outcome",
+    PUBLIC_WRITE_RATE_LIMIT_MAX,
+    SUBSCRIBE_RATE_WINDOW_MS
+  );
+  if (!rate.allowed) {
+    return jsonResponse({ error: "Too many submissions. Please try again later." }, 429);
+  }
+
+  const validProgramIds = new Set(SOURCES.map((s) => s.id));
+  const rawProgramId = String(body?.programId || "").trim();
+  const programId = validProgramIds.has(rawProgramId) ? rawProgramId : "";
+  const trade = String(body?.trade || "").trim().slice(0, 80);
+  const county = String(body?.county || "").trim().slice(0, 60);
+  const pathwayType = String(body?.pathwayType || "").trim().slice(0, 40);
+  const rawChannel = String(body?.sourceChannel || "applicant").trim().toLowerCase();
+  const sourceChannel = ALLOWED_ROLES.has(rawChannel) ? rawChannel : "applicant";
+  const note = String(body?.note || "").trim().slice(0, 500);
+
+  if (!env.DB) {
+    return jsonResponse({ ok: true, dryRun: true, milestone }, 201);
+  }
+
+  await env.DB.prepare(
+    `INSERT INTO applicant_outcomes (milestone, trade, county, pathway_type, program_id, source_channel, note, ip_hash)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+  )
+    .bind(milestone, trade, county, pathwayType, programId, sourceChannel, note, ipHash)
+    .run();
+
+  return jsonResponse(
+    {
+      ok: true,
+      milestone,
+      message: "Thank you for sharing your milestone—this helps keep ApprenticeshipWatch free for Northern California families.",
+    },
+    201,
+    { "Cache-Control": "no-store" }
+  );
+}
+
+async function handlePublicImpact(env) {
+  const snap = await getProgramsSnapshot(env);
+  let subscribers = 0;
+  let totalDeliveries = 0;
+  const outcomesByMilestone = {};
+  const outcomesByCounty = {};
+  let totalOutcomes = 0;
+
+  if (env.DB) {
+    try {
+      const [subRes, delivRes, msRes, countyRes] = await Promise.all([
+        env.DB.prepare("SELECT COUNT(*) AS n FROM subscribers").first(),
+        env.DB.prepare("SELECT COUNT(*) AS n FROM alert_deliveries").first(),
+        env.DB.prepare(
+          "SELECT milestone, COUNT(*) AS n FROM applicant_outcomes GROUP BY milestone ORDER BY n DESC"
+        ).all(),
+        env.DB.prepare(
+          "SELECT county, COUNT(*) AS n FROM applicant_outcomes WHERE county != '' GROUP BY county ORDER BY n DESC LIMIT 12"
+        ).all(),
+      ]);
+      subscribers = Number(subRes?.n || 0);
+      totalDeliveries = Number(delivRes?.n || 0);
+      for (const r of msRes.results || []) {
+        const n = Number(r.n || 0);
+        outcomesByMilestone[r.milestone] = n;
+        totalOutcomes += n;
+      }
+      for (const r of countyRes.results || []) {
+        outcomesByCounty[r.county] = Number(r.n || 0);
+      }
+    } catch {
+      // Tables may not be migrated yet
+    }
+  }
+
+  return jsonResponse(
+    {
+      ok: true,
+      site: "apprenticeshipwatch.org",
+      pilotRegion: "San Francisco Bay Area & Northern California",
+      listings: {
+        total: snap.totalPrograms,
+        humanVerified: snap.humanVerifiedCount,
+        byPathway: snap.byPathway,
+        lastHumanVerifiedAt: snap.lastHumanVerifiedAt,
+        lastAuditedAt: snap.lastAuditedAt,
+      },
+      guidesPublished: GUIDES.length,
+      interviewQuestionsPublished: INTERVIEW_BANK.length,
+      alerts: {
+        activeSubscribers: subscribers,
+        emailsDelivered: totalDeliveries,
+      },
+      applicantMilestones: {
+        totalReported: totalOutcomes,
+        byMilestone: outcomesByMilestone,
+        byCounty: outcomesByCounty,
+      },
+    },
+    200,
+    { "Cache-Control": "public, max-age=60, s-maxage=60" }
+  );
+}
+
+async function handleGuideFeedback(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Invalid JSON body." }, 400);
+  }
+
+  const guideSlug = String(body?.guideSlug || "general").trim().toLowerCase().slice(0, 80);
+  const rawRole = String(body?.role || "applicant").trim().toLowerCase();
+  const role = ALLOWED_ROLES.has(rawRole) ? rawRole : "applicant";
+  const helpful =
+    body?.helpful === true ? 1 : body?.helpful === false ? 0 : null;
+  const trippedUpBy = String(body?.trippedUpBy || "").trim().slice(0, 800);
+  const suggestedProgram = String(body?.suggestedProgram || "").trim().slice(0, 200);
+
+  if (helpful === null && !trippedUpBy && !suggestedProgram) {
+    return jsonResponse(
+      { error: "Provide helpful (true/false), trippedUpBy, or suggestedProgram." },
+      400
+    );
+  }
+
+  const ipHash = await hashClientIp(request);
+  const rate = await checkRateLimit(
+    env,
+    ipHash,
+    "feedback",
+    PUBLIC_WRITE_RATE_LIMIT_MAX,
+    SUBSCRIBE_RATE_WINDOW_MS
+  );
+  if (!rate.allowed) {
+    return jsonResponse({ error: "Too many feedback submissions. Please try again later." }, 429);
+  }
+
+  if (!env.DB) {
+    return jsonResponse({ ok: true, dryRun: true }, 201);
+  }
+
+  await env.DB.prepare(
+    `INSERT INTO guide_feedback (guide_slug, role, helpful, tripped_up_by, suggested_program, ip_hash)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  )
+    .bind(guideSlug, role, helpful, trippedUpBy, suggestedProgram, ipHash)
+    .run();
+
+  return jsonResponse(
+    {
+      ok: true,
+      message: "Thank you—your input directly shapes which Bay Area programs and guides we build next.",
+    },
+    201,
+    { "Cache-Control": "no-store" }
+  );
+}
+
+async function handleAdminVerify(request, env) {
+  if (!env.DB) return jsonResponse({ ok: false, error: "DB binding missing" }, 500);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Invalid JSON body." }, 400);
+  }
+
+  const programId = String(body?.programId || "").trim();
+  const src = SOURCES.find((s) => s.id === programId);
+  if (!src) {
+    return jsonResponse({ error: `Unknown programId: ${programId}` }, 404);
+  }
+
+  const status = String(body?.status || "").trim().toUpperCase();
+  if (!ALLOWED_VERIFY_STATUSES.has(status)) {
+    return jsonResponse(
+      { error: "Invalid status.", allowedStatuses: [...ALLOWED_VERIFY_STATUSES] },
+      400
+    );
+  }
+
+  const rawDateState = String(body?.dateState || "").trim().toUpperCase();
+  const dateState = ALLOWED_DATE_STATES.has(rawDateState)
+    ? rawDateState
+    : status === "OPEN"
+    ? "OPEN"
+    : status === "YEAR_ROUND"
+    ? "YEAR_ROUND"
+    : status === "OPENING_SOON"
+    ? "ANNOUNCED"
+    : "UNANNOUNCED";
+
+  const announcedWindow = String(body?.announcedWindow || "").trim().slice(0, 200);
+  const verifiedBy = String(body?.verifiedBy || "Ryan O'Toole").trim().slice(0, 100);
+  const verificationNotes = String(body?.verificationNotes || "").trim().slice(0, 1000);
+  const sourceUrl = String(body?.sourceUrl || src.url).trim().slice(0, 300);
+  const autoOverrideLocked = body?.autoOverrideLocked === false ? 0 : 1;
+  const dispatchAlerts = body?.dispatchAlerts === true;
+  const verifiedAt = new Date().toISOString();
+
+  const prev = await env.DB.prepare(
+    "SELECT status FROM program_verifications WHERE program_id = ?"
+  )
+    .bind(programId)
+    .first();
+
+  await env.DB.prepare(
+    `INSERT INTO program_verifications (
+      program_id, status, date_state, announced_window, verified_by, verified_at,
+      verification_notes, source_url, auto_override_locked
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(program_id) DO UPDATE SET
+      status = excluded.status,
+      date_state = excluded.date_state,
+      announced_window = excluded.announced_window,
+      verified_by = excluded.verified_by,
+      verified_at = excluded.verified_at,
+      verification_notes = excluded.verification_notes,
+      source_url = excluded.source_url,
+      auto_override_locked = excluded.auto_override_locked`
+  )
+    .bind(
+      programId,
+      status,
+      dateState,
+      announcedWindow,
+      verifiedBy,
+      verifiedAt,
+      verificationNotes,
+      sourceUrl,
+      autoOverrideLocked
+    )
+    .run();
+
+  let emailsSent = 0;
+  if (dispatchAlerts && (status === "OPEN" || status === "OPENING_SOON")) {
+    const change = {
+      id: `${programId}:${status}:${verifiedAt.slice(0, 10)}`,
+      programId,
+      name: src.name,
+      local: src.local,
+      trade: src.trade,
+      url: sourceUrl,
+      type: "STATUS_CHANGE",
+      fromStatus: prev?.status || src.baselineStatus || "CLOSED",
+      toStatus: status,
+      evidence:
+        verificationNotes ||
+        announcedWindow ||
+        `Human-verified ${status} by ${verifiedBy}`,
+      detectedAt: verifiedAt,
+    };
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO changes (id, program_id, name, local_name, trade, url, type, from_status, to_status, evidence, detected_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    )
+      .bind(
+        change.id,
+        change.programId,
+        change.name,
+        change.local,
+        change.trade,
+        change.url,
+        change.type,
+        change.fromStatus,
+        change.toStatus,
+        change.evidence,
+        change.detectedAt
+      )
+      .run();
+
+    const dispatched = await dispatchAlertsForChanges(env, [change]);
+    emailsSent = dispatched.emailed;
+  }
+
+  await purgeEdgeSnapshotCache(env);
+
+  return jsonResponse({
+    ok: true,
+    verification: {
+      programId,
+      status,
+      dateState,
+      announcedWindow,
+      verifiedBy,
+      verifiedAt,
+      verificationNotes,
+      sourceUrl,
+      autoOverrideLocked: Boolean(autoOverrideLocked),
+    },
+    emailsSent,
+  });
+}
+
+async function handleAdminPilotReport(env) {
+  if (!env.DB) return jsonResponse({ ok: false, error: "DB binding missing" }, 500);
+
+  const [impactRes, feedbackRes, donorsRes, verificationsRes] = await Promise.all([
+    handlePublicImpact(env).then((r) => r.json()),
+    env.DB.prepare(
+      "SELECT id, guide_slug, role, helpful, tripped_up_by, suggested_program, created_at FROM guide_feedback ORDER BY id DESC LIMIT 30"
+    )
+      .all()
+      .catch(() => ({ results: [] })),
+    env.DB.prepare(
+      "SELECT id, name, email, organization, support_type, message, created_at FROM donor_inquiries ORDER BY id DESC LIMIT 30"
+    )
+      .all()
+      .catch(() => ({ results: [] })),
+    env.DB.prepare(
+      "SELECT program_id, status, date_state, announced_window, verified_by, verified_at FROM program_verifications ORDER BY verified_at DESC"
+    )
+      .all()
+      .catch(() => ({ results: [] })),
+  ]);
+
+  const verifiedIds = new Set((verificationsRes.results || []).map((r) => r.program_id));
+  const unverifiedPilotPrograms = SOURCES.filter(
+    (s) => s.isBayAreaPilot && !verifiedIds.has(s.id)
+  ).map((s) => ({
+    id: s.id,
+    name: s.name,
+    trade: s.trade,
+    pathwayType: s.pathwayType || "union_jatc",
+    url: s.url,
+  }));
+
+  return jsonResponse({
+    ok: true,
+    generatedAt: new Date().toISOString(),
+    impact: impactRes,
+    humanVerifications: verificationsRes.results || [],
+    unverifiedPilotPrograms,
+    recentGuideFeedback: feedbackRes.results || [],
+    recentDonorInquiries: donorsRes.results || [],
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     // Canonical apex redirect for www
-    if (url.hostname === "www.apprenticeshipwatch.com") {
-      url.hostname = "apprenticeshipwatch.com";
+    if (
+      url.hostname === "www.apprenticeshipwatch.org" ||
+      url.hostname === "www.apprenticeshipwatch.com"
+    ) {
+      url.hostname = "apprenticeshipwatch.org";
       return new Response(null, {
         status: 301,
         headers: securityHeaders({ Location: url.toString() }),
@@ -1142,15 +1709,18 @@ export default {
           ok: true,
           service: "apprenticeshipwatch",
           totalPrograms: snap.totalPrograms,
+          humanVerifiedCount: snap.humanVerifiedCount,
+          byPathway: snap.byPathway,
           auditMode: snap.auditMode,
           lastAuditedAt: snap.lastAuditedAt,
+          lastHumanVerifiedAt: snap.lastHumanVerifiedAt,
         },
         200,
         { "Cache-Control": "public, max-age=60, s-maxage=60" }
       );
     }
 
-    // Live D1 JSON endpoints (also backs /data/*.json so existing frontend needs zero edits)
+    // Live D1 JSON endpoints (supports ?pathway=&trade=&region=&status=&pilot=1)
     if (
       (url.pathname === "/api/programs" || url.pathname === "/data/apprenticeships.json") &&
       request.method === "GET"
@@ -1163,6 +1733,32 @@ export default {
       request.method === "GET"
     ) {
       return serveCachedSnapshot(request, env, "changes");
+    }
+
+    // Pilot 1 Starter Guides & Oral-Board Practice Bank
+    if (url.pathname === "/api/guides" && request.method === "GET") {
+      return handleGuidesList();
+    }
+
+    if (url.pathname.startsWith("/api/guides/") && request.method === "GET") {
+      return handleGuideDetail(url.pathname.slice("/api/guides/".length));
+    }
+
+    if (url.pathname === "/api/interview-questions" && request.method === "GET") {
+      return handleInterviewQuestions(url);
+    }
+
+    // Pilot 1 Privacy-Safe Funder Impact & Applicant Feedback Endpoints
+    if (url.pathname === "/api/outcomes" && request.method === "POST") {
+      return handleSubmitOutcome(request, env);
+    }
+
+    if (url.pathname === "/api/impact" && request.method === "GET") {
+      return handlePublicImpact(env);
+    }
+
+    if (url.pathname === "/api/feedback" && request.method === "POST") {
+      return handleGuideFeedback(request, env);
     }
 
     if (url.pathname === "/api/alerts/subscribe" && request.method === "POST") {
@@ -1183,6 +1779,12 @@ export default {
       }
       if (url.pathname === "/api/admin/health" && request.method === "GET") {
         return handleAdminHealth(env);
+      }
+      if (url.pathname === "/api/admin/pilot-report" && request.method === "GET") {
+        return handleAdminPilotReport(env);
+      }
+      if (url.pathname === "/api/admin/verify" && request.method === "POST") {
+        return handleAdminVerify(request, env);
       }
       if (url.pathname === "/api/admin/audit" && request.method === "POST") {
         const shard = url.searchParams.get("shard") ?? "0";

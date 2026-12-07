@@ -5,7 +5,9 @@
     "local": "IBEW Local 6",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
-    "regions": ["San Francisco"],
+    "regions": [
+      "San Francisco"
+    ],
     "url": "https://www.sfelectricaltraining.org/",
     "infoUrl": "https://www.sfelectricaltraining.org/?zone=/unionactive/view_article.cfm&HomeID=647296&page=JW20Courses",
     "applicationMethod": "Online",
@@ -19,8 +21,24 @@
       "High school diploma, GED, or official transcript PDF",
       "Veterans with DD214 within 5 years may qualify for direct oral interview"
     ],
-    "closedPatterns": ["not accepting applications", "applications are closed", "no scheduled"],
-    "openPatterns": ["now accepting applications", "applications are open", "apply online now"]
+    "closedPatterns": [
+      "not accepting applications",
+      "applications are closed",
+      "no scheduled"
+    ],
+    "openPatterns": [
+      "now accepting applications",
+      "applications are open",
+      "apply online now"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
+      "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
+    ]
   },
   {
     "id": "ibew-595-alameda",
@@ -28,9 +46,11 @@
     "local": "IBEW Local 595",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
-    "regions": ["East Bay"],
+    "regions": [
+      "East Bay"
+    ],
     "url": "https://www.595jatc.org/home",
-    "infoUrl": "https://www.ibew595.org/index.cfm?zone=/unionactive/view_page.cfm&page=Apprenticeships",
+    "infoUrl": "https://www.595jatc.org/applicant-corner",
     "applicationMethod": "Online",
     "typicalWindow": "Periodic windows (San Leandro / Chabot College)",
     "baselineStatus": "CHECK_MANUALLY",
@@ -43,9 +63,35 @@
       "Must be able to distinguish wire colors (not colorblind)",
       "Aptitude test + oral interview + drug screening"
     ],
-    "closedPatterns": ["applications are closed", "currently closed", "announced soon"],
-    "openPatterns": ["now accepting applications", "applications are open"],
-    "soonPatterns": ["2027 application windows", "starting march 2027", "1st tuesday of each month"]
+    "closedPatterns": [
+      "applications are closed",
+      "currently closed",
+      "announced soon"
+    ],
+    "openPatterns": [
+      "now accepting applications",
+      "applications are open"
+    ],
+    "soonPatterns": [
+      "2027 application windows",
+      "starting march 2027",
+      "1st tuesday of each month"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [
+      {
+        "requirement": "1 year of high school Algebra (grade C or better)",
+        "alternative": "Electrical Training Alliance (ETA) Online Tech Math course",
+        "notes": "Alameda County JATC (IBEW 595) accepts completion of the ETA Online Tech Math course when an applicant lacks qualifying high school algebra transcripts. Always confirm current acceptance on the official Applicant Corner before enrolling.",
+        "sourceUrl": "https://www.595jatc.org/applicant-corner"
+      }
+    ],
+    "postTestSteps": [
+      "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
+      "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
+    ]
   },
   {
     "id": "ibew-302-contra-costa",
@@ -53,7 +99,9 @@
     "local": "IBEW Local 302",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
-    "regions": ["East Bay"],
+    "regions": [
+      "East Bay"
+    ],
     "url": "https://www.ibewlu302.com/apprenticeships/",
     "infoUrl": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=9105",
     "applicationMethod": "Online / Announcement PDF",
@@ -68,8 +116,22 @@
       "Must be able to distinguish colors",
       "Written aptitude test, oral interview, and drug test"
     ],
-    "closedPatterns": ["currently closed", "applications are closed"],
-    "openPatterns": ["now accepting", "applications are open"]
+    "closedPatterns": [
+      "currently closed",
+      "applications are closed"
+    ],
+    "openPatterns": [
+      "now accepting",
+      "applications are open"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
+      "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
+    ]
   },
   {
     "id": "ibew-332-santa-clara",
@@ -77,7 +139,9 @@
     "local": "IBEW Local 332",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
-    "regions": ["South Bay"],
+    "regions": [
+      "South Bay"
+    ],
     "url": "https://www.ibew332.org/apprenticeships",
     "infoUrl": "https://scbtc.org/training-centers/santa-clara-county-ejatc/",
     "applicationMethod": "Online (etasv.org)",
@@ -90,6 +154,14 @@
       "1 year of high school Algebra with grade C or better",
       "Valid driver's license and reliable transportation",
       "Aptitude test + oral interview + drug screen"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
+      "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
     ]
   },
   {
@@ -98,7 +170,9 @@
     "local": "IBEW Local 617",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
-    "regions": ["Peninsula"],
+    "regions": [
+      "Peninsula"
+    ],
     "url": "https://smjatc617.org/",
     "infoUrl": "https://smjatc617.org/apprenticeship/",
     "applicationMethod": "Online Only (Capped at first 500)",
@@ -112,8 +186,24 @@
       "All documents must be uploaded before window closes or 500-applicant cap is hit",
       "Written aptitude test + oral interview"
     ],
-    "closedPatterns": ["applications for 2026 are closed", "applications are closed", "currently closed"],
-    "openPatterns": ["applications are open", "now accepting applications", "apply online now"]
+    "closedPatterns": [
+      "applications for 2026 are closed",
+      "applications are closed",
+      "currently closed"
+    ],
+    "openPatterns": [
+      "applications are open",
+      "now accepting applications",
+      "apply online now"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
+      "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
+    ]
   },
   {
     "id": "ibew-551-north-bay",
@@ -121,7 +211,9 @@
     "local": "IBEW Local 551",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
-    "regions": ["North Bay"],
+    "regions": [
+      "North Bay"
+    ],
     "url": "https://www.ibewlocal551.org/",
     "infoUrl": "https://www.ibewlocal551.org/",
     "applicationMethod": "Online / Local Office (Santa Rosa)",
@@ -134,6 +226,14 @@
       "1 year high school Algebra (grade C or better)",
       "Valid California driver's license",
       "Aptitude test + oral interview"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
+      "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
     ]
   },
   {
@@ -142,7 +242,14 @@
     "local": "IBEW / NECA NorCal",
     "trade": "Electrical",
     "subtrade": "Sound & Communications (Low Voltage / VDV)",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay", "NorCal"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "NorCal"
+    ],
     "url": "https://www.norcal-jatc.com/",
     "infoUrl": "https://www.norcal-jatc.com/",
     "applicationMethod": "Online",
@@ -155,6 +262,14 @@
       "1 year high school Algebra (grade C or better)",
       "Cannot be colorblind (color-coded wiring)",
       "Valid driver's license and drug test"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
+      "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
     ]
   },
   {
@@ -163,7 +278,9 @@
     "local": "IBEW Local 340",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
-    "regions": ["Central Valley"],
+    "regions": [
+      "Central Valley"
+    ],
     "url": "https://www.340jatc.org/",
     "infoUrl": "https://www.340jatc.org/",
     "applicationMethod": "Online",
@@ -176,6 +293,14 @@
       "1 year high school Algebra (grade C or better) or equivalent",
       "Valid California driver's license",
       "Aptitude test + oral interview"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": false,
+    "dateState": "OPEN",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
+      "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
     ]
   },
   {
@@ -184,7 +309,9 @@
     "local": "IBEW Local 684",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
-    "regions": ["Central Valley"],
+    "regions": [
+      "Central Valley"
+    ],
     "url": "https://cvjatc684.org/",
     "infoUrl": "https://cvjatc684.org/",
     "applicationMethod": "Online / Local Office (Modesto)",
@@ -197,6 +324,14 @@
       "1 year high school Algebra (grade C or better)",
       "Valid driver's license",
       "Aptitude test + oral interview"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": false,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
+      "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
     ]
   },
   {
@@ -205,7 +340,13 @@
     "local": "IBEW Locals 1245 & 47",
     "trade": "Lineman & Utility",
     "subtrade": "Outside Power Lineman",
-    "regions": ["NorCal", "Central Valley", "East Bay", "San Francisco", "South Bay"],
+    "regions": [
+      "NorCal",
+      "Central Valley",
+      "East Bay",
+      "San Francisco",
+      "South Bay"
+    ],
     "url": "https://calnevjatc.org/",
     "infoUrl": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=9919",
     "applicationMethod": "Online (calnevjatc.org)",
@@ -219,6 +360,14 @@
       "Valid Commercial Driver's License (CDL) required (or upon indenture)",
       "Willing to travel anywhere in California and Nevada",
       "Physical climbing/field requirements + oral exam"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -227,7 +376,12 @@
     "local": "IBEW Locals 1245, 47 & 465",
     "trade": "Lineman & Utility",
     "subtrade": "Line Clearance Tree Trimmer",
-    "regions": ["NorCal", "Central Valley", "East Bay", "North Bay"],
+    "regions": [
+      "NorCal",
+      "Central Valley",
+      "East Bay",
+      "North Bay"
+    ],
     "url": "https://calnevjatctree.org/",
     "infoUrl": "https://calnevjatctree.org/advancement-path/",
     "applicationMethod": "Employer / Area Instructor",
@@ -238,6 +392,14 @@
       "Must be employed under a signatory IBEW 47, 465, or 1245 line-clearance contractor",
       "Valid California driver's license (CDL permit + DOT physical for advancement)",
       "Physical fitness for outdoor/aerial tree clearance work"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -246,7 +408,15 @@
     "local": "SMART Local 104",
     "trade": "HVAC & Sheet Metal",
     "subtrade": "Commercial HVAC, Service, Sheet Metal & Architectural",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay", "Central Valley", "NorCal"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "Central Valley",
+      "NorCal"
+    ],
     "url": "https://smw104training.org/apply_now/",
     "infoUrl": "https://www.smw104.org/apprenticeship",
     "applicationMethod": "Online + Math Test Scheduling",
@@ -260,7 +430,19 @@
       "Pass basic math test (scheduled after uploading documents)",
       "Drug screening upon placement"
     ],
-    "openPatterns": ["apply now", "submit.*application", "online application"]
+    "openPatterns": [
+      "apply now",
+      "submit.*application",
+      "online application"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "OPEN",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the entrance exam qualifies you for ranking and employer dispatch eligibility through the JATC.",
+      "Reach out to local sheet metal and HVAC contractors for shop helper, delivery driver, or material-handler roles while waiting for indenture (hiring depends on the employer)."
+    ]
   },
   {
     "id": "ua-342-east-bay",
@@ -268,7 +450,9 @@
     "local": "UA Local 342",
     "trade": "Pipe & Plumbing",
     "subtrade": "Steamfitters, Pipefitters, Plumbers & Welders",
-    "regions": ["East Bay"],
+    "regions": [
+      "East Bay"
+    ],
     "url": "https://ua342.org/apprenticeship-application.aspx",
     "infoUrl": "https://ua342.org/apprenticeship-application.aspx",
     "applicationMethod": "Online",
@@ -282,7 +466,19 @@
       "Written exam (math, spatial relations, mechanical aptitude - 75% minimum)",
       "Oral interview; 5-year program (9,000 OJT + 1,080 classroom hours)"
     ],
-    "closedPatterns": ["once a year, currently in the month of may", "applications are closed", "currently closed"]
+    "closedPatterns": [
+      "once a year, currently in the month of may",
+      "applications are closed",
+      "currently closed"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
+      "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
+    ]
   },
   {
     "id": "ua-159-martinez",
@@ -290,7 +486,9 @@
     "local": "UA Local 159",
     "trade": "Pipe & Plumbing",
     "subtrade": "Plumbers & Steamfitters",
-    "regions": ["East Bay"],
+    "regions": [
+      "East Bay"
+    ],
     "url": "https://ualocal159.org/apprenticeship.aspx",
     "infoUrl": "https://ualocal159.org/apprenticeship.aspx",
     "applicationMethod": "In-Person (1308 Roman Way, Martinez)",
@@ -302,6 +500,14 @@
       "Valid picture ID / driver's license",
       "High school diploma or GED brought in person",
       "5-year apprenticeship starting at 40% journeyman rate"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
+      "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
     ]
   },
   {
@@ -310,7 +516,10 @@
     "local": "UA Local 38",
     "trade": "Pipe & Plumbing",
     "subtrade": "Plumbing, Pipefitting & HVAC/R",
-    "regions": ["San Francisco", "North Bay"],
+    "regions": [
+      "San Francisco",
+      "North Bay"
+    ],
     "url": "http://www.ualocal38.org/?zone=/unionactive/view_article.cfm&HomeID=486694&page=UA20Local203820Tra",
     "infoUrl": "http://www.ualocal38.org/?zone=/unionactive/view_article.cfm&HomeID=486694&page=UA20Local203820Tra",
     "applicationMethod": "Downloadable Form + In-Person / Exam",
@@ -322,6 +531,14 @@
       "High school diploma or GED plus official transcripts",
       "Birth certificate or valid California driver's license",
       "Written entrance exam"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "ANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
+      "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
     ]
   },
   {
@@ -330,7 +547,9 @@
     "local": "UA Local 467",
     "trade": "Pipe & Plumbing",
     "subtrade": "Plumbing, Steamfitting & HVAC/R",
-    "regions": ["Peninsula"],
+    "regions": [
+      "Peninsula"
+    ],
     "url": "https://www.ualocal467.org/apprenticeship.aspx",
     "infoUrl": "https://www.ualocal467.org/apprenticeship.aspx",
     "applicationMethod": "In-Person Only (1519 Rollins Rd, Burlingame - First 50)",
@@ -343,6 +562,14 @@
       "High school diploma or GED",
       "Official transcript showing 2 semesters of math with grade C- or higher (digital transcripts must arrive day PRIOR to intake via school/Parchment to info@467jatc.org)",
       "Can only apply once every 12 months"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "ANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
+      "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
     ]
   },
   {
@@ -351,7 +578,9 @@
     "local": "UA Local 393",
     "trade": "Pipe & Plumbing",
     "subtrade": "Plumbing, Steamfitting, HVAC/R & Residential Plumbing",
-    "regions": ["South Bay"],
+    "regions": [
+      "South Bay"
+    ],
     "url": "https://www.pttc.edu/apply",
     "infoUrl": "https://www.pttc.edu/apply",
     "applicationMethod": "Monthly Info Session -> Annual Exam (Early Year)",
@@ -365,7 +594,18 @@
       "Entrance exam (max 3 lifetime attempts) for Plumbing/Steamfitting/HVACR",
       "Residential Plumbing path requires 3 months work with a signatory Local 393 contractor"
     ],
-    "soonPatterns": ["information session is required before you can apply", "monthly information session"]
+    "soonPatterns": [
+      "information session is required before you can apply",
+      "monthly information session"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "ANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
+      "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
+    ]
   },
   {
     "id": "sprinkler-483-bay",
@@ -373,7 +613,13 @@
     "local": "UA Local 483",
     "trade": "Fire Protection",
     "subtrade": "Automatic Fire Sprinkler Fitters",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay"
+    ],
     "url": "https://www.sprinklerfitters483.org/",
     "infoUrl": "https://www.sprinklerfitters483.org/",
     "applicationMethod": "Online Portal",
@@ -387,8 +633,24 @@
       "Physically able to perform overhead/pipe installation work",
       "Math/aptitude evaluation and drug screening"
     ],
-    "closedPatterns": ["currently closed", "not accepting", "check back"],
-    "openPatterns": ["now accepting applications", "applications are open", "apply now"]
+    "closedPatterns": [
+      "currently closed",
+      "not accepting",
+      "check back"
+    ],
+    "openPatterns": [
+      "now accepting applications",
+      "applications are open",
+      "apply now"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
+    ]
   },
   {
     "id": "sprinkler-669-central-valley",
@@ -396,7 +658,10 @@
     "local": "UA Local 669",
     "trade": "Fire Protection",
     "subtrade": "Fire Sprinkler Fitters",
-    "regions": ["Central Valley", "NorCal"],
+    "regions": [
+      "Central Valley",
+      "NorCal"
+    ],
     "url": "https://www.sprinklerfitters669.org/jatc.aspx?zone=JATC&pID=2953",
     "infoUrl": "https://www.sprinklerfitters669.org/jatc.aspx?zone=JATC&pID=2953",
     "applicationMethod": "Signatory Contractor Sponsorship / Online",
@@ -408,6 +673,14 @@
       "High school diploma or GED",
       "Valid driver's license",
       "Employment/sponsorship with a Local 669 signatory fire protection contractor"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": false,
+    "dateState": "YEAR_ROUND",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -416,7 +689,15 @@
     "local": "IUEC Local 8",
     "trade": "Elevator Constructors",
     "subtrade": "Elevator & Escalator Mechanics",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay", "Central Valley", "NorCal"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "Central Valley",
+      "NorCal"
+    ],
     "url": "https://www.neiep.org/elevator-apprenticeship-recruitment-opportunities/",
     "infoUrl": "https://neieprecruitment.org/start/recruitments/9e4242d9-6511-491a-9780-5505d697144c",
     "applicationMethod": "Online Only (Strict Cap, e.g. first 750 applicants)",
@@ -429,6 +710,14 @@
       "Valid driver's license (strongly required for dispatch)",
       "Pass EIAT (Elevator Industry Aptitude Test) + tool assessment + oral interview",
       "High-urgency: online cap often fills within hours or days"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "ANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -437,7 +726,15 @@
     "local": "HFIAW Local 16",
     "trade": "Insulation & Asbestos",
     "subtrade": "Mechanical Insulation, Firestop & Asbestos/Abatement",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay", "Central Valley", "NorCal"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "Central Valley",
+      "NorCal"
+    ],
     "url": "https://www.insulators16.org/",
     "infoUrl": "https://www.insulators16.org/",
     "applicationMethod": "Online / Benicia Training Center",
@@ -450,6 +747,14 @@
       "Valid California driver's license",
       "Physically able to wear respirators and work in industrial/refinery settings",
       "Drug screening"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -458,7 +763,15 @@
     "local": "IUOE Local 3",
     "trade": "Heavy Equipment & Operating Engineers",
     "subtrade": "Heavy Equipment Operator, Crane, Mechanic & Grading",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay", "Central Valley", "NorCal"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "Central Valley",
+      "NorCal"
+    ],
     "url": "https://www.oe3.org/become-a-member/",
     "infoUrl": "https://www.oe3.org/wp-content/uploads/2016/06/CA-JATC_Apprenticeship_Application_REV_6.17.2016.pdf",
     "applicationMethod": "Mail / Rancho Murieta Training Center",
@@ -471,6 +784,14 @@
       "California Commercial Driver's Permit required at interview for Crane, Mechanic, Boring, and Lube Tech branches",
       "Computer-based skills assessment test",
       "Willingness to commute long distances across NorCal"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -479,7 +800,13 @@
     "local": "IUOE Local 3",
     "trade": "Heavy Equipment & Operating Engineers",
     "subtrade": "Construction Surveyor & Special Inspector",
-    "regions": ["NorCal", "Central Valley", "East Bay", "San Francisco", "South Bay"],
+    "regions": [
+      "NorCal",
+      "Central Valley",
+      "East Bay",
+      "San Francisco",
+      "South Bay"
+    ],
     "url": "https://teapprenticeship.org/locations/oe3-district-80-offices/",
     "infoUrl": "https://teapprenticeship.org/locations/oe3-district-80-offices/",
     "applicationMethod": "Online / Orientation",
@@ -493,7 +820,18 @@
       "Valid California driver's license",
       "Attend scheduled orientation and pass entrance exam"
     ],
-    "soonPatterns": ["check for scheduled orientation date", "orientation date"]
+    "soonPatterns": [
+      "check for scheduled orientation date",
+      "orientation date"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
+    ]
   },
   {
     "id": "boilermakers-549",
@@ -501,7 +839,11 @@
     "local": "IBB Local 549",
     "trade": "Boilermakers",
     "subtrade": "Industrial Boilermaker, High-Pressure Welding & Rigging",
-    "regions": ["East Bay", "NorCal", "Central Valley"],
+    "regions": [
+      "East Bay",
+      "NorCal",
+      "Central Valley"
+    ],
     "url": "https://boilermakerslocal549.org/",
     "infoUrl": "https://boilermakerslocal549.org/",
     "applicationMethod": "In-Person (2191 Piedmont Way, Pittsburg)",
@@ -514,6 +856,14 @@
       "Birth certificate and high school diploma or GED required during process",
       "6,000 OJT hours + 4 weeks/year classroom in Benicia",
       "Refinery/power plant safety & drug testing clearance"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "YEAR_ROUND",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -522,7 +872,13 @@
     "local": "IUOE Local 39",
     "trade": "Stationary Engineers",
     "subtrade": "Building Operations, Hospitals, Commercial HVAC & Water Treatment",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Central Valley", "NorCal"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Central Valley",
+      "NorCal"
+    ],
     "url": "https://www.local39.org/en",
     "infoUrl": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=550",
     "applicationMethod": "Periodic Exam / Training Centers (SF, Hayward, Santa Clara, Sac, Fresno)",
@@ -535,6 +891,14 @@
       "Written entrance exam",
       "Physical ability to operate/maintain mechanical plant equipment",
       "4-year program (48 months)"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "UNANNOUNCED",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -543,7 +907,15 @@
     "local": "NorCal Carpenters",
     "trade": "Carpenters & Millwrights",
     "subtrade": "Carpenter, Millwright, Pile Driver, Scaffold, Drywall & Acoustic",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay", "Central Valley", "NorCal"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "Central Valley",
+      "NorCal"
+    ],
     "url": "https://onlineapp.ctcnc.org/",
     "auditUrl": "https://www.ctcnc.org/",
     "infoUrl": "https://www.ctcnc.org/",
@@ -556,6 +928,14 @@
       "High school diploma/GED OR 6 months/1,500 hrs construction experience OR approved pre-apprenticeship",
       "Millwright applicants additionally require 1 year of high school Algebra",
       "Valid driver's license and reliable transportation recommended"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "YEAR_ROUND",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -564,7 +944,11 @@
     "local": "IW Locals 155, 377 & 378",
     "trade": "Ironworkers",
     "subtrade": "Structural Steel, Rigging, Welding & Reinforcing",
-    "regions": ["Central Valley", "East Bay", "San Francisco"],
+    "regions": [
+      "Central Valley",
+      "East Bay",
+      "San Francisco"
+    ],
     "url": "https://www.ironworkers155.org/en/news-details/news/apprenticeship-program/21663/64500",
     "infoUrl": "https://www.ironworkers155.org/en/news-details/news/apprenticeship-program/21663/64500",
     "applicationMethod": "In-Person (Fresno Mon-Fri 9-11am / Benicia University of Iron)",
@@ -577,6 +961,14 @@
       "Good physical condition, agility, and balance (working at heights)",
       "Drug and alcohol free",
       "4-year program (200 classroom hours/year)"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "YEAR_ROUND",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
     ]
   },
   {
@@ -585,7 +977,15 @@
     "local": "IUPAT District Council 16",
     "trade": "Glaziers & Finishing Trades",
     "subtrade": "Architectural Glazier, Commercial Painter, Taper & Floor Coverer",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay", "Central Valley", "NorCal"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "Central Valley",
+      "NorCal"
+    ],
     "url": "https://dc16apprentice.org/join/",
     "infoUrl": "https://dc16apprentice.org/join/",
     "applicationMethod": "Online",
@@ -598,7 +998,18 @@
       "Valid driver's license and reliable transportation",
       "Physically capable of lifting glass/materials and working on lifts/scaffolds"
     ],
-    "openPatterns": ["register for testing", "apply online"]
+    "openPatterns": [
+      "register for testing",
+      "apply online"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "OPEN",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
+    ]
   },
   {
     "id": "liuna-norcal-laborers",
@@ -606,7 +1017,15 @@
     "local": "LiUNA NorCal",
     "trade": "Laborers",
     "subtrade": "Construction Craft Laborer, Utility & Concrete",
-    "regions": ["San Francisco", "East Bay", "South Bay", "Peninsula", "North Bay", "Central Valley", "NorCal"],
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "Central Valley",
+      "NorCal"
+    ],
     "url": "https://www.norcaltc.org/",
     "infoUrl": "https://www.norcaltc.org/",
     "applicationMethod": "Local Union Hall / Contractor Sponsorship",
@@ -618,6 +1037,257 @@
       "Valid driver's license and reliable transportation",
       "Physically able to perform heavy construction labor",
       "Drug screening and safety orientation"
+    ],
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "dateState": "YEAR_ROUND",
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
+      "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
+    ]
+  },
+  {
+    "id": "weca-bay-area-electrical",
+    "name": "WECA — Western Electrical Contractors Association (Commercial & Residential)",
+    "local": "WECA California (Nonunion, State-Approved)",
+    "trade": "Electrical",
+    "subtrade": "Commercial Inside Wireman, Residential & Low Voltage",
+    "pathwayType": "nonunion_apprenticeship",
+    "isBayAreaPilot": true,
+    "regions": [
+      "East Bay",
+      "South Bay",
+      "San Francisco",
+      "Peninsula",
+      "North Bay",
+      "Central Valley"
+    ],
+    "url": "https://www.goweca.com/Apprenticeship.aspx",
+    "infoUrl": "https://www.goweca.com/Apprenticeship.aspx",
+    "applicationMethod": "Online (State-Approved Merit Shop Apprenticeship)",
+    "typicalWindow": "Rolling / Periodic cohorts (verify live openings on goweca.com)",
+    "dateState": "UNANNOUNCED",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "State-approved (CA DIR/DAS) nonunion electrical apprenticeship serving Bay Area & NorCal merit-shop contractors; verify current Bay Area intake dates on goweca.com.",
+    "prerequisites": [
+      "Minimum age 18",
+      "High school diploma or GED",
+      "1 year of high school Algebra (C or better) or approved equivalent (confirm current math options with WECA)",
+      "Valid California driver's license and reliable transportation",
+      "Aptitude assessment and interview"
+    ],
+    "alternateRoutes": [
+      {
+        "requirement": "Algebra prerequisite",
+        "alternative": "Confirm WECA-accepted community college or online math equivalencies directly with WECA Admissions before paying for a course.",
+        "notes": "Requirements can differ between Commercial, Residential, and Low Voltage tracks.",
+        "sourceUrl": "https://www.goweca.com/Apprenticeship.aspx"
+      }
+    ],
+    "postTestSteps": [
+      "Passing assessment moves applicants into the WECA interview and eligible-for-hire pool.",
+      "Ask WECA-member electrical contractors about entry-level helper or Electrician Trainee (ET) roles while awaiting apprenticeship dispatch (hiring depends on the employer)."
+    ]
+  },
+  {
+    "id": "abc-norcal-apprenticeship",
+    "name": "ABC NorCal — Associated Builders & Contractors (Electrical, Plumbing, Carpentry, Painting)",
+    "local": "ABC Northern California (Nonunion, State-Approved)",
+    "trade": "Multi-Craft (Electrical / Plumbing / Carpentry)",
+    "subtrade": "Electrical, Plumbing, Carpentry & Painting",
+    "pathwayType": "nonunion_apprenticeship",
+    "isBayAreaPilot": true,
+    "regions": [
+      "East Bay",
+      "South Bay",
+      "San Francisco",
+      "Peninsula",
+      "North Bay"
+    ],
+    "url": "https://www.abcnorcal.org/apprenticeship/",
+    "infoUrl": "https://www.abcnorcal.org/apprenticeship/",
+    "applicationMethod": "Online / Livermore Training Center",
+    "typicalWindow": "Periodic Bay Area intake windows (Livermore training facility)",
+    "dateState": "UNANNOUNCED",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "CA state-approved nonunion apprenticeship based in Livermore serving Bay Area merit-shop contractors across electrical, plumbing, carpentry, and painting.",
+    "prerequisites": [
+      "Minimum age 18",
+      "High school diploma, GED, or program-specified equivalent",
+      "Valid driver's license and reliable transportation to job sites & Livermore training center",
+      "Confirm trade-specific math and employer sponsorship requirements directly on abcnorcal.org"
+    ],
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Check whether your chosen ABC NorCal trade uses direct contractor sponsorship or a central applicant pool.",
+      "Contact ABC NorCal member contractors about entry-level helper or shop roles to build verifiable job-site hours (hiring depends on the employer)."
+    ]
+  },
+  {
+    "id": "phcc-bay-area-plumbing",
+    "name": "PHCC of California — Plumbing & HVAC Apprenticeship (Bay Area)",
+    "local": "PHCC Alameda / Bay Area (Nonunion, State-Approved)",
+    "trade": "Pipe & Plumbing",
+    "subtrade": "Plumbing & HVAC Service/Installation",
+    "pathwayType": "nonunion_apprenticeship",
+    "isBayAreaPilot": true,
+    "regions": [
+      "East Bay",
+      "South Bay",
+      "San Francisco",
+      "Peninsula"
+    ],
+    "url": "https://www.caphcc.org/apprenticeship",
+    "infoUrl": "https://www.caphcc.org/apprenticeship",
+    "applicationMethod": "Employer-Sponsored / Online Inquiry",
+    "typicalWindow": "Rolling via participating Bay Area plumbing & HVAC contractors",
+    "dateState": "YEAR_ROUND",
+    "baselineStatus": "YEAR_ROUND",
+    "baselineNote": "State-approved nonunion plumbing and HVAC apprenticeship; often starts by getting hired as a helper/apprentice with a participating PHCC contractor.",
+    "prerequisites": [
+      "Minimum age 18",
+      "High school diploma or GED",
+      "Valid California driver's license with clean driving record (for service vans)",
+      "Employment with a participating PHCC contractor (confirm current Bay Area chapter requirements)"
+    ],
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Because PHCC pathways often rely on contractor sponsorship, apply directly to Bay Area residential and commercial plumbing/HVAC shops for parts-runner or helper roles that sponsor apprentices (hiring depends on the employer)."
+    ]
+  },
+  {
+    "id": "drywall-lathers-9109",
+    "name": "Drywall / Lathers Local 9109 (NorCal Carpenters Wall & Ceiling)",
+    "local": "Drywall / Lathers Local 9109 (NCCRC)",
+    "trade": "Drywall & Finishing",
+    "subtrade": "Commercial Drywall, Metal Framing & Lathing",
+    "pathwayType": "union_jatc",
+    "isBayAreaPilot": true,
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay"
+    ],
+    "url": "https://onlineapp.ctcnc.org/",
+    "auditUrl": "https://www.ctcnc.org/",
+    "infoUrl": "https://www.ctcnc.org/",
+    "applicationMethod": "Online (CTCNC) & Contractor Sponsorship",
+    "typicalWindow": "Rolling online intake + direct signatory contractor sponsorship",
+    "dateState": "YEAR_ROUND",
+    "baselineStatus": "YEAR_ROUND",
+    "baselineNote": "Covers commercial metal framing, drywall hanging, and lathing across the SF Bay Area through the Carpenters Training Committee for Northern California.",
+    "prerequisites": [
+      "Minimum age 18",
+      "Valid photo ID and work authorization",
+      "Reliable transportation to Bay Area job sites and Fairfield/Morgan Hill/Hayward training centers",
+      "Physically able to lift heavy sheetrock/framing materials and work on scaffolds"
+    ],
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "After submitting your CTCNC profile, attend scheduled orientation/math assessment and proactively call signatory Bay Area wall-and-ceiling contractors for apprentice sponsorship (hiring depends on the employer)."
+    ]
+  },
+  {
+    "id": "pge-powerpathway",
+    "name": "PG&E PowerPathway (Utility & Energy Pre-Apprenticeship)",
+    "local": "Pacific Gas & Electric Company",
+    "trade": "Lineman & Utility",
+    "subtrade": "Utility Worker, Gas, Electric & Entry-Level Energy Careers",
+    "pathwayType": "pre_apprenticeship",
+    "isBayAreaPilot": true,
+    "regions": [
+      "San Francisco",
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "Central Valley",
+      "NorCal"
+    ],
+    "url": "https://jobs.pge.com/power-pathway",
+    "infoUrl": "https://jobs.pge.com/power-pathway",
+    "applicationMethod": "Online Cohort Application (jobs.pge.com)",
+    "typicalWindow": "Cohort-based throughout the year (check official page for open cohorts)",
+    "dateState": "UNANNOUNCED",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "Preparatory training program for utility and energy careers. Per PG&E official guidance, completion of PowerPathway does not guarantee employment.",
+    "prerequisites": [
+      "Age 18+ and eligible to work in the United States",
+      "High school diploma or GED",
+      "Valid California driver's license (specific cohorts may require or prepare for Class A CDL)",
+      "Cohort eligibility, schedule, and partner college requirements vary by offering — verify on jobs.pge.com/power-pathway"
+    ],
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Completion of PowerPathway does NOT guarantee employment with PG&E or any partner employer.",
+      "Graduates typically use the training, safety certs, and physical/test prep to compete for entry-level utility, gas, electric, and union apprenticeship openings when posted."
+    ]
+  },
+  {
+    "id": "cypress-mandela-oakland",
+    "name": "Cypress Mandela Training Center (Oakland Pre-Apprenticeship)",
+    "local": "Cypress Mandela (Tuition-Free Pre-Apprenticeship)",
+    "trade": "Pre-Apprenticeship (Multi-Trade)",
+    "subtrade": "Building Trades, Utility & Environmental Readiness",
+    "pathwayType": "pre_apprenticeship",
+    "isBayAreaPilot": true,
+    "regions": [
+      "East Bay",
+      "San Francisco",
+      "Peninsula",
+      "South Bay",
+      "North Bay"
+    ],
+    "url": "https://www.cypressmandela.org/",
+    "infoUrl": "https://www.cypressmandela.org/",
+    "applicationMethod": "Online / Orientation in Oakland",
+    "typicalWindow": "Multiple 16-week cohorts per year (Oakland)",
+    "dateState": "UNANNOUNCED",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "Well-known tuition-free 16-week Bay Area pre-apprenticeship in Oakland covering hands-on trade basics, math prep, safety certifications, and union exam readiness. Completion does not guarantee placement.",
+    "prerequisites": [
+      "Minimum age 18",
+      "Bay Area residency / program eligibility verified at orientation",
+      "Commitment to full-time 16-week classroom and shop schedule",
+      "Drug-free commitment and readiness for physical construction work"
+    ],
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "Use earned safety credentials (OSHA-10, CPR/First Aid, hands-on tool hours) and math preparation to strengthen union JATC and utility applications; placement depends on individual exams and employer hiring."
+    ]
+  },
+  {
+    "id": "citybuild-academy-sf",
+    "name": "CityBuild Academy (San Francisco Pre-Apprenticeship)",
+    "local": "San Francisco OEWD / City College of San Francisco",
+    "trade": "Pre-Apprenticeship (Multi-Trade)",
+    "subtrade": "Multi-Craft Core Curriculum (MC3) Construction Readiness",
+    "pathwayType": "pre_apprenticeship",
+    "isBayAreaPilot": true,
+    "regions": [
+      "San Francisco",
+      "Peninsula",
+      "East Bay"
+    ],
+    "url": "https://oewd.org/citybuild",
+    "infoUrl": "https://oewd.org/citybuild",
+    "applicationMethod": "San Francisco OEWD / CCSF Cohort Intake",
+    "typicalWindow": "Periodic 18-week cohorts (confirm active San Francisco dates on oewd.org/citybuild)",
+    "dateState": "UNANNOUNCED",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "Tuition-free 18-week San Francisco pre-apprenticeship (MC3 curriculum) partnering with City College of San Francisco and local building trades. Confirm residency requirements and next cohort dates directly.",
+    "prerequisites": [
+      "Minimum age 18",
+      "San Francisco residency priority / eligibility confirmed by OEWD",
+      "High school diploma or GED (confirm current cohort rules)",
+      "Ability to commit full-time to the 18-week training schedule"
+    ],
+    "alternateRoutes": [],
+    "postTestSteps": [
+      "MC3 pre-apprenticeship completion can satisfy specific JATC direct-entry or bonus-point criteria depending on the local union — confirm exact credit with each Bay Area JATC before applying."
     ]
   }
 ]
