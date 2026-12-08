@@ -93,6 +93,8 @@ function generateToken() {
 
 function securityHeaders(extra = {}) {
   const h = new Headers(extra);
+  // RFO2: the workers.dev preview must stay out of search results; public site is apprenticeshipwatch.org
+  h.set("X-Robots-Tag", "noindex, nofollow");
   h.set("X-Content-Type-Options", "nosniff");
   h.set("Referrer-Policy", "strict-origin-when-cross-origin");
   h.set("X-Frame-Options", "DENY");
@@ -190,7 +192,7 @@ async function verifyTurnstileIfConfigured(request, body, env) {
  */
 async function sendEmailBatch(env, messages) {
   if (!messages || messages.length === 0) return [];
-  const fromEmail = env.ALERTS_FROM_EMAIL || "alerts@apprenticeshipwatch.com";
+  const fromEmail = env.ALERTS_FROM_EMAIL || "alerts@apprenticeshipwatch.org";
   const sentIds = [];
 
   if (env.RESEND_API_KEY) {
@@ -270,7 +272,7 @@ async function sendEmailBatch(env, messages) {
 function buildLargeUnsubscribeBlock(unsubscribeUrl) {
   return `<div style="margin-top:24px;padding:18px;background:#fff1f2;border:2px solid #fecdd3;border-radius:10px;text-align:center;">
       <div style="font-size:13px;color:#4b5563;margin-bottom:10px;">
-        Automated alert requested by you on <strong>apprenticeshipwatch.com</strong>. No newsletters, ever.
+        Automated alert requested by you on <strong>apprenticeshipwatch.org</strong>. No newsletters, ever.
       </div>
       <a href="${escapeHtml(unsubscribeUrl)}" style="display:inline-block;background:#be123c;color:#ffffff;text-decoration:none;font-size:18px;font-weight:800;letter-spacing:0.04em;padding:12px 22px;border-radius:8px;text-transform:uppercase;">
         UNSUBSCRIBE &amp; DELETE MY EMAIL
@@ -468,8 +470,7 @@ async function getProgramsSnapshot(env) {
       }
       const locked = Boolean(vRow.auto_override_locked);
       merged.verifiedAt = vRow.verified_at;
-      merged.verifiedBy = vRow.verified_by;
-      merged.verificationNotes = vRow.verification_notes || "";
+      // RFO2: verified_by / verification_notes intentionally not copied to public output
       merged.autoOverrideLocked = locked;
       if (locked || !row || (row.last_checked_at || "") <= (vRow.verified_at || "")) {
         merged.status = vRow.status;
@@ -477,10 +478,18 @@ async function getProgramsSnapshot(env) {
         merged.announcedWindow = vRow.announced_window || merged.announcedWindow;
         merged.confidence = "human_verified";
         merged.verificationSource = "human";
-        if (vRow.verification_notes) merged.evidence = vRow.verification_notes;
+        // RFO2: show the public window text as evidence instead of the reviewer's notes
+        merged.evidence = vRow.announced_window || merged.evidence;
       }
     }
 
+    // RFO2: never publish reviewer identity, internal notes or parser internals
+    delete merged.verifiedBy;
+    delete merged.verificationNotes;
+    delete merged.openPatterns;
+    delete merged.closedPatterns;
+    delete merged.soonPatterns;
+    delete merged.auditUrl;
     return merged;
   });
 
@@ -527,7 +536,7 @@ async function getChangesSnapshot(env) {
 }
 
 async function purgeEdgeSnapshotCache(env) {
-  const siteUrl = (env.SITE_URL || "https://apprenticeshipwatch.com").replace(/\/$/, "");
+  const siteUrl = (env.SITE_URL || "https://apprenticeshipwatch.org").replace(/\/$/, "");
   const cache = caches.default;
   const paths = [
     "/api/programs",
@@ -643,7 +652,7 @@ async function dispatchAlertsForChanges(env, newChanges) {
   );
 
   const sourceMap = new Map(SOURCES.map((s) => [s.id, s]));
-  const siteUrl = env.SITE_URL || "https://apprenticeshipwatch.com";
+  const siteUrl = env.SITE_URL || "https://apprenticeshipwatch.org";
   const outbound = [];
 
   for (const sub of subscribers) {
@@ -989,7 +998,7 @@ async function handleSubscribe(request, env) {
     )
     .run();
 
-  const siteUrl = env.SITE_URL || "https://apprenticeshipwatch.com";
+  const siteUrl = env.SITE_URL || "https://apprenticeshipwatch.org";
   const unsubscribeUrl = `${siteUrl}/api/alerts/unsubscribe?email=${encodeURIComponent(
     email
   )}&token=${encodeURIComponent(token)}`;
@@ -1047,7 +1056,7 @@ async function renderUnsubscribePage({ title, bodyHtml, siteUrl }) {
 }
 
 async function handleUnsubscribe(request, url, env) {
-  const siteUrl = env.SITE_URL || "https://apprenticeshipwatch.com";
+  const siteUrl = env.SITE_URL || "https://apprenticeshipwatch.org";
   let email = String(url.searchParams.get("email") || "").trim().toLowerCase();
   let token = String(url.searchParams.get("token") || "").trim();
 

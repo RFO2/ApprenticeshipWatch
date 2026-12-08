@@ -970,3 +970,7 @@ body {
     width: 100%;
   }
 }
+
+/* RFO2: contact line on program rows */
+.row-contact { font-size: 0.85rem; margin-top: 0.35rem; color: #4b5563; }
+.row-contact a { color: inherit; text-decoration: underline; }

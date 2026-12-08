@@ -153,12 +153,11 @@ const REGION_TREE = [
       {
         id: "cv-south",
         name: "Fresno & South Valley",
-        cities: "Fresno, Madera & South Valley (Ironworkers 155, SMART 104, Local 39, Regional)",
+        cities: "Fresno, Madera & South Valley (SMART 104, Local 39, Regional)" /* RFO2: Ironworkers 155 entry replaced by Bay Area Locals 377/378 */,
         alertRegion: "Central Valley",
         match: (p) => {
           const text = `${p.id} ${p.name} ${p.typicalWindow} ${p.applicationMethod}`.toLowerCase();
           return (
-            p.id === "ironworkers-155-norcal" ||
             text.includes("fresno") ||
             ((p.regions || []).includes("Central Valley") && (p.regions || []).includes("NorCal"))
           );
@@ -232,6 +231,19 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+// RFO2: contact line (phone / email / address / county) shown on every program row
+function renderContact(p) {
+  const c = p.contact || {};
+  const bits = [];
+  const digits = String(c.phone || "").replace(/[^\d]/g, "");
+  if (c.phone) bits.push(digits.length >= 10 ? `<a href="tel:+1${escapeHtml(digits.slice(0, 10))}">${escapeHtml(c.phone)}</a>` : escapeHtml(c.phone));
+  if (c.email && /@/.test(c.email) && !/\s/.test(c.email)) bits.push(`<a href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>`);
+  if (c.address) bits.push(escapeHtml(c.address));
+  else if (c.county) bits.push(`${escapeHtml(c.county)} County`);
+  if (p.startingWage) bits.push(`Starting wage: ${escapeHtml(p.startingWage)}`);
+  return bits.length ? `<div class="row-contact">${bits.join(" &middot; ")}</div>` : "";
 }
 
 function formatLocalTime(isoString) {
@@ -413,6 +425,7 @@ function renderBoard() {
             <a class="row-title" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.name)}</a>
           </div>
           <div class="row-meta">${escapeHtml(p.trade)} &middot; ${escapeHtml(p.subtrade)}</div>
+          ${renderContact(p)}
           <details class="prereq-inline">
             <summary>Prerequisites (${doneCount}/${prereqs.length} ready)</summary>
             <ul>${prereqHtml}</ul>
@@ -421,6 +434,7 @@ function renderBoard() {
 
         <div class="row-dates">
           ${dateChips ? `<div class="date-chips-wrap">${dateChips}</div>` : ""}
+          ${p.announcedWindow ? `<div class="window-text"><strong>${escapeHtml(p.announcedWindow)}</strong></div>` : ""}
           <div class="window-text">${escapeHtml(p.typicalWindow)}</div>
           <div class="apply-method">${escapeHtml(p.applicationMethod)}</div>
         </div>

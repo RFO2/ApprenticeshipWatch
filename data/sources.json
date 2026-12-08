@@ -38,7 +38,19 @@
     "postTestSteps": [
       "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
       "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(415) 587-2500",
+      "email": "",
+      "address": "4056 Mission St, San Francisco, CA 94112",
+      "county": "San Francisco",
+      "lat": 37.7195,
+      "lon": -122.4411
+    },
+    "dasOccIds": [
+      "116"
+    ],
+    "startingWage": "$22.77 (DAS)"
   },
   {
     "id": "ibew-595-alameda",
@@ -53,8 +65,8 @@
     "infoUrl": "https://www.595jatc.org/applicant-corner",
     "applicationMethod": "Online",
     "typicalWindow": "Periodic windows (San Leandro / Chabot College)",
-    "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "2027 application dates listed as coming soon on Local 595 site; verify live portal.",
+    "baselineStatus": "OPENING_SOON",
+    "baselineNote": "Inside Wireman: 1st Tuesday of each month starting March 2027 (100-application cap per window). Residential: March 15, 2027 (150 cap).",
     "prerequisites": [
       "Age 18+ at indenture",
       "High school diploma or GED",
@@ -79,7 +91,7 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "UNANNOUNCED",
+    "dateState": "ANNOUNCED",
     "alternateRoutes": [
       {
         "requirement": "1 year of high school Algebra (grade C or better)",
@@ -91,7 +103,20 @@
     "postTestSteps": [
       "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
       "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(510) 351-5282",
+      "email": "info@595jatc.org",
+      "address": "14600 Catalina Street, San Leandro, CA 94577",
+      "county": "Alameda",
+      "lat": 37.7205,
+      "lon": -122.1587
+    },
+    "dasOccIds": [
+      "11172",
+      "11173"
+    ],
+    "startingWage": ""
   },
   {
     "id": "ibew-302-contra-costa",
@@ -131,23 +156,35 @@
     "postTestSteps": [
       "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
       "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(925) 372-7083",
+      "email": "",
+      "address": "1255 Muir Rd., Martinez, CA 94553",
+      "county": "Contra Costa",
+      "lat": 37.9864,
+      "lon": -122.135
+    },
+    "dasOccIds": [
+      "9105"
+    ],
+    "startingWage": ""
   },
   {
     "id": "ibew-332-santa-clara",
-    "name": "Electrical Training Alliance of Silicon Valley - IBEW Local 332",
+    "name": "ETASV - IBEW Local 332 (Inside Wireman & Residential)",
     "local": "IBEW Local 332",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
     "regions": [
       "South Bay"
     ],
-    "url": "https://www.ibew332.org/apprenticeships",
-    "infoUrl": "https://scbtc.org/training-centers/santa-clara-county-ejatc/",
+    "url": "https://www.etasv.org/applicants",
+    "infoUrl": "https://www.etasv.org/applicants",
     "applicationMethod": "Online (etasv.org)",
     "typicalWindow": "Periodic windows (San Jose / Santa Clara County)",
-    "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "Check Local 332 and ETASV (etasv.org) for active intake windows; high starting wages.",
+    "baselineStatus": "OPENING_SOON",
+    "baselineNote": "Recurring monthly: online application creation open days 1-7 of each month (next: Jan 1-7, 2027).",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -157,12 +194,25 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "UNANNOUNCED",
+    "dateState": "ANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
       "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(408) 453-1022",
+      "email": "",
+      "address": "1873 Barber Lane, Milpitas , CA 95035",
+      "county": "Santa Clara",
+      "lat": 37.4352,
+      "lon": -121.895
+    },
+    "dasOccIds": [
+      "9127",
+      "9126"
+    ],
+    "startingWage": "Inside Commercial Wireman $42.99/hr; Residential $30.00/hr (ETASV)"
   },
   {
     "id": "ibew-617-san-mateo",
@@ -178,7 +228,7 @@
     "applicationMethod": "Online Only (Capped at first 500)",
     "typicalWindow": "Annual / 1-week window capped at 500 applicants",
     "baselineStatus": "CLOSED",
-    "baselineNote": "2026 applications closed; online-only and capped at first 500 completed uploads.",
+    "baselineNote": "S&C: 2nd Wednesday monthly 1-4 PM (NorCal S&C announcement).",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma, GED/CHSPE, or 2-year AA degree",
@@ -203,23 +253,35 @@
     "postTestSteps": [
       "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
       "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(650) 591-5217",
+      "email": "",
+      "address": "625 Industrial Road, San Carlos, CA 94070",
+      "county": "San Mateo",
+      "lat": 37.4969,
+      "lon": -122.2674
+    },
+    "dasOccIds": [
+      "11061"
+    ],
+    "startingWage": ""
   },
   {
     "id": "ibew-551-north-bay",
-    "name": "North Bay Electrical JATC - IBEW Local 551",
+    "name": "Redwood Empire Electrical JATC - IBEW Local 551 (Inside Wireman)",
     "local": "IBEW Local 551",
     "trade": "Electrical",
     "subtrade": "Inside Wireman",
     "regions": [
       "North Bay"
     ],
-    "url": "https://www.ibewlocal551.org/",
-    "infoUrl": "https://www.ibewlocal551.org/",
+    "url": "https://www.rejatc.org/",
+    "infoUrl": "https://www.rejatc.org/",
     "applicationMethod": "Online / Local Office (Santa Rosa)",
     "typicalWindow": "Periodic (Marin, Sonoma, Mendocino, Lake, Humboldt, Del Norte)",
-    "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "Check 'For Those Interested In Apprenticeship' on IBEW 551 site.",
+    "baselineStatus": "CLOSED",
+    "baselineNote": "Not accepting applications fall 2026; applications resume fall 2027 (no exact date).",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -229,12 +291,25 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "UNANNOUNCED",
+    "dateState": "ANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
       "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(707) 523-3837",
+      "email": "info@rejatc.org",
+      "address": "1726 Corby Ave, Santa Rosa, CA",
+      "county": "Sonoma",
+      "lat": 38.4089,
+      "lon": -122.7339
+    },
+    "dasOccIds": [
+      "9879",
+      "9878"
+    ],
+    "startingWage": ""
   },
   {
     "id": "norcal-sc-jatc",
@@ -254,8 +329,8 @@
     "infoUrl": "https://www.norcal-jatc.com/",
     "applicationMethod": "Online",
     "typicalWindow": "Periodic / Rolling (San Leandro main office, 3-year program)",
-    "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "Low-voltage / VDV electrical program (6,000 OJT hours). Check Apply Online tab.",
+    "baselineStatus": "OPEN",
+    "baselineNote": "Applications online, continuous (official announcement rev. 11/30/2026).",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -265,12 +340,24 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "UNANNOUNCED",
+    "dateState": "OPEN",
     "alternateRoutes": [],
     "postTestSteps": [
       "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
       "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(510) 560-2032",
+      "email": "",
+      "address": "3033 Alvarado Street, San Leandro, CA 94577",
+      "county": "Alameda",
+      "lat": 37.7205,
+      "lon": -122.1587
+    },
+    "dasOccIds": [
+      "9669"
+    ],
+    "startingWage": "$22.55-$33.59/hr depending on location (as of 12/01/2026)"
   },
   {
     "id": "ibew-340-sacramento",
@@ -285,8 +372,8 @@
     "infoUrl": "https://www.340jatc.org/",
     "applicationMethod": "Online",
     "typicalWindow": "Periodic / Year-round intake checks (Sacramento area)",
-    "baselineStatus": "OPEN",
-    "baselineNote": "Portal displays 'Apply Now' for Sacramento Electrical Training Center.",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "Inside Wireman window not published. S&C applications online, continuous via NorCal S&C JATC.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -296,12 +383,25 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": false,
-    "dateState": "OPEN",
+    "dateState": "UNANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
       "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(916) 646-6688",
+      "email": "adminstaff@340jatc.org",
+      "address": "2836 El Centro Road, Sacramento, CA 95833",
+      "county": "Sacramento",
+      "lat": 38.6157,
+      "lon": -121.5053
+    },
+    "dasOccIds": [
+      "10712",
+      "10711"
+    ],
+    "startingWage": ""
   },
   {
     "id": "ibew-684-modesto",
@@ -316,8 +416,8 @@
     "infoUrl": "https://cvjatc684.org/",
     "applicationMethod": "Online / Local Office (Modesto)",
     "typicalWindow": "Periodic windows (Stanislaus / Merced / Tuolumne / Mariposa)",
-    "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "Modesto-based Central Valley JATC; audit live site for current intake window.",
+    "baselineStatus": "OPENING_SOON",
+    "baselineNote": "Closed for 2026; resumes February 2027: 1st Thursday of each month (first: Thu Feb 4, 2027), in person only, 8-11 AM.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -327,12 +427,24 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": false,
-    "dateState": "UNANNOUNCED",
+    "dateState": "ANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Passing the aptitude exam typically qualifies you for an oral-board interview and placement on a ranked eligibility list.",
       "Ask participating electrical contractors about entry-level Construction Wireman (CW), material handler, or shop helper work while waiting for an interview or call-up (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(209) 579-5417",
+      "email": "info@jatc684.org",
+      "address": "1925 Yosemite Blvd. 519 12th St., Modesto, CA 95354",
+      "county": "Stanislaus",
+      "lat": 37.6409,
+      "lon": -120.9749
+    },
+    "dasOccIds": [
+      "9633"
+    ],
+    "startingWage": "$22.95 (45% of JW, DAS)"
   },
   {
     "id": "calnev-lineman",
@@ -341,11 +453,13 @@
     "trade": "Lineman & Utility",
     "subtrade": "Outside Power Lineman",
     "regions": [
-      "NorCal",
-      "Central Valley",
-      "East Bay",
       "San Francisco",
-      "South Bay"
+      "East Bay",
+      "South Bay",
+      "Peninsula",
+      "North Bay",
+      "Central Valley",
+      "NorCal"
     ],
     "url": "https://calnevjatc.org/",
     "infoUrl": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=9919",
@@ -368,7 +482,19 @@
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(951) 685-8658",
+      "email": "mail@calnevjatc.org",
+      "address": "9846 Limonite Ave, Riverside, CA 92509",
+      "county": "Riverside",
+      "lat": 34.0033,
+      "lon": -117.445
+    },
+    "dasOccIds": [
+      "9919"
+    ],
+    "startingWage": "$34.07/hr (DAS)"
   },
   {
     "id": "calnev-tree-trimmer",
@@ -387,7 +513,7 @@
     "applicationMethod": "Employer / Area Instructor",
     "typicalWindow": "Ongoing enrollment via union line-clearance contractors",
     "baselineStatus": "CLOSED",
-    "baselineNote": "Live portal notice (6/1/2026): program is closed until further notice. Monitor daily for reopening.",
+    "baselineNote": "Closed until further notice (posted 6/1/2026).",
     "prerequisites": [
       "Must be employed under a signatory IBEW 47, 465, or 1245 line-clearance contractor",
       "Valid California driver's license (CDL permit + DOT physical for advancement)",
@@ -400,7 +526,17 @@
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(951) 685-8658 x201",
+      "email": "woodland.office@calnevjatc.org",
+      "address": "",
+      "county": "",
+      "lat": null,
+      "lon": null
+    },
+    "dasOccIds": [],
+    "startingWage": ""
   },
   {
     "id": "smart-104-hvac",
@@ -421,8 +557,8 @@
     "infoUrl": "https://www.smw104.org/apprenticeship",
     "applicationMethod": "Online + Math Test Scheduling",
     "typicalWindow": "Rolling / Frequent regional intakes (Livermore, San Jose, Fairfield, Mather, Modesto, Fresno)",
-    "baselineStatus": "OPEN",
-    "baselineNote": "Covers 49 CA counties with Bay Area and Central Valley training centers; electronic document submission required before math test.",
+    "baselineStatus": "YEAR_ROUND",
+    "baselineNote": "Online application year-round; math tests monthly through Dec 2027 (Livermore, San Jose, Fairfield, Castroville, South SF).",
     "prerequisites": [
       "Age 18+ (17 with parent/guardian signature)",
       "Valid photo ID (California driver's license required before dispatch)",
@@ -437,12 +573,30 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "OPEN",
+    "dateState": "YEAR_ROUND",
     "alternateRoutes": [],
     "postTestSteps": [
       "Passing the entrance exam qualifies you for ranking and employer dispatch eligibility through the JATC.",
       "Reach out to local sheet metal and HVAC contractors for shop helper, delivery driver, or material-handler roles while waiting for indenture (hiring depends on the employer)."
-    ]
+    ],
+    "contact": {
+      "phone": "(510) 483-9035",
+      "email": "",
+      "address": "1401 Greenville Road, Livermore, CA 94550",
+      "county": "Alameda",
+      "lat": 37.683,
+      "lon": -121.763
+    },
+    "dasOccIds": [
+      "91",
+      "4564",
+      "9457",
+      "9458",
+      "3618",
+      "619",
+      "87"
+    ],
+    "startingWage": ""
   },
   {
     "id": "ua-342-east-bay",
@@ -458,7 +612,7 @@
     "applicationMethod": "Online",
     "typicalWindow": "Once per year (typically May) - Concord (Alameda & Contra Costa)",
     "baselineStatus": "CLOSED",
-    "baselineNote": "Annual online application window typically opens in May; leads to 2-year ranked waitlist.",
+    "baselineNote": "Online once a year, usually in May; exams before end of June.",
     "prerequisites": [
       "Minimum age 18",
       "Valid driver's license",
@@ -478,7 +632,23 @@
     "postTestSteps": [
       "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
       "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
-    ]
+    ],
+    "contact": {
+      "phone": "(925) 686-5880",
+      "email": "JATC@ua342.com",
+      "address": "2450 Whitman Rd, Concord, CA 94518",
+      "county": "Contra Costa",
+      "lat": 37.9504,
+      "lon": -122.0263
+    },
+    "dasOccIds": [
+      "9339",
+      "9338",
+      "308",
+      "9337",
+      "9405"
+    ],
+    "startingWage": ""
   },
   {
     "id": "ua-159-martinez",
@@ -494,7 +664,7 @@
     "applicationMethod": "In-Person (1308 Roman Way, Martinez)",
     "typicalWindow": "Short 2-week spring window (e.g. March 30 - April 10)",
     "baselineStatus": "CLOSED",
-    "baselineNote": "In-person intake in Martinez, typically late March to early April each year.",
+    "baselineNote": "Last window Mar 30-Apr 10, 2026 (in person, 1308 Roman Way, Martinez).",
     "prerequisites": [
       "Minimum age 18",
       "Valid picture ID / driver's license",
@@ -508,7 +678,21 @@
     "postTestSteps": [
       "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
       "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
-    ]
+    ],
+    "contact": {
+      "phone": "(925) 229-0400",
+      "email": "",
+      "address": "1308 Roman Way, Martinez, CA",
+      "county": "Contra Costa",
+      "lat": 37.9864,
+      "lon": -122.135
+    },
+    "dasOccIds": [
+      "10138",
+      "10139",
+      "10140"
+    ],
+    "startingWage": ""
   },
   {
     "id": "ua-38-sf",
@@ -520,12 +704,12 @@
       "San Francisco",
       "North Bay"
     ],
-    "url": "http://www.ualocal38.org/?zone=/unionactive/view_article.cfm&HomeID=486694&page=UA20Local203820Tra",
-    "infoUrl": "http://www.ualocal38.org/?zone=/unionactive/view_article.cfm&HomeID=486694&page=UA20Local203820Tra",
+    "url": "https://www.ualocal38.org/",
+    "infoUrl": "https://www.ualocal38.org/",
     "applicationMethod": "Downloadable Form + In-Person / Exam",
     "typicalWindow": "Every 2 years - Next window: June 2027 (forms in May 2027)",
-    "baselineStatus": "OPENING_SOON",
-    "baselineNote": "Exams held every 2 years; next application date scheduled for June 2027 (forms downloadable May 2027).",
+    "baselineStatus": "CLOSED",
+    "baselineNote": "\"The next opportunity to apply will be in 2027\" (no date posted).",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED plus official transcripts",
@@ -534,12 +718,26 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "ANNOUNCED",
+    "dateState": "UNANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
       "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
-    ]
+    ],
+    "contact": {
+      "phone": "(415) 562-3838",
+      "email": "",
+      "address": "2660 Newhall St, San Francisco, CA",
+      "county": "San Francisco",
+      "lat": 37.7309,
+      "lon": -122.3886
+    },
+    "dasOccIds": [
+      "109",
+      "285",
+      "9169"
+    ],
+    "startingWage": ""
   },
   {
     "id": "ua-467-san-mateo",
@@ -555,7 +753,7 @@
     "applicationMethod": "In-Person Only (1519 Rollins Rd, Burlingame - First 50)",
     "typicalWindow": "Quarterly 3-hour window (9am-12pm): Jan 13, Apr 14, Jul 14, 2027",
     "baselineStatus": "OPENING_SOON",
-    "baselineNote": "Next intake dates posted: Jan 13, Apr 14, and Jul 14, 2027 (9am-12pm). Strict cap of first 50 approved applicants.",
+    "baselineNote": "In person only: Wed Jan 13, 2027, 9 AM-12 PM; also Apr 14 and Jul 14, 2027.",
     "prerequisites": [
       "Official originals only (NO copies accepted)",
       "State-issued license + Social Security Card or US Birth Certificate (or US Passport / Green Card)",
@@ -570,7 +768,20 @@
     "postTestSteps": [
       "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
       "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
-    ]
+    ],
+    "contact": {
+      "phone": "(650) 692-0442",
+      "email": "info@467jatc.org",
+      "address": "1519 Rollins Road, Burlingame, CA 94010",
+      "county": "San Mateo",
+      "lat": 37.5671,
+      "lon": -122.3676
+    },
+    "dasOccIds": [
+      "97",
+      "94"
+    ],
+    "startingWage": ""
   },
   {
     "id": "ua-393-san-jose",
@@ -585,8 +796,8 @@
     "infoUrl": "https://www.pttc.edu/apply",
     "applicationMethod": "Monthly Info Session -> Annual Exam (Early Year)",
     "typicalWindow": "Info sessions monthly; entrance exam once a year (early calendar year)",
-    "baselineStatus": "OPENING_SOON",
-    "baselineNote": "Register for monthly Info Session to get application steps. Entrance exam typically early each year; Residential Plumbing uses contractor sponsorship.",
+    "baselineStatus": "OPEN",
+    "baselineNote": "Info session required, then online application; entrance exam once a year early in the year (date not published).",
     "prerequisites": [
       "Attend monthly Information Session to receive application instructions",
       "State-issued photo ID",
@@ -600,12 +811,27 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "ANNOUNCED",
+    "dateState": "OPEN",
     "alternateRoutes": [],
     "postTestSteps": [
       "Passing the aptitude exam moves applicants into the oral interview or ranked waitlist depending on the local JATC.",
       "Contact signatory plumbing and pipefitting contractors about parts-room, warehouse, or shop helper openings to build relevant mechanical experience while waiting (hiring depends on the employer)."
-    ]
+    ],
+    "contact": {
+      "phone": "(408) 453-6330",
+      "email": "hello@pttc.edu",
+      "address": "780 Commercial Street, San Jose, CA 95112",
+      "county": "Santa Clara",
+      "lat": 37.3476,
+      "lon": -121.887
+    },
+    "dasOccIds": [
+      "9834",
+      "9835",
+      "9830",
+      "9829"
+    ],
+    "startingWage": ""
   },
   {
     "id": "sprinkler-483-bay",
@@ -625,7 +851,7 @@
     "applicationMethod": "Online Portal",
     "typicalWindow": "Sporadic unannounced windows ('check back here ONLY')",
     "baselineStatus": "CLOSED",
-    "baselineNote": "Portal currently closed with no advance dates published - ideal target for daily 12 PM checks.",
+    "baselineNote": "Portal updates when open; dates not known in advance.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -650,11 +876,24 @@
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(510) 785-8483",
+      "email": "",
+      "address": "2549 Barrington Court, Hayward, CA 94545",
+      "county": "Alameda",
+      "lat": 37.6332,
+      "lon": -122.0971
+    },
+    "dasOccIds": [
+      "585",
+      "8463"
+    ],
+    "startingWage": "$27.72 (DAS)"
   },
   {
     "id": "sprinkler-669-central-valley",
-    "name": "Road Sprinkler Fitters Local 669 (Central Valley / NorCal)",
+    "name": "Sprinkler Fitters UA Local 669 (statewide outside Local 483 area)",
     "local": "UA Local 669",
     "trade": "Fire Protection",
     "subtrade": "Fire Sprinkler Fitters",
@@ -662,12 +901,12 @@
       "Central Valley",
       "NorCal"
     ],
-    "url": "https://www.sprinklerfitters669.org/jatc.aspx?zone=JATC&pID=2953",
-    "infoUrl": "https://www.sprinklerfitters669.org/jatc.aspx?zone=JATC&pID=2953",
+    "url": "https://www.sprinklerfitters669.org/apprenticeship.aspx",
+    "infoUrl": "https://www.sprinklerfitters669.org/apprenticeship.aspx",
     "applicationMethod": "Signatory Contractor Sponsorship / Online",
     "typicalWindow": "Year-round via signatory contractors",
-    "baselineStatus": "YEAR_ROUND",
-    "baselineNote": "Covers areas outside Local 483's Bay Area jurisdiction including Central Valley.",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "No window published.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -676,12 +915,25 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": false,
-    "dateState": "YEAR_ROUND",
+    "dateState": "UNANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(410) 381-4300",
+      "email": "",
+      "address": "7050 Oakland Mills Rd. Ste 100, Columbia, MD 21046",
+      "county": "Howard",
+      "lat": 39.1702,
+      "lon": -76.8538
+    },
+    "dasOccIds": [
+      "9416",
+      "9862"
+    ],
+    "startingWage": "45% of JW (DAS)"
   },
   {
     "id": "neiep-local-8-elevator",
@@ -702,8 +954,8 @@
     "infoUrl": "https://neieprecruitment.org/start/recruitments/9e4242d9-6511-491a-9780-5505d697144c",
     "applicationMethod": "Online Only (Strict Cap, e.g. first 750 applicants)",
     "typicalWindow": "Every 2 years (~10 days or until cap fills) - Next: April 2027 (Tentative)",
-    "baselineStatus": "OPENING_SOON",
-    "baselineNote": "Local 8 (San Francisco / Vallejo) upcoming recruitment listed as April 2027 tentative. Prior window capped at 750 applicants.",
+    "baselineStatus": "CLOSED",
+    "baselineNote": "Last recruitment Apr 1-11, 2025 (cap 758) - Recruitment Filled. No 2027 date posted.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED PDF ready to upload immediately",
@@ -713,12 +965,24 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "ANNOUNCED",
+    "dateState": "UNANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(415) 285-2900",
+      "email": "",
+      "address": "690 Potrero Avenue, San Francisco, CA 94110",
+      "county": "San Francisco",
+      "lat": 37.7509,
+      "lon": -122.4153
+    },
+    "dasOccIds": [
+      "9389"
+    ],
+    "startingWage": "$34.89/hr (DAS)"
   },
   {
     "id": "insulators-16-bay",
@@ -740,7 +1004,7 @@
     "applicationMethod": "Online / Benicia Training Center",
     "typicalWindow": "Periodic / Quarterly intakes (Northern CA & Bay Area)",
     "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "Covers mechanical insulation, firestopping, and asbestos abatement across NorCal; audit live portal.",
+    "baselineNote": "Site says \"Career Information Coming Soon\".",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -755,7 +1019,19 @@
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(707) 748-1616",
+      "email": "",
+      "address": "3801 Park Road, Benicia, CA 94510",
+      "county": "Solano",
+      "lat": 38.0685,
+      "lon": -122.1614
+    },
+    "dasOccIds": [
+      "7614"
+    ],
+    "startingWage": "$27.41 (DAS)"
   },
   {
     "id": "oe3-heavy-equipment",
@@ -773,11 +1049,11 @@
       "NorCal"
     ],
     "url": "https://www.oe3.org/become-a-member/",
-    "infoUrl": "https://www.oe3.org/wp-content/uploads/2016/06/CA-JATC_Apprenticeship_Application_REV_6.17.2016.pdf",
+    "infoUrl": "https://www.oe3.org/become-a-member/",
     "applicationMethod": "Mail / Rancho Murieta Training Center",
     "typicalWindow": "Periodic intakes (Rancho Murieta / Sloughhouse training center)",
     "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "High-value trade addition: cranes, heavy equipment, mechanics, and surveyors across NorCal.",
+    "baselineNote": "Window not published.",
     "prerequisites": [
       "Minimum age 18",
       "Valid California driver's license + current original DMV printout (mandatory at application)",
@@ -792,7 +1068,27 @@
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(916) 354-2029",
+      "email": "",
+      "address": "14738 Cantova Way, Sloughhouse, CA 95683",
+      "county": "Sacramento",
+      "lat": 38.5143,
+      "lon": -121.0964
+    },
+    "dasOccIds": [
+      "9689",
+      "9685",
+      "9693",
+      "9696",
+      "9687",
+      "9681",
+      "9683",
+      "9691",
+      "9679"
+    ],
+    "startingWage": ""
   },
   {
     "id": "oe3-technical-engineers",
@@ -812,7 +1108,7 @@
     "applicationMethod": "Online / Orientation",
     "typicalWindow": "Periodic orientation dates (Rancho Murieta)",
     "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "Often-overlooked high-pay union apprenticeship for land surveying and construction inspection.",
+    "baselineNote": "Check site for scheduled orientation date; none posted.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -831,7 +1127,21 @@
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(510) 748-7413",
+      "email": "info@teapprenticeship.org",
+      "address": "3000 Clayton Road, Concord, CA 94518",
+      "county": "Contra Costa",
+      "lat": 37.9504,
+      "lon": -122.0263
+    },
+    "dasOccIds": [
+      "673",
+      "674",
+      "5449"
+    ],
+    "startingWage": ""
   },
   {
     "id": "boilermakers-549",
@@ -849,7 +1159,7 @@
     "applicationMethod": "In-Person (2191 Piedmont Way, Pittsburg)",
     "typicalWindow": "2nd Friday of every month (Benicia training facility)",
     "baselineStatus": "YEAR_ROUND",
-    "baselineNote": "Accepts apprenticeship applications on the 2nd Friday of every month in Pittsburg, CA.",
+    "baselineNote": "Sign-ups 2nd Friday of every month (photo ID).",
     "prerequisites": [
       "Minimum age 18",
       "Valid driver's license or photo ID at sign-up",
@@ -864,7 +1174,19 @@
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(925) 526-4162",
+      "email": "training@bmlocal549.org",
+      "address": "294 Cowboy Ray Road, Page, AZ 86040",
+      "county": "Coconino",
+      "lat": 36.9147,
+      "lon": -111.4558
+    },
+    "dasOccIds": [
+      "11078"
+    ],
+    "startingWage": "Helper $33.65/hr"
   },
   {
     "id": "stationary-engineers-39",
@@ -880,11 +1202,11 @@
       "NorCal"
     ],
     "url": "https://www.local39.org/en",
-    "infoUrl": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=550",
+    "infoUrl": "https://www.local39training.org/appabout.html",
     "applicationMethod": "Periodic Exam / Training Centers (SF, Hayward, Santa Clara, Sac, Fresno)",
     "typicalWindow": "Periodic exam windows posted under Training & Apprenticeship",
     "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "High-value addition: maintains hospitals, skyscrapers, universities, and water plants.",
+    "baselineNote": "Applications only during announced exam filing periods; none posted.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -899,14 +1221,28 @@
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(415) 285-3939",
+      "email": "",
+      "address": "560 Barneveld Ave., San Francisco, CA 94124",
+      "county": "San Francisco",
+      "lat": 37.7309,
+      "lon": -122.3886
+    },
+    "dasOccIds": [
+      "549",
+      "548",
+      "550"
+    ],
+    "startingWage": ""
   },
   {
     "id": "carpenters-ctcnc",
     "name": "NorCal Carpenters Training Committee (CTCNC - 11 Crafts)",
     "local": "NorCal Carpenters",
     "trade": "Carpenters & Millwrights",
-    "subtrade": "Carpenter, Millwright, Pile Driver, Scaffold, Drywall & Acoustic",
+    "subtrade": "Carpenter, Drywall/Lather, Millwright, Pile Driver and other NCCT crafts",
     "regions": [
       "San Francisco",
       "East Bay",
@@ -921,8 +1257,8 @@
     "infoUrl": "https://www.ctcnc.org/",
     "applicationMethod": "Online Year-Round (Pleasanton, Fairfield, Morgan Hill, Fresno)",
     "typicalWindow": "Open enrollment year-round (purged every 2 years)",
-    "baselineStatus": "YEAR_ROUND",
-    "baselineNote": "Online applications accepted year-round across 46 NorCal counties (Millwrights via Pleasanton; Pile Drivers via Fairfield).",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "Online application portal (JavaScript); window not stated. Includes Drywall/Lather (formerly listed separately).",
     "prerequisites": [
       "Age 18+ (17 with parent/guardian signature)",
       "High school diploma/GED OR 6 months/1,500 hrs construction experience OR approved pre-apprenticeship",
@@ -931,30 +1267,54 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "YEAR_ROUND",
+    "dateState": "UNANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(925) 462-9640",
+      "email": "training@ctcnc.org",
+      "address": "2350 Santa Rita Rd., Pleasanton, CA 94566",
+      "county": "Alameda",
+      "lat": 37.6658,
+      "lon": -121.8755
+    },
+    "dasOccIds": [
+      "10616",
+      "10617",
+      "10618",
+      "10620",
+      "10621",
+      "10622",
+      "10623",
+      "10624",
+      "10625",
+      "10626",
+      "10627"
+    ],
+    "startingWage": ""
   },
   {
-    "id": "ironworkers-155-norcal",
-    "name": "Ironworkers Local 155 / University of Iron (Structural & Reinforcing)",
-    "local": "IW Locals 155, 377 & 378",
+    "id": "ironworkers-377-378-bay",
+    "name": "Ironworkers Locals 377/378 JATC (Bay Area Field Ironworker)",
+    "local": "Ironworkers Locals 377 & 378",
     "trade": "Ironworkers",
     "subtrade": "Structural Steel, Rigging, Welding & Reinforcing",
     "regions": [
-      "Central Valley",
+      "San Francisco",
       "East Bay",
-      "San Francisco"
+      "South Bay",
+      "Peninsula",
+      "North Bay"
     ],
-    "url": "https://www.ironworkers155.org/en/news-details/news/apprenticeship-program/21663/64500",
-    "infoUrl": "https://www.ironworkers155.org/en/news-details/news/apprenticeship-program/21663/64500",
+    "url": "https://www.ironworkers377.org/",
+    "infoUrl": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=4783",
     "applicationMethod": "In-Person (Fresno Mon-Fri 9-11am / Benicia University of Iron)",
     "typicalWindow": "Ongoing weekday mornings (Fresno 9-11am) & Benicia training center",
-    "baselineStatus": "YEAR_ROUND",
-    "baselineNote": "Local 155 Fresno accepts applications Mon-Fri 9am-11am; Bay Area Locals 377/378 train at University of Iron (3150 Bayshore Rd, Benicia).",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "Window not published (site blocks automated checks).",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -964,12 +1324,29 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "YEAR_ROUND",
+    "dateState": "UNANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(707) 746-7666",
+      "email": "",
+      "address": "3150 Bayshore Rd, Benicia, CA",
+      "county": "Solano",
+      "lat": 38.0685,
+      "lon": -122.1614
+    },
+    "dasOccIds": [
+      "4783",
+      "9024",
+      "9022",
+      "9293",
+      "5531",
+      "9294"
+    ],
+    "startingWage": "$23.12-$26.04/hr (DAS)"
   },
   {
     "id": "dc16-glaziers-painters",
@@ -990,8 +1367,8 @@
     "infoUrl": "https://dc16apprentice.org/join/",
     "applicationMethod": "Online",
     "typicalWindow": "Rolling / Ongoing online intake",
-    "baselineStatus": "OPEN",
-    "baselineNote": "Covers high-paying architectural glass (Glaziers), commercial painting, drywall finishing, and flooring across NorCal.",
+    "baselineStatus": "YEAR_ROUND",
+    "baselineNote": "Testing by appointment year-round; signatory contractor sponsor required.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED (or equivalent trade requirement)",
@@ -1004,12 +1381,29 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "OPEN",
+    "dateState": "YEAR_ROUND",
     "alternateRoutes": [],
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(510) 785-8467",
+      "email": "apprentice@dc16jattf.org",
+      "address": "400 Grandy Dancer Dr., Tracy, CA 95377",
+      "county": "San Joaquin",
+      "lat": 37.6567,
+      "lon": -121.4955
+    },
+    "dasOccIds": [
+      "436",
+      "9060",
+      "9042",
+      "8323",
+      "10908",
+      "7225"
+    ],
+    "startingWage": ""
   },
   {
     "id": "liuna-norcal-laborers",
@@ -1030,8 +1424,8 @@
     "infoUrl": "https://www.norcaltc.org/",
     "applicationMethod": "Local Union Hall / Contractor Sponsorship",
     "typicalWindow": "Ongoing via local LiUNA halls & pre-apprenticeship partners",
-    "baselineStatus": "YEAR_ROUND",
-    "baselineNote": "46 NorCal counties; strong entry point into union construction with fast pathway to full benefits.",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "Site is JavaScript-only; research notes say online Mar 1-Jun 30 annually (unconfirmed).",
     "prerequisites": [
       "Minimum age 18",
       "Valid driver's license and reliable transportation",
@@ -1040,16 +1434,31 @@
     ],
     "pathwayType": "union_jatc",
     "isBayAreaPilot": true,
-    "dateState": "YEAR_ROUND",
+    "dateState": "UNANNOUNCED",
     "alternateRoutes": [],
     "postTestSteps": [
       "Confirm with the program office what passing the initial test means (direct ranking, oral interview invite, or contractor sponsorship list).",
       "While waiting for an interview or cohort call-up, contact participating contractors about entry-level shop, parts-room, or helper roles to build relevant experience (hiring depends on the employer and program)."
-    ]
+    ],
+    "contact": {
+      "phone": "(925) 828-2513",
+      "email": "info@norcaltc.org",
+      "address": "1001 Westside Dr, San Ramon, CA 94583",
+      "county": "Contra Costa",
+      "lat": 37.7562,
+      "lon": -121.9522
+    },
+    "dasOccIds": [
+      "811",
+      "8370",
+      "9570",
+      "9571"
+    ],
+    "startingWage": ""
   },
   {
     "id": "weca-bay-area-electrical",
-    "name": "WECA — Western Electrical Contractors Association (Commercial & Residential)",
+    "name": "WECA \u2014 Western Electrical Contractors Association (Commercial & Residential)",
     "local": "WECA California (Nonunion, State-Approved)",
     "trade": "Electrical",
     "subtrade": "Commercial Inside Wireman, Residential & Low Voltage",
@@ -1067,9 +1476,9 @@
     "infoUrl": "https://www.goweca.com/Apprenticeship.aspx",
     "applicationMethod": "Online (State-Approved Merit Shop Apprenticeship)",
     "typicalWindow": "Rolling / Periodic cohorts (verify live openings on goweca.com)",
-    "dateState": "UNANNOUNCED",
-    "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "State-approved (CA DIR/DAS) nonunion electrical apprenticeship serving Bay Area & NorCal merit-shop contractors; verify current Bay Area intake dates on goweca.com.",
+    "dateState": "YEAR_ROUND",
+    "baselineStatus": "YEAR_ROUND",
+    "baselineNote": "Apply online any time.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -1088,11 +1497,25 @@
     "postTestSteps": [
       "Passing assessment moves applicants into the WECA interview and eligible-for-hire pool.",
       "Ask WECA-member electrical contractors about entry-level helper or Electrician Trainee (ET) roles while awaiting apprenticeship dispatch (hiring depends on the employer)."
-    ]
+    ],
+    "contact": {
+      "phone": "(916) 453-0112",
+      "email": "",
+      "address": "3695 Bleckely Street, Rancho Cordova, CA 95655",
+      "county": "Sacramento",
+      "lat": 38.5579,
+      "lon": -121.291
+    },
+    "dasOccIds": [
+      "10504",
+      "10505",
+      "10506"
+    ],
+    "startingWage": ""
   },
   {
     "id": "abc-norcal-apprenticeship",
-    "name": "ABC NorCal — Associated Builders & Contractors (Electrical, Plumbing, Carpentry, Painting)",
+    "name": "ABC NorCal \u2014 Associated Builders & Contractors (Electrical, Plumbing, Carpentry, Painting)",
     "local": "ABC Northern California (Nonunion, State-Approved)",
     "trade": "Multi-Craft (Electrical / Plumbing / Carpentry)",
     "subtrade": "Electrical, Plumbing, Carpentry & Painting",
@@ -1105,13 +1528,13 @@
       "Peninsula",
       "North Bay"
     ],
-    "url": "https://www.abcnorcal.org/apprenticeship/",
-    "infoUrl": "https://www.abcnorcal.org/apprenticeship/",
+    "url": "https://abcnorcal.org/education-training/apprenticeship/",
+    "infoUrl": "https://abcnorcal.org/education-training/apprenticeship/",
     "applicationMethod": "Online / Livermore Training Center",
     "typicalWindow": "Periodic Bay Area intake windows (Livermore training facility)",
-    "dateState": "UNANNOUNCED",
-    "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "CA state-approved nonunion apprenticeship based in Livermore serving Bay Area merit-shop contractors across electrical, plumbing, carpentry, and painting.",
+    "dateState": "YEAR_ROUND",
+    "baselineStatus": "YEAR_ROUND",
+    "baselineNote": "Apply online any time.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma, GED, or program-specified equivalent",
@@ -1122,11 +1545,27 @@
     "postTestSteps": [
       "Check whether your chosen ABC NorCal trade uses direct contractor sponsorship or a central applicant pool.",
       "Contact ABC NorCal member contractors about entry-level helper or shop roles to build verifiable job-site hours (hiring depends on the employer)."
-    ]
+    ],
+    "contact": {
+      "phone": "(925) 474-1300",
+      "email": "apprenticeship@abcnorcal.org",
+      "address": "4577 Las Positas Road, Unit C, Livermore, CA 94551",
+      "county": "Alameda",
+      "lat": 37.7526,
+      "lon": -121.77
+    },
+    "dasOccIds": [
+      "8916",
+      "9032",
+      "10105",
+      "8966",
+      "9031"
+    ],
+    "startingWage": ""
   },
   {
     "id": "phcc-bay-area-plumbing",
-    "name": "PHCC of California — Plumbing & HVAC Apprenticeship (Bay Area)",
+    "name": "PHCC of the Greater Sacramento Area (Plumbing & HVAC, all 9 Bay Area counties)",
     "local": "PHCC Alameda / Bay Area (Nonunion, State-Approved)",
     "trade": "Pipe & Plumbing",
     "subtrade": "Plumbing & HVAC Service/Installation",
@@ -1138,13 +1577,13 @@
       "San Francisco",
       "Peninsula"
     ],
-    "url": "https://www.caphcc.org/apprenticeship",
-    "infoUrl": "https://www.caphcc.org/apprenticeship",
+    "url": "https://www.phccgsa.org/",
+    "infoUrl": "https://www.phccgsa.org/",
     "applicationMethod": "Employer-Sponsored / Online Inquiry",
     "typicalWindow": "Rolling via participating Bay Area plumbing & HVAC contractors",
-    "dateState": "YEAR_ROUND",
-    "baselineStatus": "YEAR_ROUND",
-    "baselineNote": "State-approved nonunion plumbing and HVAC apprenticeship; often starts by getting hired as a helper/apprentice with a participating PHCC contractor.",
+    "dateState": "UNANNOUNCED",
+    "baselineStatus": "CHECK_MANUALLY",
+    "baselineNote": "Window not published.",
     "prerequisites": [
       "Minimum age 18",
       "High school diploma or GED",
@@ -1154,41 +1593,20 @@
     "alternateRoutes": [],
     "postTestSteps": [
       "Because PHCC pathways often rely on contractor sponsorship, apply directly to Bay Area residential and commercial plumbing/HVAC shops for parts-runner or helper roles that sponsor apprentices (hiring depends on the employer)."
-    ]
-  },
-  {
-    "id": "drywall-lathers-9109",
-    "name": "Drywall / Lathers Local 9109 (NorCal Carpenters Wall & Ceiling)",
-    "local": "Drywall / Lathers Local 9109 (NCCRC)",
-    "trade": "Drywall & Finishing",
-    "subtrade": "Commercial Drywall, Metal Framing & Lathing",
-    "pathwayType": "union_jatc",
-    "isBayAreaPilot": true,
-    "regions": [
-      "San Francisco",
-      "East Bay",
-      "South Bay",
-      "Peninsula",
-      "North Bay"
     ],
-    "url": "https://onlineapp.ctcnc.org/",
-    "auditUrl": "https://www.ctcnc.org/",
-    "infoUrl": "https://www.ctcnc.org/",
-    "applicationMethod": "Online (CTCNC) & Contractor Sponsorship",
-    "typicalWindow": "Rolling online intake + direct signatory contractor sponsorship",
-    "dateState": "YEAR_ROUND",
-    "baselineStatus": "YEAR_ROUND",
-    "baselineNote": "Covers commercial metal framing, drywall hanging, and lathing across the SF Bay Area through the Carpenters Training Committee for Northern California.",
-    "prerequisites": [
-      "Minimum age 18",
-      "Valid photo ID and work authorization",
-      "Reliable transportation to Bay Area job sites and Fairfield/Morgan Hill/Hayward training centers",
-      "Physically able to lift heavy sheetrock/framing materials and work on scaffolds"
+    "contact": {
+      "phone": "(916) 640-0910",
+      "email": "info@phccgsa.org",
+      "address": "1820 Tribute, Ste. A, Sacramento, CA 95815",
+      "county": "Sacramento",
+      "lat": 38.6093,
+      "lon": -121.4443
+    },
+    "dasOccIds": [
+      "2252",
+      "9639"
     ],
-    "alternateRoutes": [],
-    "postTestSteps": [
-      "After submitting your CTCNC profile, attend scheduled orientation/math assessment and proactively call signatory Bay Area wall-and-ceiling contractors for apprentice sponsorship (hiring depends on the employer)."
-    ]
+    "startingWage": ""
   },
   {
     "id": "pge-powerpathway",
@@ -1213,18 +1631,28 @@
     "typicalWindow": "Cohort-based throughout the year (check official page for open cohorts)",
     "dateState": "UNANNOUNCED",
     "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "Preparatory training program for utility and energy careers. Per PG&E official guidance, completion of PowerPathway does not guarantee employment.",
+    "baselineNote": "New PowerPathway programs announced through the year; none listed now. Unpaid training; no guarantee of PG&E employment.",
     "prerequisites": [
       "Age 18+ and eligible to work in the United States",
       "High school diploma or GED",
       "Valid California driver's license (specific cohorts may require or prepare for Class A CDL)",
-      "Cohort eligibility, schedule, and partner college requirements vary by offering — verify on jobs.pge.com/power-pathway"
+      "Cohort eligibility, schedule, and partner college requirements vary by offering \u2014 verify on jobs.pge.com/power-pathway"
     ],
     "alternateRoutes": [],
     "postTestSteps": [
       "Completion of PowerPathway does NOT guarantee employment with PG&E or any partner employer.",
       "Graduates typically use the training, safety certs, and physical/test prep to compete for entry-level utility, gas, electric, and union apprenticeship openings when posted."
-    ]
+    ],
+    "contact": {
+      "phone": "",
+      "email": "",
+      "address": "",
+      "county": "",
+      "lat": null,
+      "lon": null
+    },
+    "dasOccIds": [],
+    "startingWage": "Unpaid training"
   },
   {
     "id": "cypress-mandela-oakland",
@@ -1247,7 +1675,7 @@
     "typicalWindow": "Multiple 16-week cohorts per year (Oakland)",
     "dateState": "UNANNOUNCED",
     "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "Well-known tuition-free 16-week Bay Area pre-apprenticeship in Oakland covering hands-on trade basics, math prep, safety certifications, and union exam readiness. Completion does not guarantee placement.",
+    "baselineNote": "Cohort-based; dates not on homepage.",
     "prerequisites": [
       "Minimum age 18",
       "Bay Area residency / program eligibility verified at orientation",
@@ -1257,7 +1685,19 @@
     "alternateRoutes": [],
     "postTestSteps": [
       "Use earned safety credentials (OSHA-10, CPR/First Aid, hands-on tool hours) and math preparation to strengthen union JATC and utility applications; placement depends on individual exams and employer hiring."
-    ]
+    ],
+    "contact": {
+      "phone": "(510) 820-6187",
+      "email": "info@cypressmandela.org",
+      "address": "977 66th Ave, Oakland, CA 94621",
+      "county": "Alameda",
+      "lat": 37.7589,
+      "lon": -122.1853
+    },
+    "dasOccIds": [
+      "10715"
+    ],
+    "startingWage": ""
   },
   {
     "id": "citybuild-academy-sf",
@@ -1272,13 +1712,13 @@
       "Peninsula",
       "East Bay"
     ],
-    "url": "https://oewd.org/citybuild",
-    "infoUrl": "https://oewd.org/citybuild",
+    "url": "https://www.sf.gov/citybuild",
+    "infoUrl": "https://www.sf.gov/citybuild",
     "applicationMethod": "San Francisco OEWD / CCSF Cohort Intake",
     "typicalWindow": "Periodic 18-week cohorts (confirm active San Francisco dates on oewd.org/citybuild)",
     "dateState": "UNANNOUNCED",
     "baselineStatus": "CHECK_MANUALLY",
-    "baselineNote": "Tuition-free 18-week San Francisco pre-apprenticeship (MC3 curriculum) partnering with City College of San Francisco and local building trades. Confirm residency requirements and next cohort dates directly.",
+    "baselineNote": "12-18 week cohorts at CCSF Evans Campus for SF residents; next cohort date not posted.",
     "prerequisites": [
       "Minimum age 18",
       "San Francisco residency priority / eligibility confirmed by OEWD",
@@ -1287,7 +1727,60 @@
     ],
     "alternateRoutes": [],
     "postTestSteps": [
-      "MC3 pre-apprenticeship completion can satisfy specific JATC direct-entry or bonus-point criteria depending on the local union — confirm exact credit with each Bay Area JATC before applying."
-    ]
+      "MC3 pre-apprenticeship completion can satisfy specific JATC direct-entry or bonus-point criteria depending on the local union \u2014 confirm exact credit with each Bay Area JATC before applying."
+    ],
+    "contact": {
+      "phone": "(415) 701-4817",
+      "email": "citybuild@sfgov.org",
+      "address": "",
+      "county": "",
+      "lat": null,
+      "lon": null
+    },
+    "dasOccIds": [],
+    "startingWage": ""
+  },
+  {
+    "id": "future-build-east-county",
+    "name": "Future Build East County (Pre-Apprenticeship, MC3)",
+    "local": "Future Build / Pittsburg Power Company",
+    "trade": "Pre-Apprenticeship",
+    "subtrade": "Multi-Craft Core Curriculum (16 weeks, free)",
+    "regions": [
+      "East Bay"
+    ],
+    "url": "https://futurebuildec.com/",
+    "infoUrl": "https://futurebuildec.com/",
+    "applicationMethod": "Online application (Cohort-based)",
+    "typicalWindow": "Cohorts several times a year",
+    "baselineStatus": "OPEN",
+    "baselineNote": "Applications for Cohort 31 now being accepted; cohort starts January 2027 (closing date not posted).",
+    "prerequisites": [
+      "East Contra Costa County resident, 18+",
+      "Low-income eligibility for no-cost training (WIOA)"
+    ],
+    "pathwayType": "pre_apprenticeship",
+    "isBayAreaPilot": true,
+    "dateState": "OPEN",
+    "alternateRoutes": [],
+    "postTestSteps": [],
+    "openPatterns": [
+      "now being accepted"
+    ],
+    "closedPatterns": [
+      "applications are closed"
+    ],
+    "contact": {
+      "phone": "(925) 522-2970",
+      "email": "info@futurebuildec.com",
+      "address": "2555 Harbor St, Pittsburg, CA 94565",
+      "county": "Contra Costa",
+      "lat": 38.0031,
+      "lon": -121.9172
+    },
+    "dasOccIds": [
+      "10659"
+    ],
+    "startingWage": ""
   }
 ]

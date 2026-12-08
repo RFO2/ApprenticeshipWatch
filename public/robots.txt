@@ -1,5 +1,5 @@
+# RFO2: this workers.dev preview is not the public site; the directory lives at https://apprenticeshipwatch.org/programs
 User-agent: *
-Allow: /
-Disallow: /api/
+Disallow: /
 
-Sitemap: https://apprenticeshipwatch.com/sitemap.xml
+Sitemap: https://apprenticeshipwatch.org/sitemap.xml
