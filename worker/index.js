@@ -1831,11 +1831,24 @@ export default {
     else return;
 
     ctx.waitUntil(
-      runAuditAndPersist(env, { shard }).then(async () => {
-        if (shard === "1") {
-          await pruneOldOperationalRows(env);
+      (async () => {
+        // RFO2: Report final daily audit shard health to Healthchecks.io when configured.
+        const pingUrl = env.HEALTHCHECKS_PING_URL ? String(env.HEALTHCHECKS_PING_URL).trim() : "";
+        try {
+          await runAuditAndPersist(env, { shard });
+          if (shard === "1") {
+            await pruneOldOperationalRows(env);
+            if (pingUrl) {
+              await fetch(pingUrl).catch(() => {});
+            }
+          }
+        } catch (err) {
+          console.error("[cron] ApprenticeshipWatch scheduled audit failed:", err);
+          if (pingUrl) {
+            await fetch(`${pingUrl.replace(/\/+$/, "")}/fail`).catch(() => {});
+          }
         }
-      })
+      })()
     );
   },
 };

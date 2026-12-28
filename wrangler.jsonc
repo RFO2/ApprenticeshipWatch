@@ -3,7 +3,9 @@
   "account_id": "0d8c3bffb579c06dca6bd81ed42db29f",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
-  "workers_dev": true,
+  // RFO2: Keep workers.dev and previews disabled to match live Cloudflare state.
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

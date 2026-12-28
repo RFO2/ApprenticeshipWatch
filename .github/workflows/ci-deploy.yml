@@ -1,0 +1,161 @@
+# RFO2: Infra-only CI verification and main-only gated deploy (keeps workers.dev disabled; no D1 rollback).
+name: CI & Deploy (ApprenticeshipWatch)
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "infra/**"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: apprenticeshipwatch-ci-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run deterministic verification
+        run: node scripts/verify-site.mjs
+
+      - name: Dry-run Wrangler deploy
+        run: npx --yes wrangler@4.150.0 deploy --dry-run
+
+  deploy:
+    needs: verify
+    # RFO2: Deploy ONLY from main; infra/feature branches never deploy to production.
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: apprenticeshipwatch-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Capture active production Worker version ID
+        id: prev_version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # RFO2: Require secrets before deploy and record exact pre-deploy version for targeted code-only rollback.
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be configured."
+            exit 1
+          fi
+          PREV_ID=$(curl -fsS -m 15 \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/apprenticeshipwatch/deployments" \
+            | node -e '
+              let data = "";
+              process.stdin.on("data", c => data += c);
+              process.stdin.on("end", () => {
+                try {
+                  const j = JSON.parse(data);
+                  const versions = j?.result?.deployments?.[0]?.versions || [];
+                  const active = versions.sort((a, b) => (b.percentage || 0) - (a.percentage || 0))[0];
+                  if (active?.version_id) console.log(active.version_id);
+                } catch {}
+              });
+            ' || true)
+          echo "prev_version_id=${PREV_ID}" >> "$GITHUB_OUTPUT"
+          echo "Recorded pre-deploy Worker version: ${PREV_ID:-none}"
+
+      - name: Deploy Worker to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.150.0 deploy
+
+      - name: Verify deployment via Cloudflare API (workers.dev must stay disabled)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREV_VERSION_ID: ${{ steps.prev_version.outputs.prev_version_id }}
+        run: |
+          # RFO2: Do not curl disabled workers.dev; verify deployment exists and subdomain stays disabled.
+          sleep 5
+          CHECK_OK=1
+          curl -fsS -m 15 \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/apprenticeshipwatch/deployments" \
+            | node -e '
+              let data = ""; process.stdin.on("data", c => data += c);
+              process.stdin.on("end", () => {
+                const j = JSON.parse(data);
+                const latest = j?.result?.deployments?.[0]?.versions?.[0]?.version_id;
+                if (!j.success || !latest) process.exit(1);
+                console.log("Active version:", latest);
+              });
+            ' || CHECK_OK=0
+          curl -fsS -m 15 \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/apprenticeshipwatch/subdomain" \
+            | node -e '
+              let data = ""; process.stdin.on("data", c => data += c);
+              process.stdin.on("end", () => {
+                const j = JSON.parse(data);
+                if (!j.success || j?.result?.enabled !== false) {
+                  console.error("workers.dev must stay disabled:", JSON.stringify(j?.result));
+                  process.exit(1);
+                }
+                console.log("Confirmed workers.dev disabled.");
+              });
+            ' || CHECK_OK=0
+          if [ "$CHECK_OK" -ne 1 ]; then
+            echo "::error::Post-deploy API verification failed — rolling back Worker code only (D1 untouched)."
+            if [ -n "$PREV_VERSION_ID" ]; then
+              npx --yes wrangler@4.150.0 rollback "$PREV_VERSION_ID" --yes --message "Auto-rollback to ${PREV_VERSION_ID} after failed API verification"
+            else
+              npx --yes wrangler@4.150.0 rollback --yes --message "Auto-rollback after failed API verification"
+            fi
+            exit 1
+          fi
+
+      - name: Auto-close open deploy alert on recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ISSUE_NUM=$(gh issue list --label "automation-alert" --state open --search "in:title ApprenticeshipWatch Deploy Failed" --json number --jq '.[0].number // empty')
+          if [ -n "$ISSUE_NUM" ]; then
+            gh issue close "$ISSUE_NUM" --comment "Resolved automatically by deploy run: ${RUN_URL}"
+          fi
+
+      - name: Open or update alert issue on deploy failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          gh label create "automation-alert" --color "D93F0B" --description "Automated site reliability alert" 2>/dev/null || true
+          TITLE="[ApprenticeshipWatch Alert] Deploy Failed"
+          BODY="Deploy failed for commit \`${COMMIT_SHA}\`.\n\n- Run: ${RUN_URL}\n- D1 was not modified by any automatic rollback."
+          ISSUE_NUM=$(gh issue list --label "automation-alert" --state open --search "in:title ApprenticeshipWatch Deploy Failed" --json number --jq '.[0].number // empty')
+          if [ -n "$ISSUE_NUM" ]; then
+            gh issue comment "$ISSUE_NUM" --body "$(printf '%b' "$BODY")"
+          else
+            gh issue create --title "$TITLE" --label "automation-alert" --body "$(printf '%b' "$BODY")"
+          fi
