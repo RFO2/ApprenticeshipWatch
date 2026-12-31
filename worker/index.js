@@ -22,9 +22,10 @@
  *     POST /api/admin/ingest
  */
 
-import SOURCES from "../data/sources.json";
-import GUIDES from "../data/guides.json";
-import INTERVIEW_BANK from "../data/interview-bank.json";
+// RFO2: Explicit JSON import attributes keep worker/index.js importable in both Wrangler and Node 22+.
+import SOURCES from "../data/sources.json" with { type: "json" };
+import GUIDES from "../data/guides.json" with { type: "json" };
+import INTERVIEW_BANK from "../data/interview-bank.json" with { type: "json" };
 import {
   auditPortal,
   diffProgramResult,
@@ -609,26 +610,28 @@ async function serveCachedSnapshot(request, env, kind) {
   return response;
 }
 
-/**
- * Idempotent, batched email dispatch using Resend `/emails/batch` + D1 `alert_deliveries`.
- * Guaranteed never to email the same subscriber twice for the same change_id.
- */
-async function dispatchAlertsForChanges(env, newChanges) {
-  if (!env.DB || !Array.isArray(newChanges) || newChanges.length === 0) {
-    return { emailed: 0 };
-  }
+// RFO2: Alerts are disabled by default; sending requires explicit env.ALERTS_ENABLED === "true".
+export function isAlertsEnabled(env) {
+  return env?.ALERTS_ENABLED === "true";
+}
 
-  const actionable = newChanges.filter(
+// RFO2: Return only actionable opening/date status changes eligible for alert outbox rows.
+function getActionableChanges(newChanges) {
+  if (!Array.isArray(newChanges) || newChanges.length === 0) return [];
+  return newChanges.filter(
     (c) =>
+      c &&
       c.type === "STATUS_CHANGE" &&
       (c.toStatus === "OPEN" || c.toStatus === "OPENING_SOON")
   );
-  if (actionable.length === 0) return { emailed: 0 };
+}
 
+// RFO2: Load subscribers normalized for matching against detected changes.
+async function loadSubscribersForMatching(env) {
   const subRes = await env.DB.prepare(
     "SELECT id, email, watch_all, trades_json, regions_json, programs_json, unsubscribe_token FROM subscribers"
   ).all();
-  const subscribers = (subRes.results || []).map((r) => ({
+  return (subRes.results || []).map((r) => ({
     id: r.id,
     email: r.email,
     watchAll: Boolean(r.watch_all),
@@ -637,44 +640,220 @@ async function dispatchAlertsForChanges(env, newChanges) {
     programs: parseJsonArray(r.programs_json),
     unsubscribeToken: r.unsubscribe_token,
   }));
-  if (subscribers.length === 0) return { emailed: 0 };
+}
 
-  // Fetch already-sent deliveries for these exact change IDs
-  const changeIds = actionable.map((c) => c.id);
+// RFO2: Load already-delivered (change_id, subscriber_id) keys from alert_deliveries.
+async function loadAlreadyDeliveredKeys(env, changeIds) {
+  if (!changeIds.length) return new Set();
   const placeholders = changeIds.map(() => "?").join(",");
   const sentRes = await env.DB.prepare(
     `SELECT change_id, subscriber_id FROM alert_deliveries WHERE change_id IN (${placeholders})`
   )
     .bind(...changeIds)
     .all();
-  const alreadySent = new Set(
+  return new Set(
     (sentRes.results || []).map((r) => `${r.change_id}:${r.subscriber_id}`)
   );
+}
 
+// RFO2: Resolve timestamp option consistently for Worker runtime and deterministic tests.
+function resolveNowIso(options) {
+  if (options?.now instanceof Date) return options.now.toISOString();
+  if (typeof options?.now === "string" || typeof options?.now === "number") {
+    const parsed = new Date(options.now);
+    if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+  }
+  return new Date().toISOString();
+}
+
+/**
+ * RFO2: Enqueue matching subscriber alerts into `alert_outbox` with status='pending_approval'.
+ * Never sends emails. Uses INSERT OR IGNORE on UNIQUE(change_id, subscriber_id).
+ */
+export async function enqueuePendingAlerts(env, newChanges, options = {}) {
+  if (!env?.DB) return { enqueued: 0, skipped: 0, pending: 0 };
+  const actionable = getActionableChanges(newChanges);
+  if (actionable.length === 0) return { enqueued: 0, skipped: 0, pending: 0 };
+
+  const subscribers = await loadSubscribersForMatching(env);
+  if (subscribers.length === 0) return { enqueued: 0, skipped: 0, pending: 0 };
+
+  const changeIds = [...new Set(actionable.map((c) => c.id))];
+  const alreadySent = await loadAlreadyDeliveredKeys(env, changeIds);
   const sourceMap = new Map(SOURCES.map((s) => [s.id, s]));
-  const siteUrl = env.SITE_URL || "https://apprenticeshipwatch.org";
-  const outbound = [];
+  const createdAt = resolveNowIso(options);
+
+  const stmts = [];
+  let skipped = 0;
 
   for (const sub of subscribers) {
-    const matched = actionable.filter(
-      (c) =>
-        !alreadySent.has(`${c.id}:${sub.id}`) &&
-        subscriberMatchesChange(sub, c, sourceMap.get(c.programId))
-    );
-    if (matched.length === 0) continue;
+    for (const c of actionable) {
+      if (!subscriberMatchesChange(sub, c, sourceMap.get(c.programId))) continue;
+      if (alreadySent.has(`${c.id}:${sub.id}`)) {
+        skipped++;
+        continue;
+      }
+      stmts.push(
+        env.DB.prepare(
+          `INSERT OR IGNORE INTO alert_outbox (change_id, subscriber_id, program_id, status, created_at)
+           VALUES (?, ?, ?, 'pending_approval', ?)`
+        ).bind(c.id, sub.id, c.programId, createdAt)
+      );
+    }
+  }
+
+  let enqueued = 0;
+  if (stmts.length > 0) {
+    const results = await env.DB.batch(stmts);
+    for (const res of results || []) {
+      const changed = Number(res?.meta?.changes || 0);
+      if (changed > 0) enqueued += changed;
+      else skipped++;
+    }
+  }
+
+  return { enqueued, skipped, pending: enqueued };
+}
+
+/**
+ * RFO2: Approval-gated, claim-before-send idempotent email dispatch via `alert_outbox` + `alert_deliveries`.
+ * Requires BOTH `env.ALERTS_ENABLED === "true"` AND explicit human approval (`options.approved === true`
+ * with non-empty `options.approvedBy`). Otherwise enqueues `pending_approval` rows and sends 0 emails.
+ */
+export async function dispatchAlertsForChanges(env, newChanges, options = {}) {
+  if (!env?.DB || !Array.isArray(newChanges) || newChanges.length === 0) {
+    return { sent: 0, emailed: 0, skipped: 0, failed: 0, enqueued: 0, gated: false, reason: "no_changes" };
+  }
+
+  const actionable = getActionableChanges(newChanges);
+  if (actionable.length === 0) {
+    return { sent: 0, emailed: 0, skipped: 0, failed: 0, enqueued: 0, gated: false, reason: "no_actionable_changes" };
+  }
+
+  // RFO2: Gate 1 - master kill-switch (off by default).
+  if (!isAlertsEnabled(env)) {
+    const queued = await enqueuePendingAlerts(env, actionable, options);
+    return {
+      sent: 0,
+      emailed: 0,
+      skipped: actionable.length,
+      failed: 0,
+      enqueued: queued.enqueued,
+      gated: true,
+      reason: "alerts_disabled",
+    };
+  }
+
+  // RFO2: Gate 2 - explicit human approval required before any send.
+  const approvedBy = String(options?.approvedBy || "").trim();
+  if (options?.approved !== true || !approvedBy) {
+    const queued = await enqueuePendingAlerts(env, actionable, options);
+    return {
+      sent: 0,
+      emailed: 0,
+      skipped: actionable.length,
+      failed: 0,
+      enqueued: queued.enqueued,
+      gated: true,
+      reason: "approval_required",
+    };
+  }
+
+  const subscribers = await loadSubscribersForMatching(env);
+  if (subscribers.length === 0) {
+    return { sent: 0, emailed: 0, skipped: 0, failed: 0, enqueued: 0, gated: false, reason: "no_subscribers" };
+  }
+
+  const changeIds = [...new Set(actionable.map((c) => c.id))];
+  const alreadySent = await loadAlreadyDeliveredKeys(env, changeIds);
+  const sourceMap = new Map(SOURCES.map((s) => [s.id, s]));
+  const siteUrl = env.SITE_URL || "https://apprenticeshipwatch.org";
+  const nowIso = resolveNowIso(options);
+
+  // RFO2: Step 1 - Ensure matching undelivered pairs exist in alert_outbox as pending_approval.
+  const ensureStmts = [];
+  const candidateBySub = new Map();
+  let skipped = 0;
+
+  for (const sub of subscribers) {
+    const matched = [];
+    for (const c of actionable) {
+      if (!subscriberMatchesChange(sub, c, sourceMap.get(c.programId))) continue;
+      if (alreadySent.has(`${c.id}:${sub.id}`)) {
+        skipped++;
+        continue;
+      }
+      matched.push(c);
+      ensureStmts.push(
+        env.DB.prepare(
+          `INSERT OR IGNORE INTO alert_outbox (change_id, subscriber_id, program_id, status, created_at)
+           VALUES (?, ?, ?, 'pending_approval', ?)`
+        ).bind(c.id, sub.id, c.programId, nowIso)
+      );
+    }
+    if (matched.length > 0) candidateBySub.set(sub.id, { sub, matched });
+  }
+
+  if (ensureStmts.length > 0) {
+    await env.DB.batch(ensureStmts);
+  }
+
+  // RFO2: Step 2 - Durable state transitions: pending_approval/failed -> approved -> sending (claim-before-send).
+  const outbound = [];
+  for (const { sub, matched } of candidateBySub.values()) {
+    const claimed = [];
+    for (const c of matched) {
+      await env.DB.prepare(
+        `UPDATE alert_outbox
+         SET status = 'approved', approved_by = ?, approved_at = ?
+         WHERE change_id = ?
+           AND subscriber_id = ?
+           AND status IN ('pending_approval', 'failed')
+           AND NOT EXISTS (
+             SELECT 1 FROM alert_deliveries d
+             WHERE d.change_id = alert_outbox.change_id
+               AND d.subscriber_id = alert_outbox.subscriber_id
+           )`
+      )
+        .bind(approvedBy, nowIso, c.id, sub.id)
+        .run();
+
+      const claimRes = await env.DB.prepare(
+        `UPDATE alert_outbox
+         SET status = 'sending', attempts = attempts + 1, last_error = NULL
+         WHERE change_id = ?
+           AND subscriber_id = ?
+           AND status = 'approved'
+           AND NOT EXISTS (
+             SELECT 1 FROM alert_deliveries d
+             WHERE d.change_id = alert_outbox.change_id
+               AND d.subscriber_id = alert_outbox.subscriber_id
+           )`
+      )
+        .bind(c.id, sub.id)
+        .run();
+
+      if (Number(claimRes?.meta?.changes || 0) === 1) {
+        claimed.push(c);
+      } else {
+        skipped++;
+      }
+    }
+
+    if (claimed.length === 0) continue;
 
     const unsubscribeUrl = `${siteUrl}/api/alerts/unsubscribe?email=${encodeURIComponent(
       sub.email
     )}&token=${encodeURIComponent(sub.unsubscribeToken)}`;
 
     const subject =
-      matched.length === 1
-        ? `Apprenticeship Alert: ${matched[0].name} (${
-            matched[0].toStatus === "OPEN" ? "OPEN NOW" : "NEW DATE"
+      claimed.length === 1
+        ? `Apprenticeship Alert: ${claimed[0].name} (${
+            claimed[0].toStatus === "OPEN" ? "OPEN NOW" : "NEW DATE"
           })`
-        : `Apprenticeship Alert: ${matched.length} watched programs just updated`;
+        : `Apprenticeship Alert: ${claimed.length} watched programs just updated`;
 
-    const plainList = matched
+    const plainList = claimed
       .map((m) => `- ${m.name} (${m.toStatus}): ${m.url}`)
       .join("\n");
 
@@ -683,30 +862,78 @@ async function dispatchAlertsForChanges(env, newChanges) {
       subject,
       unsubscribeUrl,
       text: `New apprenticeship window update:\n\n${plainList}\n\nView all: ${siteUrl}\n\nUNSUBSCRIBE & DELETE MY EMAIL:\n${unsubscribeUrl}`,
-      html: buildOpeningAlertEmailHtml({ openings: matched, siteUrl, unsubscribeUrl }),
-      meta: { subscriberId: sub.id, changeIds: matched.map((m) => m.id) },
+      html: buildOpeningAlertEmailHtml({ openings: claimed, siteUrl, unsubscribeUrl }),
+      meta: { subscriberId: sub.id, changeIds: claimed.map((m) => m.id) },
     });
   }
 
-  if (outbound.length === 0) return { emailed: 0 };
+  if (outbound.length === 0) {
+    return { sent: 0, emailed: 0, skipped, failed: 0, enqueued: 0, gated: false, reason: "already_handled" };
+  }
 
-  const deliveredMeta = await sendEmailBatch(env, outbound);
-  const sentAt = new Date().toISOString();
-  const inserts = [];
-  for (const m of deliveredMeta) {
-    for (const cid of m.changeIds) {
-      inserts.push(
-        env.DB.prepare(
-          "INSERT OR IGNORE INTO alert_deliveries (change_id, subscriber_id, sent_at) VALUES (?, ?, ?)"
-        ).bind(cid, m.subscriberId, sentAt)
-      );
+  // RFO2: Step 3 - Invoke sender only after rows are durably claimed as 'sending'.
+  const sender = typeof options?.sendEmail === "function" ? options.sendEmail : sendEmailBatch;
+  let deliveredMeta = [];
+  let batchError = null;
+  try {
+    const result = await sender(env, outbound);
+    deliveredMeta = Array.isArray(result) ? result : [];
+  } catch (err) {
+    batchError = String(err?.message || err || "send_failed").slice(0, 500);
+  }
+
+  const deliveredSubIds = new Set(deliveredMeta.map((m) => m?.subscriberId).filter((v) => v !== undefined));
+  const finishedAt = resolveNowIso(options);
+  const finalizeStmts = [];
+  let sentCount = 0;
+  let failedCount = 0;
+
+  for (const msg of outbound) {
+    const { subscriberId, changeIds: msgChangeIds } = msg.meta;
+    if (deliveredSubIds.has(subscriberId)) {
+      sentCount++;
+      for (const cid of msgChangeIds) {
+        finalizeStmts.push(
+          env.DB.prepare(
+            "INSERT OR IGNORE INTO alert_deliveries (change_id, subscriber_id, sent_at) VALUES (?, ?, ?)"
+          ).bind(cid, subscriberId, finishedAt)
+        );
+        finalizeStmts.push(
+          env.DB.prepare(
+            `UPDATE alert_outbox
+             SET status = 'sent', sent_at = ?, last_error = NULL
+             WHERE change_id = ? AND subscriber_id = ? AND status = 'sending'`
+          ).bind(finishedAt, cid, subscriberId)
+        );
+      }
+    } else {
+      failedCount++;
+      const errMsg = batchError || "delivery_not_confirmed";
+      for (const cid of msgChangeIds) {
+        finalizeStmts.push(
+          env.DB.prepare(
+            `UPDATE alert_outbox
+             SET status = 'failed', last_error = ?
+             WHERE change_id = ? AND subscriber_id = ? AND status = 'sending'`
+          ).bind(errMsg, cid, subscriberId)
+        );
+      }
     }
   }
-  if (inserts.length > 0) {
-    await env.DB.batch(inserts);
+
+  if (finalizeStmts.length > 0) {
+    await env.DB.batch(finalizeStmts);
   }
 
-  return { emailed: deliveredMeta.length };
+  return {
+    sent: sentCount,
+    emailed: sentCount,
+    skipped,
+    failed: failedCount,
+    enqueued: 0,
+    gated: false,
+    reason: sentCount > 0 ? "dispatched" : "delivery_failed",
+  };
 }
 
 function getSourcesForShard(shardArg, onlyId) {
@@ -858,7 +1085,8 @@ async function runAuditAndPersist(env, { shard = "0", onlyId = null, dryRun = fa
     await env.DB.batch(dbStatements);
   }
 
-  const dispatchResult = await dispatchAlertsForChanges(env, detectedChanges);
+  // RFO2: Enqueue detected changes into alert_outbox for human approval; never auto-send emails from audits.
+  const enqueueResult = await enqueuePendingAlerts(env, detectedChanges);
   const finishedAt = new Date().toISOString();
 
   if (env.DB) {
@@ -876,7 +1104,7 @@ async function runAuditAndPersist(env, { shard = "0", onlyId = null, dryRun = fa
         blockedCount,
         errorCount,
         detectedChanges.length,
-        dispatchResult.emailed
+        0
       )
       .run();
   }
@@ -893,7 +1121,8 @@ async function runAuditAndPersist(env, { shard = "0", onlyId = null, dryRun = fa
     blockedCount,
     errorCount,
     changesCount: detectedChanges.length,
-    emailsSent: dispatchResult.emailed,
+    alertsQueued: enqueueResult.enqueued,
+    emailsSent: 0,
     finishedAt,
   };
 }
@@ -1265,14 +1494,16 @@ async function handleAdminIngest(request, env) {
   }
 
   if (stmts.length > 0) await env.DB.batch(stmts);
-  const dispatchResult = await dispatchAlertsForChanges(env, changes);
+  // RFO2: Enqueue pending alerts on ingest instead of sending emails directly.
+  const enqueueResult = await enqueuePendingAlerts(env, changes);
   await purgeEdgeSnapshotCache(env);
 
   return jsonResponse({
     ok: true,
     ingested: incoming.length,
     changesCount: changes.length,
-    emailsSent: dispatchResult.emailed,
+    alertsQueued: enqueueResult.enqueued,
+    emailsSent: 0,
   });
 }
 
@@ -1592,6 +1823,7 @@ async function handleAdminVerify(request, env) {
     .run();
 
   let emailsSent = 0;
+  let alertResult = null;
   if (dispatchAlerts && (status === "OPEN" || status === "OPENING_SOON")) {
     const change = {
       id: `${programId}:${status}:${verifiedAt.slice(0, 10)}`,
@@ -1627,8 +1859,12 @@ async function handleAdminVerify(request, env) {
       )
       .run();
 
-    const dispatched = await dispatchAlertsForChanges(env, [change]);
-    emailsSent = dispatched.emailed;
+    // RFO2: Route through approval- & kill-switch-gated outbox dispatch (enqueues pending_approval if ALERTS_ENABLED !== "true").
+    alertResult = await dispatchAlertsForChanges(env, [change], {
+      approved: true,
+      approvedBy: verifiedBy,
+    });
+    emailsSent = alertResult.emailed;
   }
 
   await purgeEdgeSnapshotCache(env);
@@ -1647,6 +1883,9 @@ async function handleAdminVerify(request, env) {
       autoOverrideLocked: Boolean(autoOverrideLocked),
     },
     emailsSent,
+    alertsGated: Boolean(alertResult?.gated),
+    alertsReason: alertResult?.reason || null,
+    alertsQueued: alertResult?.enqueued || 0,
   });
 }
 

@@ -32,7 +32,7 @@ function resolvePublicPath(urlPath) {
 }
 
 // 1. JS syntax checks
-for (const rel of ["worker/index.js", "src/auditor.js"]) {
+for (const rel of ["worker/index.js", "src/auditor.js", "scripts/test-alerts-outbox.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(ROOT, rel)], { stdio: "pipe" });
   } catch (err) {
@@ -78,6 +78,15 @@ if (fs.existsSync(indexPath)) {
     if (raw.startsWith("//") || raw.startsWith("/api/") || raw.startsWith("/data/")) continue;
     check(Boolean(resolvePublicPath(raw)), `Broken internal link "${raw}" in public/index.html`);
   }
+}
+
+// 5. RFO2: Approval-gated alert outbox offline test suite (zero live mail)
+try {
+  execFileSync(process.execPath, [path.join(ROOT, "scripts/test-alerts-outbox.mjs")], {
+    stdio: "pipe",
+  });
+} catch (err) {
+  errors.push(`scripts/test-alerts-outbox.mjs failed: ${err.stderr?.toString() || err.stdout?.toString() || err.message}`);
 }
 
 if (errors.length > 0) {
