@@ -460,6 +460,52 @@ async function run() {
     console.log("  [PASS] 7. POST /api/admin/verify respects ALERTS_ENABLED kill-switch & queues pending_approval");
   }
 
+  // Test 8: RFO2: POST /api/admin/verify -> GET /api/programs?pilot=1 preserves human verification and redacts reviewer identity/notes
+  {
+    const { db } = setupDb();
+    const reviewerName = "Ryan O'Toole";
+    const internalNote = "INTERNAL-ONLY-NOTE: confirmed directly with training director.";
+    const adminSecret = "test-secret-only";
+
+    const verifyReq = new Request("https://apprenticeshipwatch.org/api/admin/verify", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Secret": adminSecret,
+      },
+      body: JSON.stringify({
+        programId: "ibew-595-alameda",
+        status: "OPENING_SOON",
+        dateState: "ANNOUNCED",
+        announcedWindow: "March 2027 (1st Tuesday)",
+        verifiedBy: reviewerName,
+        verificationNotes: internalNote,
+      }),
+    });
+    const verifyRes = await worker.fetch(verifyReq, { DB: db, ADMIN_SECRET: adminSecret });
+    assert.equal(verifyRes.status, 200);
+    const verifyPayload = await verifyRes.json();
+    assert.equal(verifyPayload.ok, true);
+
+    const programsReq = new Request("https://apprenticeshipwatch.org/api/programs?pilot=1", {
+      method: "GET",
+    });
+    const programsRes = await worker.fetch(programsReq, { DB: db });
+    assert.equal(programsRes.status, 200);
+    const rawPublicJson = await programsRes.text();
+    const publicPayload = JSON.parse(rawPublicJson);
+    const ibew = publicPayload.programs.find((p) => p.id === "ibew-595-alameda");
+    assert.ok(ibew, "ibew-595-alameda should exist in public /api/programs?pilot=1");
+    assert.equal(ibew.verificationSource, "human");
+    assert.equal(ibew.confidence, "human_verified");
+    assert.ok(ibew.verifiedAt);
+    assert.equal("verifiedBy" in ibew, false);
+    assert.equal("verificationNotes" in ibew, false);
+    assert.equal(rawPublicJson.includes(reviewerName), false);
+    assert.equal(rawPublicJson.includes(internalNote), false);
+    console.log("  [PASS] 8. GET /api/programs?pilot=1 exposes human verification while redacting verifiedBy & verificationNotes");
+  }
+
   console.log("\nALL ALERT OUTBOX TESTS PASSED (0 live emails sent).");
 }
 

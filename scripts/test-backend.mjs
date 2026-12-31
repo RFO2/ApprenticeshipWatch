@@ -161,11 +161,14 @@ async function runTests() {
       const refreshed = await (await fetch(`${BASE_URL}/api/programs?pilot=1`)).json();
       const ibew = refreshed.programs.find((p) => p.id === "ibew-595-alameda");
       assert.equal(ibew.verificationSource, "human");
-      assert.equal(ibew.verifiedBy, "Ryan O'Toole");
+      // RFO2: Public /api/programs redacts reviewer identity and internal notes.
+      assert.equal("verifiedBy" in ibew, false);
+      assert.equal("verificationNotes" in ibew, false);
+      assert.ok(ibew.verifiedAt);
       assert.equal(ibew.dateState, "ANNOUNCED");
       assert.equal(ibew.announcedWindow, "March 2027 (1st Tuesday)");
       assert.equal(ibew.confidence, "human_verified");
-      console.log("  [PASS] POST /api/admin/verify (401 guard + human verification override visible on /api/programs)");
+      console.log("  [PASS] POST /api/admin/verify (401 guard + human verification override visible + reviewer identity/notes redacted on /api/programs)");
     }
 
     // Test F: POST /api/outcomes + GET /api/impact
